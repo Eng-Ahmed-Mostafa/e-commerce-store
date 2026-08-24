@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin\Product;
 
 use App\Enum\ModeType;
-use App\Interface\Http\Products\ProductInterface;
+use App\Interface\Http\Admin\Products\ProductInterface;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;

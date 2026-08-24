@@ -75,7 +75,7 @@
                                         </span>
                                     </td>
                                     <td>
-                                        <a href="#" class="remove-cart">
+                                        <a href="#" wire:click="removeItem({{ $item->id }})" class="remove-cart">
                                             <svg width="10" height="10" viewBox="0 0 10 10" fill="#767676"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path
@@ -97,7 +97,7 @@
                             value="APPLY COUPON">
                         @if (session('success'))
                             <div class="text-success fw-bold">{{ session('success') }}</div>
-                        @elseif (session('faild')) 
+                        @elseif (session('faild'))
                             <div class="text-danger fw-bold">{{ session('faild') }}</div>
                         @endif
                     </form>
@@ -112,7 +112,7 @@
                             <tbody>
                                 <tr>
                                     <th>Subtotal</th>
-                                    <td>${{ $total ?? 0 }}</td> 
+                                    <td>${{ $subtotal ?? 0 }}</td>
                                 </tr>
                                 <tr>
                                     <th>Shipping</th>

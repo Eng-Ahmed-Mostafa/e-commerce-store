@@ -4,8 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
-use App\Interface\Api\Orders\OrderInterface;
-use App\Models\Order;
+use App\Interface\Api\Admin\Orders\OrderInterface;
 use App\Traits\ApiResponseTrait;
 
 class OrderController extends Controller

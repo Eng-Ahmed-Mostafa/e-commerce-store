@@ -17,7 +17,7 @@ class Coupon extends Model
         'expiry_date',
     ];
 
-    public function cart() {
-        return $this->belongsTo(Cart::class);
+    public function carts() {
+        return $this->hasMany(Cart::class);
     }
 }

@@ -6,7 +6,7 @@ use App\Traits\ApiResponseTrait;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Brands\BrandRequest;
 use App\Http\Resources\BrandResource;
-use App\Interface\Api\Brands\BrandInterface;
+use App\Interface\Api\Admin\Brands\BrandInterface;
 use Illuminate\Validation\ValidationException;
 
 class BrandController extends Controller

@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin\User;
 
 use App\Enum\UserSetting;
-use App\Interface\Http\Users\UserInterface;
+use App\Interface\Http\Admin\Users\UserInterface;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;

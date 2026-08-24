@@ -5,12 +5,9 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Products\ProductRequest;
 use App\Http\Resources\ProductResource;
-use App\Interface\Api\Products\ProductInterface;
+use App\Interface\Api\Admin\Products\ProductInterface;
 use App\Models\Product;
 use App\Traits\ApiResponseTrait;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {

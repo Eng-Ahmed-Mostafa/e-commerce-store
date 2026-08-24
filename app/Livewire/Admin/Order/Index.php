@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin\Order;
 
 use App\Enum\ModeTypeDetial;
-use App\Interface\Http\Orders\OrderInterface;
+use App\Interface\Http\Admin\Orders\OrderInterface;
 use App\Models\Order;
 use Livewire\Component;
 use Livewire\WithPagination;

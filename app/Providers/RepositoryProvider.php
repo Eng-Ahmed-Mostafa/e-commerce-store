@@ -12,48 +12,56 @@ class RepositoryProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            \App\Interface\Http\Categories\CategoryInterface::class,
-            \App\Interface\Http\Categories\CategoryRepository::class
+            \App\Interface\Http\Admin\Categories\CategoryInterface::class,
+            \App\Interface\Http\Admin\Categories\CategoryRepository::class
         );
         $this->app->bind(
-            \App\Interface\Api\Categories\CategoryInterface::class,
-            \App\Interface\Api\Categories\CategoryRepository::class
+            \App\Interface\Api\Admin\Categories\CategoryInterface::class,
+            \App\Interface\Api\Admin\Categories\CategoryRepository::class
         );
         $this->app->bind(
-            \App\Interface\Http\Brands\BrandInterface::class,
-            \App\Interface\Http\Brands\BrandRepository::class
+            \App\Interface\Http\Admin\Brands\BrandInterface::class,
+            \App\Interface\Http\Admin\Brands\BrandRepository::class
         );
         $this->app->bind(
-            \App\Interface\Api\Brands\BrandInterface::class,
-            \App\Interface\Api\Brands\BrandRepository::class
+            \App\Interface\Api\Admin\Brands\BrandInterface::class,
+            \App\Interface\Api\Admin\Brands\BrandRepository::class
         );
         $this->app->bind(
-            \App\Interface\Http\Products\ProductInterface::class,
-            \App\Interface\Http\Products\ProductRepository::class
+            \App\Interface\Http\Admin\Products\ProductInterface::class,
+            \App\Interface\Http\Admin\Products\ProductRepository::class
         );
         $this->app->bind(
-            \App\Interface\Api\Products\ProductInterface::class,
-            \App\Interface\Api\Products\ProductRepository::class
+            \App\Interface\Api\Admin\Products\ProductInterface::class,
+            \App\Interface\Api\Admin\Products\ProductRepository::class
         );
         $this->app->bind(
-            \App\Interface\Http\Coupons\CouponInterface::class,
-            \App\Interface\Http\Coupons\CouponRepository::class
+            \App\Interface\Http\Admin\Coupons\CouponInterface::class,
+            \App\Interface\Http\Admin\Coupons\CouponRepository::class
         );
         $this->app->bind(
-            \App\Interface\Api\Coupons\CouponInterface::class,
-            \App\Interface\Api\Coupons\CouponRepository::class
+            \App\Interface\Api\Admin\Coupons\CouponInterface::class,
+            \App\Interface\Api\Admin\Coupons\CouponRepository::class
         );
         $this->app->bind(
-            \App\Interface\Http\Orders\OrderInterface::class,
-            \App\Interface\Http\Orders\OrderRepository::class
+            \App\Interface\Http\Admin\Orders\OrderInterface::class,
+            \App\Interface\Http\Admin\Orders\OrderRepository::class
         );
         $this->app->bind(
-            \App\Interface\Api\Orders\OrderInterface::class,
-            \App\Interface\Api\Orders\OrderRepository::class
+            \App\Interface\Api\Admin\Orders\OrderInterface::class,
+            \App\Interface\Api\Admin\Orders\OrderRepository::class
         );
         $this->app->bind(
-            \App\Interface\Http\Users\UserInterface::class,
-            \App\Interface\Http\Users\UserRepository::class
+            \App\Interface\Http\Admin\Users\UserInterface::class,
+            \App\Interface\Http\Admin\Users\UserRepository::class
+        );
+        $this->app->bind(
+            \App\Interface\Http\User\Carts\CartInterface::class,
+            \App\Interface\Http\User\Carts\CartRepository::class
+        );
+        $this->app->bind(
+            \App\Interface\Api\User\Carts\CartInterface::class,
+            \App\Interface\Api\User\Carts\CartRepository::class
         );
     }
 

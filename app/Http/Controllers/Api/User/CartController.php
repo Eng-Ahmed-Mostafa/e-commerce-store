@@ -2,134 +2,285 @@
 
 namespace App\Http\Controllers\Api\User;
 
-use App\Models\Cart;
-use App\Models\Product;
-use Illuminate\Http\Request;
-use App\Traits\ApiResponseTrait;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CartResource;
-use App\Models\CartItem;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\ValidationException;
+use App\Interface\Api\Admin\Products\ProductInterface;
+use App\Interface\Api\User\Carts\CartInterface;
+use Illuminate\Http\Request;
+use App\Traits\ApiResponseTrait;
+
 
 class CartController extends Controller
 {
     use ApiResponseTrait;
+
+    protected CartInterface $cartRepository;
+    protected ProductInterface $productRepository;
+
+    public function __construct(
+        CartInterface $cartRepository,
+        ProductInterface $productRepository
+    ) {
+        $this->cartRepository = $cartRepository;
+        $this->productRepository = $productRepository;
+    }
+
     /**
-     * Display a listing of the resource.
+     * Get current user's/session cart.
      */
     public function index()
     {
-        $cart = Cart::with('items.product')->when(Auth::check(), function ($q) {
-                $q->where('user_id', Auth::id());
-            }, function ($q) {
-                $q->where('session_id', session()->id());
-            })->first();
+        $cart = $this->cartRepository->findOrCreate();
 
+        $cart->load('items.product', 'coupon');
 
-        if(!$cart) {
-            return $this->errorResponse('Cart not found',404);
-        }
-        
-        return $this->successResponse(new CartResource($cart), 'Cart retrieved successfully');
+        return $this->successResponse(
+            new CartResource($cart),
+            'Cart retrieved successfully'
+        );
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Add product to cart.
      */
-    public function store(Request $request)
+    public function addItem(Request $request)
     {
-        try {
-            $request->validate([
-                'product_id' => 'required|exists:products,id',
-                'quantity' => 'nullable|integer|min:1'
-            ]);
-        } catch (ValidationException $e) {
-            return $this->errorResponse('Validation failed',422,$e->errors());
-        }
-        
-        $cart = Cart::firstOrCreate(
-            [
-                'user_id' => Auth::id(),
-                'status' => 'active'
-            ],
-            [
-                'total' => 0,
-                'discount_value' => 0
-            ]
+        $request->validate([
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+        ]);
+
+        $cart = $this->cartRepository->findOrCreate();
+
+        $product = $this->productRepository->findProduct(
+            $request->product_id
         );
 
-        $product = Product::find($request->product_id);
-        if(!$product) {
-            return $this->errorResponse('Product not found',404);
+        if (!$product) {
+            return $this->errorResponse(
+                'Product not found',
+                404
+            );
         }
-        
-        $item = CartItem::where('cart_id',$cart->id)->where('product_id',$request->product_id)->first();
 
-        if($item) {
-            $item->quantity += $request->quantity ?? 1;
-            $item->save();
+        if ($product->quantity < 1) {
+            return $this->errorResponse(
+                'Product is out of stock',
+                400
+            );
+        }
+
+        $cartItem = $this->cartRepository->getItemByCartAndProduct(
+            $cart->id,
+            $product->id
+        );
+
+        $price = $product->sale_price ?? $product->price;
+
+        if ($cartItem) {
+
+            if ($cartItem->quantity + $request->input('quantity', 1) > $product->quantity) {
+                return $this->errorResponse(
+                    'Cannot add more items than available in stock',
+                    400
+                );
+            }
+
+            $this->cartRepository->updateItem(
+                $cartItem,
+                $cartItem->quantity + $request->input('quantity', 1),
+                $price
+            );
+
         } else {
-            CartItem::create([
-                'cart_id' => $cart->id,
-                'product_id' => $request->product_id,
-                'quantity' => $request->quantity ?? 1,
-                'price' => $product->sale_price ?? $product->price
-            ]);
+
+            $this->cartRepository->createItem(
+                $cart->id,
+                $product->id,
+                $request->input('quantity', 1),
+                $price
+            );
         }
 
-        $cart->load('items.product');
-        $cart->total = $cart->items->sum(fn($item) => ($item->sale_price ?? $item->price) * $item->quantity);
-        $cart->save();
-        return $this->successResponse(new CartResource($cart), 'Cart created successfully');
+        $this->cartRepository->calculateTotalForCart($cart);
+
+        $cart->refresh();
+        $cart->load('items.product', 'coupon');
+
+        return $this->successResponse(
+            new CartResource($cart),
+            'Product added to cart successfully'
+        );
     }
 
     /**
-     * Update the specified resource in storage.
+     * Increment item quantity.
      */
-    public function update(Request $request, string $id)
+    public function incrementItemQuantity(int $itemId)
     {
-        try {
-            $request->validate([
-                'quantity' => 'required|integer|min:1'
-            ]);
-        } catch (ValidationException $e) {
-            return $this->errorResponse('Validation failed',422,$e->errors());
+        $cart = $this->cartRepository->findOrCreate();
+
+        $item = $this->cartRepository->getItemById($itemId);
+
+        if (!$item || $item->cart_id !== $cart->id) {
+            return $this->errorResponse(
+                'Item not found',
+                404
+            );
         }
 
-        $item = CartItem::find($id);
-        if (!$item) {
-            return $this->errorResponse('Item not found', 404);
+        $item->load('product');
+
+        if ($item->quantity >= $item->product->quantity) {
+            return $this->errorResponse(
+                'Cannot increment quantity. Stock limit reached.',
+                400
+            );
         }
 
-        $item->quantity = $request->quantity;
-        $item->save();
+        $price = $item->product->sale_price
+            ?? $item->product->price;
 
+        $this->cartRepository->updateItem(
+            $item,
+            $item->quantity + 1,
+            $price
+        );
 
-        $cart = $item->cart->load('items.product');
-        $cart->total = $cart->items->sum(fn($item) => ($item->sale_price ?? $item->price) * $item->quantity);
-        $cart->save();
+        $this->cartRepository->calculateTotalForCart($cart);
 
-        return $this->successResponse(new CartResource($cart),'Cart updated success');
+        $cart->refresh();
+        $cart->load('items.product', 'coupon');
+
+        return $this->successResponse(
+            new CartResource($cart),
+            'Item quantity incremented successfully'
+        );
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Decrement item quantity.
      */
-    public function destroy(string $id)
+    public function decrementItemQuantity(int $itemId)
     {
-        $item = CartItem::find($id);
-        if (!$item) {
-            return $this->errorResponse('Item not found', 404);
+        $cart = $this->cartRepository->findOrCreate();
+
+        $item = $this->cartRepository->getItemById($itemId);
+
+        if (!$item || $item->cart_id !== $cart->id) {
+            return $this->errorResponse(
+                'Item not found',
+                404
+            );
         }
 
-        $cart = $item->cart;
-        $item->delete();
+        if ($item->quantity <= 1) {
+            return $this->errorResponse(
+                'Cannot decrement quantity. Minimum quantity reached.',
+                400
+            );
+        }
 
-        $cart->load('items.product');
-        $cart->total = $cart->items->sum(fn($item) => $item->price * $item->quantity) ?? 0;
-        $cart->save();
+        $item->load('product');
 
-        return $this->successResponse( new CartResource($cart->load('items.product')),'Cart deleted success');
+        $price = $item->product->sale_price
+            ?? $item->product->price;
+
+        $this->cartRepository->updateItem(
+            $item,
+            $item->quantity - 1,
+            $price
+        );
+
+        $this->cartRepository->calculateTotalForCart($cart);
+
+        $cart->refresh();
+        $cart->load('items.product', 'coupon');
+
+        return $this->successResponse(
+            new CartResource($cart),
+            'Item quantity decremented successfully'
+        );
+    }
+
+    /**
+     * Apply coupon.
+     */
+    public function applyCoupon(Request $request)
+    {
+        $request->validate([
+            'code' => ['required', 'string'],
+        ]);
+
+        $cart = $this->cartRepository->findOrCreate();
+
+        $coupon = $this->cartRepository->getCouponByCode(
+            $request->code
+        );
+
+        if (!$coupon) {
+            return $this->errorResponse(
+                'Invalid coupon code',
+                404
+            );
+        }
+
+        // Optional: check coupon validity here
+        if (
+            isset($coupon->status)
+            && !$coupon->status
+        ) {
+            return $this->errorResponse(
+                'Coupon is inactive',
+                400
+            );
+        }
+
+        $this->cartRepository->applyCoupon(
+            $cart,
+            $coupon
+        );
+
+        $this->cartRepository->calculateTotalForCart(
+            $cart,
+            $coupon->type,
+            $coupon->value
+        );
+
+        $cart->refresh();
+        $cart->load('items.product', 'coupon');
+
+        return $this->successResponse(
+            new CartResource($cart),
+            'Coupon applied successfully'
+        );
+    }
+
+    /**
+     * Remove item from cart.
+     */
+    public function removeItem(int $itemId)
+    {
+        $cart = $this->cartRepository->findOrCreate();
+
+        $item = $this->cartRepository->getItemById($itemId);
+
+        if (!$item || $item->cart_id !== $cart->id) {
+            return $this->errorResponse(
+                'Item not found',
+                404
+            );
+        }
+
+        $this->cartRepository->removeItem($item);
+
+        $this->cartRepository->calculateTotalForCart($cart);
+
+        $cart->refresh();
+        $cart->load('items.product', 'coupon');
+
+        return $this->successResponse(
+            new CartResource($cart),
+            'Item removed from cart successfully'
+        );
     }
 }

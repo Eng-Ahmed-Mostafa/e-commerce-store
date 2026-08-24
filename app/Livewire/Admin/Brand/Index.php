@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin\Brand;
 
 use App\Enum\ModeType;
-use App\Interface\Http\Brands\BrandInterface;
+use App\Interface\Http\Admin\Brands\BrandInterface;
 use App\Models\Brand;
 use Livewire\Component;
 use Livewire\WithFileUploads;

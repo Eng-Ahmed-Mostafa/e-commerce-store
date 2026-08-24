@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin\Category;
 
 use App\Enum\ModeType;
-use App\Interface\Http\Categories\CategoryInterface;
+use App\Interface\Http\Admin\Categories\CategoryInterface;
 use App\Models\Category;
 use Illuminate\Validation\Rule;
 use Livewire\Component;

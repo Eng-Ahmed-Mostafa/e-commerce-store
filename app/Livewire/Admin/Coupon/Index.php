@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin\Coupon;
 
 use App\Enum\ModeType;
-use App\Interface\Http\Coupons\CouponInterface;
+use App\Interface\Http\Admin\Coupons\CouponInterface;
 use App\Models\Coupon;
 use Livewire\Component;
 use Livewire\WithFileUploads;

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
-use App\Interface\Api\Coupons\CouponInterface;
+use App\Interface\Api\Admin\Coupons\CouponInterface;
 use App\Traits\ApiResponseTrait;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Coupons\CouponRequest;

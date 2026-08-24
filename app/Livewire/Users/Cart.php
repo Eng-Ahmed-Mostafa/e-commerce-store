@@ -2,40 +2,48 @@
 
 namespace App\Livewire\Users;
 
+use App\Interface\Http\User\Carts\CartInterface;
+use App\Models\Cart as ModelsCart;
 use Livewire\Component;
-use App\Models\CartItem;
-use App\Models\Cart as CartModel;
-use App\Models\Coupon;
-use Illuminate\Support\Facades\Auth;
 
 class Cart extends Component
 {
-    public $cart;
-    public $tax = 19;
-    public $total;
-    public $quantities = [];
-    public $subtotals = [];
-    public $coupon;
-    public $discount = 0;
+    /**
+     * Properties
+     */
+    public ?ModelsCart $cart;
 
-    public function mount()
+    public float $subtotal = 0;
+
+    public float $discount = 0;
+
+    public float $total = 0;
+
+    public array $quantities = [];
+
+    public array $subtotals = [];
+
+    public ?string $coupon = null;
+
+    protected CartInterface $cartRepository;
+
+    /**
+     * Summary of boot
+     */
+    public function boot(CartInterface $cartRepository)
     {
-        $this->loadCart();
+        $this->cartRepository = $cartRepository;
     }
 
-    public function loadCart()
+    /**
+     * Summary of mount
+     */
+    public function mount()
     {
-        $this->cart = CartModel::where('user_id', Auth::id())
-            ->orWhere('session_id', session()->id())
-            ->with('items.product')
-            ->first();
+        $this->cart = $this->cartRepository->findCartBySession();
 
-        if (!$this->cart) {
-            $this->cart = CartModel::create([
-                'user_id' => Auth::id(),
-                'session_id' => session()->id(),
-                'total' => 0,
-            ]);
+        if (! $this->cart) {
+            $this->cart = $this->cartRepository->create();
         }
 
         foreach ($this->cart->items as $item) {
@@ -47,89 +55,133 @@ class Cart extends Component
         $this->calculateTotal();
     }
 
+    /**
+     * Summary of increment
+     */
     public function increment($itemId)
     {
-        $item = CartItem::find($itemId);
+        $item = $this->cartRepository->getItemById($itemId);
+
         if ($item && $this->quantities[$itemId] < $item->product->quantity) {
             $this->quantities[$itemId]++;
             $this->updateSubtotal($itemId, $item->product->sale_price ?? $item->product->price);
-            $item->update([
-                'quantity' => $this->quantities[$itemId],
-                'price' => $this->subtotals[$itemId],
-            ]);
+
+            $price = $item->product->sale_price ?? $item->product->price;
+            $this->cartRepository->updateItem($item, $this->quantities[$itemId], $price);
+
             $this->calculateTotal();
         }
     }
 
+    /**
+     * Summary of decrement
+     */
     public function decrement($itemId)
     {
-        $item = CartItem::find($itemId);
+        $item = $this->cartRepository->getItemById($itemId);
+
         if ($item && $this->quantities[$itemId] > 1) {
             $this->quantities[$itemId]--;
             $this->updateSubtotal($itemId, $item->product->sale_price ?? $item->product->price);
-            $item->update([
-                'quantity' => $this->quantities[$itemId],
-                'price' => $this->subtotals[$itemId],
-            ]);
+
+            $price = $item->product->sale_price ?? $item->product->price;
+            $this->cartRepository->updateItem($item, $this->quantities[$itemId], $price);
+
             $this->calculateTotal();
         }
     }
 
+    /**
+     * Summary of calculateTotal
+     */
     public function calculateTotal()
     {
-        $this->cart->refresh();
-        $subtotal = $this->cart->items->sum(fn($item) => $item->sale_price ?? $item->price);
-        $discount = $this->cart->discount_value ?? 0;
+        $coupon = $this->cart->coupon;
 
-        $this->cart->total = max(0, $subtotal - $discount);
-        $this->total = $subtotal;
-        $this->cart->save();
+        $data = $this->cartRepository->calculateTotalForCart(
+            $this->cart,
+            $coupon?->type ?? 'fixed',
+            $coupon?->value ?? 0
+        );
+
+        $this->subtotal = $data['subtotal'];
+        $this->discount = $data['discount'];
+        $this->total = $data['total'];
     }
 
+    /**
+     * Summary of checkCoupon
+     */
     public function checkCoupon()
     {
-        $coupon = Coupon::where('code', $this->coupon)->first();
+        $coupon = $this->cartRepository->getCouponByCode($this->coupon);
 
-        if (!$coupon) {
+        if (! $coupon) {
             session()->flash('faild', 'Coupon not found');
             return;
         }
 
-        $subtotal = $this->cart->items->sum(fn($item) => $item->price);
-        $discount = $coupon->type === 'fixed'
-            ? $coupon->value
-            : ($subtotal * $coupon->value) / 100;
+        $data = $this->cartRepository->calculateTotalForCart($this->cart, $coupon->type, $coupon->value);
 
-        $discount = min($discount, $subtotal);
+        $subtotal = $data['subtotal'];
+        $discount = $data['discount'];
 
         $this->cart->coupon_id = $coupon->id;
-        $this->total = $subtotal;
-        
+        $this->subtotal = $subtotal;
+
         $this->cart->discount_value = $discount;
-        $this->discount = $this->cart->discount_value;
-        $this->cart->total = $subtotal - $discount;
+        $this->discount = $discount;
+
         $this->cart->save();
-        // $this->cart = $this->cart->fresh(['items.product']);
+
+        $this->cart->refresh();
+        $this->cart->load('items.product', 'coupon');
 
         session()->flash('success', 'Coupon applied successfully');
     }
 
+    /**
+     * Summary of updateSubtotal
+     */
     public function updateSubtotal($itemId, $price)
     {
         $this->subtotals[$itemId] = $this->quantities[$itemId] * $price;
     }
 
+    /**
+     * Summary of checkout
+     */
+    public function checkout()
+    {
+        session()->flash('subtotal', $this->subtotal);
 
-    public function checkout() {
-        session()->flash('total', $this->total);
         return $this->redirectRoute('user.checkout', navigate: true);
     }
 
+    /**
+     * Summary of render
+     */
     public function render()
     {
         return view('livewire.users.cart', [
             'cart' => $this->cart,
             'discount' => $this->discount,
         ])->layout('layouts.user');
+    }
+
+    /**
+     * Summary of removeItem
+     */
+    public function removeItem($itemId)
+    {
+        $item = $this->cartRepository->getItemById($itemId);
+
+        if ($item) {
+            $this->cartRepository->removeItem($item);
+            unset($this->quantities[$itemId]);
+            unset($this->subtotals[$itemId]);
+            $this->cart->refresh();
+            $this->calculateTotal();
+        }
     }
 }

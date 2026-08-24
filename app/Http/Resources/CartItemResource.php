@@ -15,6 +15,7 @@ class CartItemResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'quantity' => $this->quantity,
             'price' => number_format($this->price,2),
             'product' => new ProductResource($this->product)

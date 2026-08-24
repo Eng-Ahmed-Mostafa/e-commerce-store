@@ -6,7 +6,7 @@ use App\Traits\ApiResponseTrait;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Categories\CategoryRequest;
 use App\Http\Resources\CategoryResource;
-use App\Interface\Api\Categories\CategoryInterface;
+use App\Interface\Api\Admin\Categories\CategoryInterface;
 use Illuminate\Validation\ValidationException;
 
 class CategoryController extends Controller
