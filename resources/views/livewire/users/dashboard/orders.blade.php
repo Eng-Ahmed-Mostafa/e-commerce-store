@@ -28,16 +28,16 @@
                             <tbody>
                                 @foreach ($orders as $order)
                                     <tr>
-                                        <td class="text-center">{{ $order->id }}</td>
-                                        <td class="text-center">{{ $order->detail->full_name }}</td>
-                                        <td class="text-center">{{ $order->detail->phone }}</td>
-                                        <td class="text-center">${{ $order->total }}</td>
-                                        <td class="text-center">${{ $order->tax }}</td>
-                                        <td class="text-center">${{ $order->total_amount }}</td>
+                                        <td class="text-center">{{ $order->id ?? '-' }}</td>
+                                        <td class="text-center">{{ $order->detail->full_name ?? '-' }}</td>
+                                        <td class="text-center">{{ $order->detail->phone ?? '-' }}</td>
+                                        <td class="text-center">${{ $order->total ?? '-' }}</td>
+                                        <td class="text-center">${{ $order->tax ?? '-' }}</td>
+                                        <td class="text-center">${{ $order->total_amount ?? '-' }}</td>
 
                                         <td class="text-center">
                                             <span
-                                                class="badge 
+                                                class="badge
     {{ $order->status == 'pending'
         ? 'bg-info'
         : ($order->status == 'ordered'
@@ -45,12 +45,12 @@
             : ($order->status == 'cancelled'
                 ? 'bg-danger'
                 : 'bg-primary')) }}">
-                                                {{ $order->status }}
+                                                {{ $order->status ?? '-' }}
                                             </span>
 
                                         </td>
-                                        <td class="text-center">{{ $order->ordered_date }}</td>
-                                        <td class="text-center">{{ count($order->order_items) }}</td>
+                                        <td class="text-center">{{ $order->ordered_date ?? '-' }}</td>
+                                        <td class="text-center">{{ count($order->order_items) ?? '-' }}</td>
                                         <td>{{ $order->delivered_date ?? '' }}</td>
                                         <td class="text-center">
                                             <a href="account-orders-details.html">

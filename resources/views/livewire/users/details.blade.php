@@ -18,11 +18,8 @@
                                         </svg>
                                     </a>
                                 </div>
-                                @php
-                                    $decoded = json_decode($product->images,true);
-                                    $images = is_array($decoded) ? $decoded : [$product->images];
-                                @endphp
-                                @foreach ($images as $img)
+
+                                @foreach ($product->images as $img)
                                     <div class="swiper-slide product-single__image-item">
                                         <img loading="lazy" class="h-auto" src="{{ asset('storage/'.$img) }}"
                                             width="674" height="674" alt="" />
@@ -35,7 +32,7 @@
                                         </a>
                                     </div>
                                 @endforeach
-                                
+
                             </div>
                             <div class="swiper-button-prev"><svg width="7" height="11" viewBox="0 0 7 11"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -53,15 +50,14 @@
                                 <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto"
                                         src="{{ asset('storage/'.$product->image) }}" width="104" height="104"
                                         alt="" /></div>
-                                @if ($images)
-                                    
-                                    @foreach ($images as $img)
+
+
+                                    @foreach ($product->images as $img)
                                         <div class="swiper-slide product-single__image-item"><img loading="lazy"
                                                 class="h-auto" src="{{ asset('storage/'.$img) }}" width="104"
                                                 height="104" alt="" /></div>
                                     @endforeach
-                                @endif
-                                
+
                             </div>
                         </div>
                     </div>
@@ -444,14 +440,9 @@
                                 <a href="{{ route('details',['product'=>$prod->id]) }}">
                                     <img loading="lazy" src="{{ asset('storage/'.$prod->image) }}" width="330"
                                         height="400" alt="Cropped Faux leather Jacket" class="pc__img">
-                                    @php
 
-                                        $decoded_prod = json_decode($prod->images,true);
-
-                                        $images_prod = is_array($decoded_prod) ? $decoded_prod : [$prod->images];
-                                    @endphp
-                                    @if ($images_prod)
-                                        <img loading="lazy" src="{{ asset('storage/'.$images_prod[0]) }}" width="330"
+                                    @if ($product->images && count($product->images) > 0)
+                                        <img loading="lazy" src="{{ asset('storage/'.$product->images[0]) }}" width="330"
                                             height="400" alt="Cropped Faux leather Jacket" class="pc__img pc__img-second">
                                     @endif
 
@@ -478,7 +469,7 @@
                                 </button>
                             </div>
                         </div>
-                        
+
                     @endforeach
                 </div><!-- /.swiper-wrapper -->
             </div><!-- /.swiper-container js-swiper-slider -->

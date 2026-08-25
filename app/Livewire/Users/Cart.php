@@ -19,6 +19,8 @@ class Cart extends Component
 
     public float $total = 0;
 
+    public float $tax = 0;
+
     public array $quantities = [];
 
     public array $subtotals = [];
@@ -106,6 +108,7 @@ class Cart extends Component
 
         $this->subtotal = $data['subtotal'];
         $this->discount = $data['discount'];
+        $this->tax = $data['tax'];
         $this->total = $data['total'];
     }
 
@@ -153,8 +156,6 @@ class Cart extends Component
      */
     public function checkout()
     {
-        session()->flash('subtotal', $this->subtotal);
-
         return $this->redirectRoute('user.checkout', navigate: true);
     }
 

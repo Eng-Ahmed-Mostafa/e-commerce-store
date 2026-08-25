@@ -63,6 +63,18 @@ class RepositoryProvider extends ServiceProvider
             \App\Interface\Api\User\Carts\CartInterface::class,
             \App\Interface\Api\User\Carts\CartRepository::class
         );
+        $this->app->bind(
+            \App\Interface\Http\User\Orders\OrderInterface::class,
+            \App\Interface\Http\User\Orders\OrderRepository::class
+        );
+        $this->app->bind(
+            \App\Interface\Http\User\Checkouts\CheckoutInterface::class,
+            \App\Interface\Http\User\Checkouts\CheckoutRepository::class
+        );
+        $this->app->bind(
+            \App\Interface\Http\User\Details\DetailInterface::class,
+            \App\Interface\Http\User\Details\DetailRepository::class
+        );
     }
 
     /**

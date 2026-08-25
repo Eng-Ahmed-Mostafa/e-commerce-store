@@ -2,15 +2,21 @@
 
 namespace App\Livewire\Users\Dashboard;
 
-use App\Models\Order;
+use App\Interface\Http\User\Orders\OrderInterface;
 use Livewire\Component;
-use Illuminate\Support\Facades\Auth;
 
 class Orders extends Component
 {
+    protected OrderInterface $orderRepository;
+
+    public function boot(OrderInterface $orderRepository)
+    {
+        $this->orderRepository = $orderRepository;
+    }
+
     public function render()
     {
-        $orders = Order::where('user_id',Auth::id())->get();
+        $orders = $this->orderRepository->getOrders();
         return view('livewire.users.dashboard.orders',compact('orders'))->layout('layouts.user');
     }
 }

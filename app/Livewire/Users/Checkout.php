@@ -2,56 +2,126 @@
 
 namespace App\Livewire\Users;
 
-use App\Models\Cart;
-use App\Models\Order;
-use App\Models\Detail;
-use App\Models\OrderItem;
-use Livewire\Component;
-use App\Models\ShippingDetails;
-use PhpParser\Node\Expr\FuncCall;
+use App\Interface\Http\User\Carts\CartInterface;
+use App\Interface\Http\User\Checkouts\CheckoutInterface;
+use App\Interface\Http\User\Details\DetailInterface;
+use App\Interface\Http\User\Orders\OrderInterface;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
+use Livewire\Component;
 
 class Checkout extends Component
 {
     public $shippingdeltails;
+
     public $full_name;
+
     public $phone;
+
     public $pincode;
+
     public $state;
+
     public $town;
+
     public $no_building;
+
     public $area;
+
     public $landmark;
+
     public $cart;
+
     public $subtotal;
+
     public $total;
 
-    public function mount() {
-        $this->cart = Cart::where('user_id',Auth::id())->orWhere('session_id',session()->id())->with('items.product')->first();
-        
+    protected CheckoutInterface $checkoutRepository;
+
+    protected CartInterface $cartRepository;
+
+    protected OrderInterface $orderRepository;
+
+    protected DetailInterface $detailRepository;
+
+    public function boot(
+        CheckoutInterface $checkoutRepository,
+        CartInterface $cartRepository,
+        OrderInterface $orderRepository,
+        DetailInterface $detailRepository
+    ) {
+        $this->checkoutRepository = $checkoutRepository;
+        $this->cartRepository = $cartRepository;
+        $this->orderRepository = $orderRepository;
+        $this->detailRepository = $detailRepository;
     }
 
-    public function save() {
-        $this->validate([
+    public function mount()
+    {
+        $this->cart = $this->cartRepository->findCartBySession();
+        if (! $this->cart) {
+            abort(404, 'Cart not found');
+        }
+
+        $this->cart->load('items.product', 'coupon');
+    }
+
+    public function rules()
+    {
+        return [
             'full_name' => 'required',
             'phone' => 'required',
             'pincode' => 'required',
             'state' => 'required',
             'town' => 'required',
-        ]);
+        ];
+    }
 
-        $order = Order::create([
-            'subtotal' => session('total'),
-            'discount' => $this->cart->discount_value ?? 0,
-            'tax' => 19,
-            'total' => $this->cart->total,
+    public function save()
+    {
+        $this->validate();
+
+        $orderData = $this->orderData();
+        $order = $this->orderRepository->createOrder($orderData);
+
+        $detailData = $this->detailData();
+        $detailData['order_id'] = $order->id;
+        
+        $this->detailRepository->createDetail($detailData);
+
+        foreach ($this->cart->items as $item) {
+            $this->orderRepository->createItem($order->id, $item);
+        }
+
+        session()->flash('messafe', 'ordered success');
+        $this->redirectRoute('confirmation', navigate: true);
+
+    }
+
+    public function orderData()
+    {
+        $coupon = $this->cart->coupon;
+
+        $data = $this->cartRepository->calculateTotalForCart(
+            $this->cart,
+            $coupon?->type ?? 'fixed',
+            $coupon?->value ?? 0
+        );
+
+        return [
+            'discount' => $data['discount'],
+            'tax' => $data['tax'],
+            'total' => $data['total'],
             'status' => 'ordered',
-            'total_amount' => $this->collectTotal(),
+            'total_amount' => $data['subtotal'],
             'ordered_date' => Date::now(),
             'user_id' => Auth::id(),
-        ]);
-        Detail::create([
+        ];
+    }
+
+    public function detailData()
+    {
+        return [
             'full_name' => $this->full_name,
             'phone' => $this->phone,
             'pincode' => $this->pincode,
@@ -60,25 +130,7 @@ class Checkout extends Component
             'no_building' => $this->no_building,
             'area' => $this->area,
             'landmark' => $this->landmark,
-            'order_id' => $order->id
-        ]);
-        foreach($this->cart->items as $item) {
-            OrderItem::create([
-                'order_id' => $order->id,
-                'product_id' => $item->product->id,
-                'quantity' => $item->quantity,
-                'price' => $item->price
-            ]);
-        }
-
-        session()->flash('messafe','ordered success');
-        $this->redirectRoute('confirmation',navigate:true);
-    
-    }
-
-    public function collectTotal()
-    {
-        return $this->cart->total + ($this->cart->total / 19);
+        ];
     }
 
     public function render()

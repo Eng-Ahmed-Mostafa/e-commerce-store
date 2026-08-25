@@ -11,7 +11,7 @@ class CartRepository implements CartInterface
 {
     private float $taxRate = 19; // Assuming a fixed tax rate of 19%
 
-    //! Cart methods
+    // ! Cart methods
     /**
      * Summary of getCarts
      */
@@ -51,8 +51,11 @@ class CartRepository implements CartInterface
     /**
      * Summary of calculateTotalForCart
      */
-    public function calculateTotalForCart(Cart $cart, string $discountType = 'fixed', float $discountValue = 0): array
-    {
+    public function calculateTotalForCart(
+        Cart $cart,
+        string $discountType = 'fixed',
+        float $discountValue = 0
+    ): array {
         $cart->load('items.product');
 
         $subtotal = $cart->items->sum(function ($item) {
@@ -61,21 +64,30 @@ class CartRepository implements CartInterface
             return $price * $item->quantity;
         });
 
-        $discount = $this->calcDiscount($subtotal, $discountType, $discountValue);
+        $discount = $this->calcDiscount(
+            $subtotal,
+            $discountType,
+            $discountValue
+        );
 
         $afterDiscount = max(0, $subtotal - $discount);
 
-        $tax = $this->calcTax($afterDiscount, $this->taxRate);
+        $tax = $this->calcTax(
+            $afterDiscount,
+            $this->taxRate
+        );
 
         $total = $afterDiscount + $tax;
 
         $cart->update([
             'total' => $total,
+            'discount_value' => $discount,
         ]);
 
         return [
             'subtotal' => $subtotal,
             'discount' => $discount,
+            'tax' => $tax,
             'total' => $total,
         ];
     }
@@ -102,7 +114,7 @@ class CartRepository implements CartInterface
         return $amount * ($taxRate / 100);
     }
 
-    //! CartItem methods
+    // ! CartItem methods
     /**
      * Summary of getItemById
      */
@@ -127,7 +139,7 @@ class CartRepository implements CartInterface
         $item->delete();
     }
 
-    //! Coupon methods
+    // ! Coupon methods
     /**
      * Summary of getCouponByCode
      */
