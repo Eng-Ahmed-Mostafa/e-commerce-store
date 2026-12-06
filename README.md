@@ -1,61 +1,55 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CV E-commerce
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A single-vendor e-commerce application on Laravel 12 with two front doors: a Blade + Livewire storefront and admin panel for the web, and a JWT-protected JSON API for mobile clients.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Storefront** - home page, shop listing, product details, cart, checkout and order confirmation, all Livewire components.
+- **Cart** - add and remove items, increment and decrement quantities, and apply coupons.
+- **Checkout and orders** - shipping details are saved against the user, an order and its items are created, and the customer lands on a confirmation page.
+- **Payments** - Paymob integration in `app/Services/PaymobService.php`: authenticate, register the order, request a payment key, and handle the Paymob callback that marks the order paid. Exposed as `GET /api/order/{order}/pay` plus `POST /api/paymob/callback`.
+- **Customer dashboard** - order history and saved addresses.
+- **Admin panel** - Livewire CRUD screens for users, categories, brands, products, orders and coupons, behind a role middleware (`role:admin`).
+- **JSON API for mobile** - JWT authentication (`tymon/jwt-auth`) with register, login, current user and logout; cart and order routes for customers; product, category, brand, coupon and order routes for admins.
+- **GitHub login** - Laravel Socialite sign-in that finds the user by email or creates one.
+- **Repository pattern** - separate interface and repository pairs for the web layer (`app/Interface/Http/...`) and the API layer (`app/Interface/Api/...`), bound in `RepositoryProvider`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| | |
+|---|---|
+| Language | PHP 8.2+ |
+| Framework | Laravel 12 (`laravel/framework ^12.0`) |
+| UI | Livewire 3.6, Blade, Bootstrap 5, Tailwind CSS 4, Sass |
+| API auth | `tymon/jwt-auth` 2.2, Laravel Sanctum 4 |
+| OAuth | Laravel Socialite 5 |
+| Web auth | `laravel/ui` 4.6 |
+| Build | Vite 7 |
+| Database | SQLite by default, MySQL works unchanged |
 
-## Learning Laravel
+## Running locally
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+git clone https://github.com/Eng-Ahmed-Mostafa/cv_e-commerce.git
+cd cv_e-commerce
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan jwt:secret
+php artisan migrate
+npm install && npm run dev
+php artisan serve
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Some values the code reads are not in `.env.example` yet, so add them when you need those features:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `JWT_SECRET` - written by `php artisan jwt:secret` (required by the API).
+- `PAYMOB_API_KEY`, `PAYMOB_INTEGRATION_ID`, `PAYMOB_BASE_URL` - used by `PaymobService` for checkout.
+- `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_REDIRECT_URI` - for the GitHub sign-in route.
 
-## Laravel Sponsors
+## What it demonstrates
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Two APIs in one codebase: session-authenticated Livewire pages and a JWT-authenticated JSON API.
+- A real payment gateway flow (order registration → payment key → callback) kept behind a service class.
+- Repository pattern with separate contracts per layer.
+- A complete purchase path from cart to paid order, plus the admin screens that manage the catalogue behind it.
