@@ -375,7 +375,7 @@
                                                     class="pc__img"></a>
                                         </div>
 
-                                        @foreach ($product->images as $img)
+                                        @foreach ($product->images ?? [] as $img)
                                             <div class="swiper-slide">
                                                 <a href="{{ route('details', ['product' => $product->id]) }}"><img
                                                         loading="lazy" src="{{ asset('storage/' . $img) }}"

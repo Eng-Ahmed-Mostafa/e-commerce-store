@@ -19,7 +19,7 @@
                                     </a>
                                 </div>
 
-                                @foreach ($product->images as $img)
+                                @foreach ($product->images ?? [] as $img)
                                     <div class="swiper-slide product-single__image-item">
                                         <img loading="lazy" class="h-auto" src="{{ asset('storage/'.$img) }}"
                                             width="674" height="674" alt="" />
@@ -52,7 +52,7 @@
                                         alt="" /></div>
 
 
-                                    @foreach ($product->images as $img)
+                                    @foreach ($product->images ?? [] as $img)
                                         <div class="swiper-slide product-single__image-item"><img loading="lazy"
                                                 class="h-auto" src="{{ asset('storage/'.$img) }}" width="104"
                                                 height="104" alt="" /></div>
