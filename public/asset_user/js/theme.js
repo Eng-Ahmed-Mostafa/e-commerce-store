@@ -1357,7 +1357,9 @@ function pureFadeOut(e) {
     return false;
   });
 
-  if($('[data-fancybox="gallery"]').length > 0) {
+  // The fancybox plugin is not loaded by the layout, so calling it threw on the
+  // product page and stopped the rest of this script from binding.
+  if($.fn.fancybox && $('[data-fancybox="gallery"]').length > 0) {
     $('[data-fancybox="gallery"]').fancybox({
       backFocus: false
     });
