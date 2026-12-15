@@ -306,6 +306,12 @@
                     {{ session('success') }}
                 </div>
             @endif
+            @if (session('error'))
+                <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 5000)" x-show="show" x-transition
+                    class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
 
             <div class="d-flex justify-content-between mb-4 pb-md-2">
                 <div class="breadcrumb mb-0 d-none d-md-block flex-grow-1">

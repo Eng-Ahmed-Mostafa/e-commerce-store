@@ -44,12 +44,25 @@ class Shop extends Component
 
         $product = Product::findOrFail($productId);
 
+        if ($product->quantity < 1) {
+            session()->flash('error', 'This product is out of stock.');
+
+            return;
+        }
+
         $item = CartItem::where('cart_id', $cart->id)
             ->where('product_id', $product->id)
             ->first();
 
         if($item) {
+            if ($item->quantity + 1 > $product->quantity) {
+                session()->flash('error', 'You cannot add more of this product than the quantity in stock.');
+
+                return;
+            }
+
             $item->quantity += 1;
+            $item->price = $product->sale_price ?? $product->price;
             $item->save();
         } else {
             CartItem::create([
@@ -59,6 +72,10 @@ class Shop extends Component
                 'price' => $product->sale_price ?? $product->price,
             ]);
         }
+
+        // The items were loaded before the line was created or changed, so the
+        // cart total has to be recalculated from fresh rows.
+        $cart->load('items');
 
         $cart->total = $cart->items->sum(function($item) {
             return $item->price * $item->quantity;
