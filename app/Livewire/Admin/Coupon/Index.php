@@ -111,7 +111,7 @@ class Index extends Component
             $this->resetForm();
             session()->flash('success', 'Coupon created successfully.');
 
-            $this->redirectRoute('admin.coupons', navigate: true);
+            $this->redirectRoute('admin.coupon', navigate: true);
         } catch (\Exception $e) {
             session()->flash('error', 'Failed to create coupon: ' . $e->getMessage());
         }
@@ -138,7 +138,7 @@ class Index extends Component
             $this->resetForm();
             session()->flash('success', 'Coupon updated successfully.');
 
-            $this->redirectRoute('admin.coupons', navigate: true);
+            $this->redirectRoute('admin.coupon', navigate: true);
         } catch (\Exception $e) {
             session()->flash('error', 'Failed to update coupon: ' . $e->getMessage());
         }

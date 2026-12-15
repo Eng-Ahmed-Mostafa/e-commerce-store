@@ -26,9 +26,17 @@ class CartRepository implements CartInterface
     public function findCartBySession(): ?Cart
     {
         if (Auth::check()) {
-            return Cart::where('user_id', Auth::id())
+            $cart = Cart::where('user_id', Auth::id())
                 ->with('items.product', 'coupon')
                 ->first();
+
+            return $cart ?? $this->adoptGuestCart();
+        }
+
+        $cart = $this->cartFromSessionKey();
+
+        if ($cart) {
+            return $cart;
         }
 
         return Cart::where('session_id', session()->id())
@@ -37,15 +45,55 @@ class CartRepository implements CartInterface
     }
 
     /**
+     * The cart this browser built as a guest. It is remembered by id in the
+     * session because Laravel issues a new session id when someone signs in,
+     * which used to leave the cart behind and start the customer over with an
+     * empty one.
+     */
+    private function cartFromSessionKey(): ?Cart
+    {
+        $id = session('cart_id');
+
+        if (! $id) {
+            return null;
+        }
+
+        return Cart::whereKey($id)
+            ->whereNull('user_id')
+            ->with('items.product', 'coupon')
+            ->first();
+    }
+
+    /**
+     * Attach the guest cart to the customer who just signed in.
+     */
+    private function adoptGuestCart(): ?Cart
+    {
+        $cart = $this->cartFromSessionKey();
+
+        if (! $cart) {
+            return null;
+        }
+
+        $cart->update(['user_id' => Auth::id()]);
+
+        return $cart->fresh(['items.product', 'coupon']);
+    }
+
+    /**
      * Summary of create
      */
     public function create(float $total = 0): Cart
     {
-        return Cart::create([
+        $cart = Cart::create([
             'user_id' => Auth::id(),
             'session_id' => session()->id(),
             'total' => $total,
         ]);
+
+        session(['cart_id' => $cart->id]);
+
+        return $cart;
     }
 
     /**
