@@ -19,10 +19,10 @@
     <div class="wg-box">
         <div class="flex items-center justify-between gap10 flex-wrap">
             <div class="wg-filter flex-grow">
-                <form class="form-search">
+                <form class="form-search" onsubmit="return false">
                     <fieldset class="name">
-                        <input type="text" placeholder="Search here..." class="" name="name" tabindex="2"
-                            value="" aria-required="true" required="">
+                        <input type="text" placeholder="Search brands by name" class="" name="search" tabindex="2"
+                            wire:model.live.debounce.400ms="search" autocomplete="off">
                     </fieldset>
                     <div class="button-submit">
                         <button class="" type="submit"><i class="icon-search"></i></button>
@@ -76,7 +76,15 @@
                         </tr>
                     @endforeach
 
-                </tbody>
+                                        @if ($brands->isEmpty())
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    {{ $search !== '' ? 'No brands found matching "' . $search . '".' : 'No brands yet.' }}
+                                </td>
+                            </tr>
+                        @endif
+
+</tbody>
             </table>
         </div>
         <div class="divider"></div>

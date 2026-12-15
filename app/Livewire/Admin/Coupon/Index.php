@@ -5,6 +5,7 @@ namespace App\Livewire\Admin\Coupon;
 use App\Enum\ModeType;
 use App\Interface\Http\Admin\Coupons\CouponInterface;
 use App\Models\Coupon;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -27,6 +28,10 @@ class Index extends Component
     public string $expiry_date = '';
     public string $max_uses = '';
     public bool $one_per_customer = false;
+
+    /** Search term kept in the query string so it survives pagination. */
+    #[Url]
+    public string $search = '';
 
     /**
      * Summary of boot
@@ -72,9 +77,17 @@ class Index extends Component
      * Summary of render
      * @return \Illuminate\Contracts\View\View|\Illuminate\Contracts\View\Factory
      */
+    public function updatedSearch(): void
+    {
+        $this->search = trim($this->search);
+        $this->resetPage();
+    }
+
     public function render()
     {
-        $coupons = $this->protectedRepository->getAllPaginated(10);
+        $coupons = Coupon::query()
+            ->when($this->search !== '', fn ($query) => $query->where('code', 'like', '%' . $this->search . '%'))
+            ->paginate(10);
         return view('livewire.admin.coupon.index',compact('coupons'))->layout('layouts.admin');
     }
 

@@ -8,6 +8,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
@@ -39,6 +40,10 @@ class Index extends Component
     public string $brand_id = '';
     public string $existingImage = '';
     public array $existingImages = [];
+
+    /** Search term kept in the query string so it survives pagination. */
+    #[Url]
+    public string $search = '';
 
     public  $categories;
     public $brands;
@@ -97,9 +102,23 @@ class Index extends Component
      * Summary of render
      * @return \Illuminate\Contracts\View\View|\Illuminate\Contracts\View\Factory
      */
+    public function updatedSearch(): void
+    {
+        $this->search = trim($this->search);
+        $this->resetPage();
+    }
+
     public function render()
     {
-        $products = Product::paginate(10);
+        $products = Product::query()
+            ->when($this->search !== '', function ($query) {
+                $term = '%' . $this->search . '%';
+
+                $query->where(function ($query) use ($term) {
+                    $query->where('name', 'like', $term)->orWhere('SKU', 'like', $term);
+                });
+            })
+            ->paginate(10);
         $this->categories = Category::get();
         $this->brands = Brand::get();
         return view('livewire.admin.product.index', compact('products'))->layout('layouts.admin');

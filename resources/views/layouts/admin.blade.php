@@ -184,10 +184,13 @@
                                 </div>
 
 
-                                <form class="form-search flex-grow">
+                                {{-- The header search sends you to the orders list with a search term;
+                                     that list is the one place where a global search makes sense. --}}
+                                <form class="form-search flex-grow" method="GET" action="{{ route('admin.orders') }}">
                                     <fieldset class="name">
-                                        <input type="text" placeholder="Search here..." class="show-search" name="name"
-                                            tabindex="2" value="" aria-required="true" required="">
+                                        <input type="text" placeholder="Search orders by number, customer or phone"
+                                            class="show-search" name="search" tabindex="2"
+                                            value="{{ request('search') }}" autocomplete="off">
                                     </fieldset>
                                     <div class="button-submit">
                                         <button class="" type="submit"><i class="icon-search"></i></button>

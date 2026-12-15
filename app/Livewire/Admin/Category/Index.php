@@ -6,6 +6,7 @@ use App\Enum\ModeType;
 use App\Interface\Http\Admin\Categories\CategoryInterface;
 use App\Models\Category;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -33,6 +34,10 @@ class Index extends Component
 
     // Existing images from database [array,string]
     public array $existingImages = [];
+
+    /** Search term kept in the query string so it survives pagination. */
+    #[Url]
+    public string $search = '';
 
     /**
      * Summary of boot
@@ -77,9 +82,19 @@ class Index extends Component
      * Summary of render
      * @return \Illuminate\Contracts\View\View
      */
+    public function updatedSearch(): void
+    {
+        $this->search = trim($this->search);
+        $this->resetPage();
+    }
+
     public function render()
     {
-        $categories = $this->mode === ModeType::DISPLAY ? $this->categoryRepository->getAllPaginated() : collect();
+        $categories = $this->mode === ModeType::DISPLAY
+            ? Category::query()
+                ->when($this->search !== '', fn ($query) => $query->where('name', 'like', '%' . $this->search . '%'))
+                ->paginate(10)
+            : collect();
         return view('livewire.admin.category.index', compact('categories'))->layout('layouts.admin');
     }
 

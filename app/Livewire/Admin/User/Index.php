@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -27,6 +28,10 @@ class Index extends Component
     public ?string $confirm_password;
     private UserInterface $userRepository;
     public UserSetting $mode = UserSetting::DISPLAY;
+
+    /** Search term kept in the query string so it survives pagination. */
+    #[Url]
+    public string $search = '';
 
     public function boot(UserInterface $userRepository)
     {
@@ -50,9 +55,24 @@ class Index extends Component
         }
     }
 
+    public function updatedSearch(): void
+    {
+        $this->search = trim($this->search);
+        $this->resetPage();
+    }
+
     public function render()
     {
-        $users = User::with('orders')->paginate(10);
+        $users = User::query()
+            ->with('orders')
+            ->when($this->search !== '', function ($query) {
+                $term = '%' . $this->search . '%';
+
+                $query->where(function ($query) use ($term) {
+                    $query->where('name', 'like', $term)->orWhere('email', 'like', $term);
+                });
+            })
+            ->paginate(10);
         return view('livewire.admin.user.index',compact('users'))->layout('layouts.admin');
     }
 

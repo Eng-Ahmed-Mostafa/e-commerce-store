@@ -5,6 +5,7 @@ namespace App\Livewire\Admin\Brand;
 use App\Enum\ModeType;
 use App\Interface\Http\Admin\Brands\BrandInterface;
 use App\Models\Brand;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -32,6 +33,10 @@ class Index extends Component
     public $image = null;
 
     public string $existingImage = '';
+
+    /** Search term kept in the query string so it survives pagination. */
+    #[Url]
+    public string $search = '';
 
     /**
      * Summary of boot
@@ -76,9 +81,19 @@ class Index extends Component
      * Summary of render
      * @return \Illuminate\Contracts\View\View
      */
+    public function updatedSearch(): void
+    {
+        $this->search = trim($this->search);
+        $this->resetPage();
+    }
+
     public function render()
     {
-        $brands = $this->mode === ModeType::DISPLAY ? $this->brandRepository->getAllPaginated() : collect();
+        $brands = $this->mode === ModeType::DISPLAY
+            ? Brand::query()
+                ->when($this->search !== '', fn ($query) => $query->where('name', 'like', '%' . $this->search . '%'))
+                ->paginate(10)
+            : collect();
         return view('livewire.admin.brand.index', compact('brands'))->layout('layouts.admin');
     }
 
