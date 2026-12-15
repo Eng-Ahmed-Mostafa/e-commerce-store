@@ -4,6 +4,7 @@ namespace App\Livewire\Users;
 
 use App\Interface\Http\User\Carts\CartInterface;
 use App\Models\Cart as ModelsCart;
+use App\Models\CartItem;
 use Livewire\Component;
 
 class Cart extends Component
@@ -58,11 +59,26 @@ class Cart extends Component
     }
 
     /**
+     * Load a cart item only when it belongs to the cart shown to this visitor,
+     * so an item id from another cart cannot be changed or removed.
+     */
+    private function findOwnedItem($itemId): ?CartItem
+    {
+        if (! $this->cart) {
+            return null;
+        }
+
+        $item = $this->cartRepository->getItemById($itemId);
+
+        return $item && $item->cart_id === $this->cart->id ? $item : null;
+    }
+
+    /**
      * Summary of increment
      */
     public function increment($itemId)
     {
-        $item = $this->cartRepository->getItemById($itemId);
+        $item = $this->findOwnedItem($itemId);
 
         if ($item && $this->quantities[$itemId] < $item->product->quantity) {
             $this->quantities[$itemId]++;
@@ -80,7 +96,7 @@ class Cart extends Component
      */
     public function decrement($itemId)
     {
-        $item = $this->cartRepository->getItemById($itemId);
+        $item = $this->findOwnedItem($itemId);
 
         if ($item && $this->quantities[$itemId] > 1) {
             $this->quantities[$itemId]--;
@@ -175,7 +191,7 @@ class Cart extends Component
      */
     public function removeItem($itemId)
     {
-        $item = $this->cartRepository->getItemById($itemId);
+        $item = $this->findOwnedItem($itemId);
 
         if ($item) {
             $this->cartRepository->removeItem($item);
