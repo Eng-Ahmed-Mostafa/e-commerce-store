@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
 
 <head>
-    <title>SurfsideMedia</title>
+    <title>Ahmed Mostafa - Admin</title>
     <meta charset="utf-8">
     <meta name="author" content="themesflat.com">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -13,8 +13,10 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('asset_admin/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('asset_admin/font/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('asset_admin/icon/style.css') }}">
-    <link rel="shortcut icon" href="{{ asset('asset_admin/images/favicon.ico') }}">
-    <link rel="apple-touch-icon-precomposed" href="{{ asset('asset_admin/images/favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon/favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon/favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon/apple-touch-icon.png') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('asset_admin/css/sweetalert.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('asset_admin/css/custom.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('asset_admin/css/theme.css') }}">
