@@ -280,7 +280,7 @@
 
             <div class="logo">
                 <a href="{{ route('home') }}">
-                    <img src="{{ asset('asset_user/images/logo.png') }}" alt="Uomo" class="logo__image d-block" />
+                    <span class="wordmark">Ahmed Mostafa</span>
                 </a>
             </div>
 
@@ -401,7 +401,7 @@
             <div class="header-desk header-desk_type_1">
                 <div class="logo">
                     <a href="{{ route('home') }}">
-                        <img src="{{ asset('asset_user/images/logo.png') }}" alt="Uomo" class="logo__image d-block" />
+                        <span class="wordmark">Ahmed Mostafa</span>
                     </a>
                 </div>
 
@@ -516,7 +516,7 @@
                 <div class="footer-column footer-store-info col-12 mb-4 mb-lg-0">
                     <div class="logo">
                         <a href="{{ route('home') }}">
-                            <img src="{{ asset('asset_user/images/logo.png') }}" alt="SurfsideMedia" class="logo__image d-block" />
+                            <span class="wordmark">Ahmed Mostafa</span>
                         </a>
                     </div>
                     {{-- Store details come from config/store.php; nothing is shown until it is set. --}}

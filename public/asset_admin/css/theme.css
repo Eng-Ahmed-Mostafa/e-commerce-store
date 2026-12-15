@@ -442,9 +442,26 @@ select option { background: var(--Input); color: var(--Heading); }
 .section-menu-left ::-webkit-scrollbar { width: 8px; background: var(--Rail); }
 .section-menu-left ::-webkit-scrollbar-thumb { background: var(--Stroke-Strong); border-radius: 999px; }
 
-/* the admin logo is a dark wordmark on a dark rail: same light plate as the store */
+/* the admin logo is the same text wordmark, on the rail */
 .box-logo #site-logo-inner,
-.box-logo .logo { background: rgba(255, 255, 255, .94); border-radius: 8px; padding: 4px 10px; display: inline-flex; }
+.box-logo .logo { display: inline-flex; padding: 4px 10px; }
+
+/* the 27px box matches the old raster logo so the rail header does not move */
+.wordmark--admin {
+    display: inline-block;
+    height: 30px;
+    line-height: 30px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--Heading);
+    white-space: nowrap;
+}
+
+.wordmark--admin:hover,
+.wordmark--admin:focus { color: var(--Heading); }
 
 /* the content region behind the cards is the canvas, not a light panel */
 .layout-wrap,

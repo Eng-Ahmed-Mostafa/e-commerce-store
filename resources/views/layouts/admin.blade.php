@@ -35,7 +35,7 @@
                 <div class="section-menu-left">
                     <div class="box-logo">
                         <a href="{{ route('home') }}" id="site-logo-inner">
-                            <img class="" id="logo_header" alt="" src="{{ asset('asset_admin/images/logo/logo.png') }}">
+                            <span class="wordmark wordmark--admin" id="logo_header">Ahmed Mostafa</span>
                         </a>
                         <div class="button-show-hide">
                             <i class="icon-menu-left"></i>
@@ -175,9 +175,7 @@
                         <div class="wrap">
                             <div class="header-left">
                                 <a href="{{ route('admin.dashboard') }}">
-                                    <img class="" id="logo_header_mobile" alt="" src="{{ asset('asset_admin/images/logo/logo.png') }}"
-                                        data-light="{{ asset('asset_admin/images/logo/logo.png') }}" data-dark="{{ asset('asset_admin/images/logo/logo.png') }}"
-                                        data-width="154px" data-height="52px" data-retina="{{ asset('asset_admin/images/logo/logo.png') }}">
+                                    <span class="wordmark wordmark--admin" id="logo_header_mobile">Ahmed Mostafa</span>
                                 </a>
                                 <div class="button-show-hide">
                                     <i class="icon-menu-left"></i>
