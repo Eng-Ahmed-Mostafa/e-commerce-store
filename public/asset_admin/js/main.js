@@ -213,7 +213,8 @@
     select_colors_theme();
     icon_function();
     box_search();
-    retinaLogos();
+    // retinaLogos() was called here but never defined, so it threw on every
+    // admin page and stopped preloader() and anything after it from running.
     preloader();
 
   });
