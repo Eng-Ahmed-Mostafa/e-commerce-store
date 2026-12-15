@@ -54,7 +54,7 @@
                                             <img src="{{ \App\Support\Media::url($user->image) }}" alt="{{ $user->name }}"
                                                 class="image">
                                         @else
-                                            <img src="{{ asset('storage/users/user.png') }}" alt="Default User Image"
+                                            <img src="{{ asset('asset_admin/images/avatar/user-1.png') }}" alt="Default User Image"
                                                 class="image">
                                         @endif
 
