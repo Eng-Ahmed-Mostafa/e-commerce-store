@@ -25,6 +25,8 @@ class Index extends Component
     public string $value = '';
     public string $cart_value = '';
     public string $expiry_date = '';
+    public string $max_uses = '';
+    public bool $one_per_customer = false;
 
     /**
      * Summary of boot
@@ -60,6 +62,8 @@ class Index extends Component
                 $this->value = $coupon->value;
                 $this->cart_value = $coupon->cart_value;
                 $this->expiry_date = $coupon->expiry_date;
+                $this->max_uses = $coupon->max_uses === null ? '' : (string) $coupon->max_uses;
+                $this->one_per_customer = (bool) $coupon->one_per_customer;
             }
         }
     }
@@ -86,6 +90,8 @@ class Index extends Component
             'value' => 'required|numeric|min:0',
             'cart_value' => 'required|numeric|min:0',
             'expiry_date' => 'required|date',
+            'max_uses' => 'nullable|integer|min:1',
+            'one_per_customer' => 'boolean',
         ];
     }
 
@@ -173,6 +179,9 @@ class Index extends Component
             'value' => $this->value,
             'cart_value' => $this->cart_value,
             'expiry_date' => $this->expiry_date,
+            // Empty means the coupon has no overall usage limit.
+            'max_uses' => $this->max_uses === '' ? null : (int) $this->max_uses,
+            'one_per_customer' => $this->one_per_customer,
         ];
     }
 
@@ -187,6 +196,8 @@ class Index extends Component
         $this->value = '';
         $this->cart_value = '';
         $this->expiry_date = '';
+        $this->max_uses = '';
+        $this->one_per_customer = false;
         $this->mode = ModeType::DISPLAY;
     }
 }

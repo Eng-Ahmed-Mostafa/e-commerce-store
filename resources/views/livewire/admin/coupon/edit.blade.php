@@ -65,6 +65,24 @@
                 @enderror
             </fieldset>
             <fieldset class="name">
+                <div class="body-title">Maximum uses</div>
+                <input class="flex-grow" type="number" min="1" placeholder="Leave empty for unlimited" name="max_uses"
+                    wire:model="max_uses">
+                @error('max_uses')
+                    <span class="text-danger">{{ $message }}</span>
+                @enderror
+            </fieldset>
+            <fieldset class="name">
+                <div class="body-title">One use per customer</div>
+                <label class="flex items-center gap10">
+                    <input type="checkbox" name="one_per_customer" wire:model="one_per_customer">
+                    <span class="text-tiny">Refuse a second use by the same customer</span>
+                </label>
+                @error('one_per_customer')
+                    <span class="text-danger">{{ $message }}</span>
+                @enderror
+            </fieldset>
+            <fieldset class="name">
                 <div class="body-title">Expiry Date <span class="tf-color-1">*</span></div>
                 <input class="flex-grow" type="date" placeholder="Expiry Date" name="expiry_date" tabindex="0"
                     value="" aria-required="true" required="" wire:model="expiry_date">

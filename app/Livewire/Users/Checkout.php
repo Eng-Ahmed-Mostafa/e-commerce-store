@@ -2,11 +2,13 @@
 
 namespace App\Livewire\Users;
 
+use App\Exceptions\CouponNotUsableException;
 use App\Exceptions\InsufficientStockException;
 use App\Interface\Http\User\Carts\CartInterface;
 use App\Interface\Http\User\Checkouts\CheckoutInterface;
 use App\Interface\Http\User\Details\DetailInterface;
 use App\Interface\Http\User\Orders\OrderInterface;
+use App\Services\CouponService;
 use App\Services\InventoryService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -49,18 +51,22 @@ class Checkout extends Component
 
     protected InventoryService $inventory;
 
+    protected CouponService $coupons;
+
     public function boot(
         CheckoutInterface $checkoutRepository,
         CartInterface $cartRepository,
         OrderInterface $orderRepository,
         DetailInterface $detailRepository,
-        InventoryService $inventory
+        InventoryService $inventory,
+        CouponService $coupons
     ) {
         $this->checkoutRepository = $checkoutRepository;
         $this->cartRepository = $cartRepository;
         $this->orderRepository = $orderRepository;
         $this->detailRepository = $detailRepository;
         $this->inventory = $inventory;
+        $this->coupons = $coupons;
     }
 
     public function mount()
@@ -98,6 +104,13 @@ class Checkout extends Component
                 // transaction as the order: a refusal leaves no order, no
                 // stock movement and no coupon use behind.
                 $this->inventory->reserve(InventoryService::quantitiesFor($this->cart->items));
+                $this->coupons->redeem(
+                    $this->cart->coupon_id,
+                    Auth::id(),
+                    (float) $orderData['total'],
+                    $order->id
+                );
+
                 $detailData = $this->detailData();
                 $detailData['order_id'] = $order->id;
 
@@ -114,7 +127,7 @@ class Checkout extends Component
 
                 return $order;
             });
-        } catch (InsufficientStockException $e) {
+        } catch (InsufficientStockException | CouponNotUsableException $e) {
             // The cart is untouched, so the customer can adjust it and retry.
             session()->flash('error', $e->getMessage());
 

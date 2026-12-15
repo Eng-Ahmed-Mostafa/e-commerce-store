@@ -24,6 +24,8 @@ class CouponRepository implements CouponInterface
             'value' => $data['value'],
             'cart_value' => $data['cart_value'],
             'expiry_date' => $data['expiry_date'],
+            'max_uses' => $data['max_uses'] ?? null,
+            'one_per_customer' => $data['one_per_customer'] ?? false,
         ]);
         return $coupon;
     }
@@ -40,7 +42,9 @@ class CouponRepository implements CouponInterface
             'type' => $data['type'],
             'value' => $data['value'],
             'cart_value' => $data['cart_value'],
-            'expiry_date' => $data['expiry_date']
+            'expiry_date' => $data['expiry_date'],
+            'max_uses' => $data['max_uses'] ?? null,
+            'one_per_customer' => $data['one_per_customer'] ?? false
         ]);
     }
 

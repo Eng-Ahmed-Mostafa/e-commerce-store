@@ -26,7 +26,9 @@ class CouponRequest extends FormRequest
             'type' => 'required|in:fixed,percentage',
             'value' => 'required|numeric|min:0',
             'cart_value' => 'required|numeric|min:0',
-            'expiry_date' => 'required|date|after_or_equal:today'
+            'expiry_date' => 'required|date|after_or_equal:today',
+            'max_uses' => 'nullable|integer|min:1',
+            'one_per_customer' => 'boolean'
         ];
     }
 }

@@ -42,6 +42,8 @@
                             <th>Type</th>
                             <th>Value</th>
                             <th>Cart Value</th>
+                            <th>Used</th>
+                            <th>Max uses</th>
                             <th>Expiry Date</th>
                             <th>Action</th>
                         </tr>
@@ -54,6 +56,8 @@
                                 <td>{{ $coupon->type }}</td>
                                 <td>{{ $coupon->value }}</td>
                                 <td>{{ $coupon->cart_value }}</td>
+                                <td>{{ $coupon->used_count }}</td>
+                                <td>{{ $coupon->max_uses ?? 'Unlimited' }}</td>
                                 <td>{{ $coupon->expiry_date }}</td>
                                 <td>
                                     <div class="list-icon-function">

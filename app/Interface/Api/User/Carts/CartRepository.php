@@ -178,18 +178,12 @@ class CartRepository implements CartInterface
 
     /**
      * Explain why a coupon cannot be used on a cart worth $subtotal, or return
-     * null when it can be applied.
+     * null when it can be applied. Expiry, minimum cart value, the overall
+     * usage limit and the one-use-per-customer rule all live on the model so
+     * the web and API carts answer the same way.
      */
     public function couponError(Coupon $coupon, float $subtotal): ?string
     {
-        if ($coupon->expiry_date && $coupon->expiry_date->lt(now()->startOfDay())) {
-            return 'This coupon has expired.';
-        }
-
-        if ($coupon->cart_value !== null && $subtotal < (float) $coupon->cart_value) {
-            return 'This coupon needs a cart total of at least ' . number_format((float) $coupon->cart_value, 2) . '.';
-        }
-
-        return null;
+        return $coupon->usageError(Auth::id(), $subtotal);
     }
 }

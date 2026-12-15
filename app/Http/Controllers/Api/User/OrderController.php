@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\User;
 
+use App\Exceptions\CouponNotUsableException;
 use App\Exceptions\InsufficientStockException;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
@@ -10,6 +11,7 @@ use App\Models\Cart;
 use App\Models\Detail;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Services\CouponService;
 use App\Services\InventoryService;
 use App\Services\PaymobService;
 use App\Traits\ApiResponseTrait;
@@ -26,7 +28,8 @@ class OrderController extends Controller
 
     public function __construct(
         private CartInterface $cartRepository,
-        private InventoryService $inventory
+        private InventoryService $inventory,
+        private CouponService $coupons
     ) {
     }
 
@@ -83,7 +86,7 @@ class OrderController extends Controller
 
         try {
             $order = $this->placeOrder($request, $cart, $totals);
-        } catch (InsufficientStockException $e) {
+        } catch (InsufficientStockException | CouponNotUsableException $e) {
             // The cart is untouched, so the customer can adjust it and retry.
             return $this->errorResponse($e->getMessage(), 400);
         }
@@ -111,6 +114,13 @@ class OrderController extends Controller
             // Take the stock and record the coupon use inside the order
             // transaction: a refusal leaves no order behind and keeps the cart.
             $this->inventory->reserve(InventoryService::quantitiesFor($cart->items));
+            $this->coupons->redeem(
+                $cart->coupon_id,
+                Auth::id(),
+                (float) $totals['subtotal'],
+                $order->id
+            );
+
             foreach ($cart->items as $cartItem) {
                 OrderItem::create([
                     'order_id' => $order->id,
