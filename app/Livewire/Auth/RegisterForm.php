@@ -16,7 +16,7 @@ class RegisterForm extends Component
     public function register() {
         $this->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email',
+            'email' => 'required|email|unique:users,email',
             'phone' => 'nullable|string|max:20',
             'password' => 'required|string|min:8|confirmed'
         ]);
