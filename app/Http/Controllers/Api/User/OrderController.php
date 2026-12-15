@@ -198,12 +198,27 @@ class OrderController extends Controller
             return $this->errorResponse('Order Not Found', 403);
         }
 
+        // The customer pays the whole order (items + tax - discount), not only
+        // the item subtotal, so charge total_amount and not total.
+        $amountCents = (int) round($order->total_amount * 100);
+
         $authToken = $paymob->authenticate();
 
+        if (! $authToken) {
+            Log::error('Paymob authentication failed', ['order_id' => $order->id]);
+
+            return $this->errorResponse('Payment could not be initialized', 500);
+        }
+
         try {
-            $paymobOrderId = $paymob->registerOrder($authToken, $order->total * 100, $order->id);
+            $paymobOrderId = $paymob->registerOrder($authToken, $amountCents, $order->id);
         } catch (\Exception $e) {
-            return $this->errorResponse('Paymob Order Error: '.$e->getMessage(), 500);
+            Log::error('Paymob order registration failed', [
+                'order_id' => $order->id,
+                'error' => $e->getMessage(),
+            ]);
+
+            return $this->errorResponse('Payment could not be initialized', 500);
         }
 
         $billing = [
@@ -222,13 +237,15 @@ class OrderController extends Controller
             'state' => 'NA',
         ];
 
-        $paymentToken = $paymob->getPaymentKey($authToken, $order->total * 100, $paymobOrderId, $billing);
+        $paymentToken = $paymob->getPaymentKey($authToken, $amountCents, $paymobOrderId, $billing);
 
         if (! $paymentToken) {
-            return $this->errorResponse('Failed to generate Paymob payment key', 500);
+            Log::error('Paymob payment key generation failed', ['order_id' => $order->id]);
+
+            return $this->errorResponse('Payment could not be initialized', 500);
         }
 
-        $iframeId = env('PAYMOB_IFRAME_ID');
+        $iframeId = config('services.paymob.iframe_id');
         $paymentUrl = "https://accept.paymob.com/api/acceptance/iframes/$iframeId?payment_token=$paymentToken";
 
         return $this->successResponse(['url' => $paymentUrl], 'Payment link created successfully');
