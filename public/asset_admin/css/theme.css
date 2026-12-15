@@ -445,3 +445,16 @@ select option { background: var(--Input); color: var(--Heading); }
 /* the admin logo is a dark wordmark on a dark rail: same light plate as the store */
 .box-logo #site-logo-inner,
 .box-logo .logo { background: rgba(255, 255, 255, .94); border-radius: 8px; padding: 4px 10px; display: inline-flex; }
+
+/* the content region behind the cards is the canvas, not a light panel */
+.layout-wrap,
+.layout-wrap .section-content-right,
+.layout-wrap .section-content-right .main-content,
+.layout-wrap .section-content-right .main-content .main-content-inner,
+.layout-wrap .section-content-right .main-content .main-content-inner .main-content-wrap {
+    background: var(--backdrop);
+}
+.layout-wrap .section-content-right .main-content .bottom-page {
+    background: transparent;
+    color: var(--Note);
+}
