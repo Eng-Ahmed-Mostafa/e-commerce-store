@@ -112,7 +112,7 @@
                             <tbody>
                                 <tr>
                                     <th>Subtotal</th>
-                                    <td>${{ $subtotal ?? 0 }}</td>
+                                    <td>${{ number_format((float) ($subtotal ?? 0), 2) }}</td>
                                 </tr>
                                 <tr>
                                     <th>Shipping</th>
@@ -141,7 +141,7 @@
                                 </tr>
                                 <tr>
                                     <th>VAT</th>
-                                    <td>$19</td>
+                                    <td>${{ number_format(max(0, (float) ($cart->total ?? 0) - ((float) ($subtotal ?? 0) - (float) ($discount ?? 0))), 2) }}</td>
                                 </tr>
                                 <tr>
                                     <th>Discount</th>
@@ -149,7 +149,7 @@
                                 </tr>
                                 <tr>
                                     <th>Total</th>
-                                    <td><strong>${{ $cart->total ?? 0}}</strong></td>
+                                    <td><strong>${{ number_format((float) ($cart->total ?? 0), 2) }}</strong></td>
 
                                 </tr>
                             </tbody>

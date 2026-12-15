@@ -127,7 +127,7 @@
                                 <tbody>
                                     <tr>
                                         <th>SUBTOTAL</th>
-                                        <td align="right">${{ session('total') ??  0 }}</td>
+                                        <td align="right">${{ number_format((float) $subtotal, 2) }}</td>
                                     </tr>
                                     <tr>
                                         <th>SHIPPING</th>
@@ -135,11 +135,11 @@
                                     </tr>
                                     <tr>
                                         <th>VAT</th>
-                                        <td align="right">$19</td>
+                                        <td align="right">${{ number_format((float) $tax, 2) }}</td>
                                     </tr>
                                     <tr>
                                         <th>TOTAL</th>
-                                        <td align="right">${{ $cart->total }}</td>
+                                        <td align="right">${{ number_format((float) $total, 2) }}</td>
                                     </tr>
                                 </tbody>
                             </table>

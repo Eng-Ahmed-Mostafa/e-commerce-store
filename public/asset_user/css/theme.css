@@ -798,6 +798,23 @@ a:hover { color: var(--accent); }
 .alert-danger { background: var(--danger-soft); border-color: #fecdca; color: #912018; }
 
 /* ------------------------------------------------------- login/register --- */
+.login-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 2.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.login-form .form-control:focus,
+.login-form .form-control_gray:focus,
+.form-control_gray:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12) !important;
+    outline: 0 !important;
+}
+
+.form-control_gray { border: 1px solid var(--line); }
 .login-register .nav-tabs { border-bottom: 1px solid var(--line); }
 .login-register .nav-link_underscore {
     color: var(--muted);
@@ -888,4 +905,74 @@ a:hover { color: var(--accent); }
     .pc__title, .pc__title a { font-size: .9rem; }
     .product-card__price { font-size: .92rem; }
     .account-nav { margin-bottom: 1.25rem; }
+}
+
+/* ------------------------------------------- contained filter lists (shop) --- */
+/* The sidebar carries every category and brand; keep the page height sane
+   without hiding anything: each filter list scrolls inside a bounded panel. */
+.shop-sidebar .accordion-collapse .list-unstyled {
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+.shop-sidebar .accordion-collapse .list-unstyled::-webkit-scrollbar { width: 6px; }
+.shop-sidebar .accordion-collapse .list-unstyled::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+}
+.shop-sidebar .accordion-collapse .list-unstyled::-webkit-scrollbar-track { background: transparent; }
+
+/* mobile: the hero stacks instead of overlaying a floating image */
+@media (max-width: 767.98px) {
+    .slideshow .swiper-slide,
+    .slide-split {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2.5rem 0 1rem;
+    }
+
+    .slideshow .slideshow-character,
+    .slideshow .pos_right-center {
+        position: static !important;
+        transform: none !important;
+        order: 2;
+        margin: 1.5rem auto 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .slideshow .slideshow-character__img {
+        width: auto !important;
+        max-width: 78%;
+        max-height: 320px;
+        height: auto;
+    }
+
+    .slideshow .slideshow-text {
+        position: static !important;
+        transform: none !important;
+        order: 1;
+        text-align: center;
+        padding: 0 1.25rem;
+        max-width: 100%;
+    }
+
+    .slideshow .slideshow-text h1 { font-size: 1.9rem; }
+    .slideshow .slideshow-text p { margin-left: auto; margin-right: auto; }
+    .slideshow { min-height: 0 !important; }
+    .slideshow .slideshow-pagination { position: static; justify-content: center; margin: 1rem 0 0; }
+
+    /* product strip: one consistent card width, no clipped slide edges */
+    .products-carousel .swiper-slide,
+    .swiper-container .swiper-slide.product-card-wrapper {
+        width: auto;
+        flex: 0 0 auto;
+    }
+    .products-carousel .product-card { min-width: 190px; }
+    .products-carousel { padding: 0 4px; }
 }

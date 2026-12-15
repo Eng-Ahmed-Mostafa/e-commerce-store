@@ -504,7 +504,7 @@
                         legend: {
                             show: false,
                         },
-                        colors: ['#2377FC', '#FFA500', '#078407', '#FF0000'],
+                        colors: ['#0F766E', '#5EAAA2', '#98A2B3', '#D92D20'],
                         stroke: {
                             show: false,
                         },

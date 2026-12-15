@@ -39,6 +39,8 @@ class Checkout extends Component
 
     public $subtotal;
 
+    public $tax;
+
     public $total;
 
     protected CheckoutInterface $checkoutRepository;
@@ -77,6 +79,19 @@ class Checkout extends Component
         }
 
         $this->cart->load('items.product', 'coupon');
+
+        // Totals shown on the page must come from the same calculation the order
+        // uses, not from a stale session value or a hardcoded VAT figure.
+        $coupon = $this->cart->coupon;
+        $data = $this->cartRepository->calculateTotalForCart(
+            $this->cart,
+            $coupon?->type ?? 'fixed',
+            $coupon?->value ?? 0
+        );
+
+        $this->subtotal = $data['subtotal'];
+        $this->tax = $data['tax'];
+        $this->total = $data['total'];
     }
 
     public function rules()
