@@ -14,16 +14,17 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/',Home::class)->name('home');
 
-Route::middleware(['auth'])->group(function() {
-    
-});
 Route::get('shop',Shop::class)->name('shop');
 Route::get('details/{product}',Details::class)->name('details');
 Route::get('cart',Cart::class)->name('cart');
-Route::get('user/checkout',Checkout::class)->name('user.checkout');
-Route::get('confirmation', Confirmation::class)->name('confirmation');
 
+// Everything below belongs to the signed-in customer: these pages read the
+// current user's cart, orders and delivery details.
+Route::middleware(['auth'])->group(function() {
+    Route::get('user/checkout',Checkout::class)->name('user.checkout');
+    Route::get('confirmation', Confirmation::class)->name('confirmation');
 
-Route::get('addresses',Addresses::class)->name('addresses');
-Route::get('orders',Orders::class)->name('orders');
-Route::get('dashboard',Index::class)->name('dashboard');
+    Route::get('addresses',Addresses::class)->name('addresses');
+    Route::get('orders',Orders::class)->name('orders');
+    Route::get('dashboard',Index::class)->name('dashboard');
+});
