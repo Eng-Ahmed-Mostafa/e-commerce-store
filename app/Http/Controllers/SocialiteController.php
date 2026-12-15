@@ -21,18 +21,27 @@ class SocialiteController extends Controller
             return redirect('/login')->with('error', 'فشل تسجيل الدخول عبر GitHub');
         }
 
-        $user = User::where('email', $githubUser->getEmail())->first();
+        $email = $githubUser->getEmail();
+
+        // A GitHub account can hide its email; without one there is nothing to
+        // identify the account by and the users table has no email to store.
+        if (empty($email)) {
+            return redirect('/login')->with('error', 'فشل تسجيل الدخول عبر GitHub');
+        }
+
+        $user = User::where('email', $email)->first();
 
         if (!$user) {
 
             $user = User::create([
                 'name' => $githubUser->getName() ?? $githubUser->getNickname(),
-                'email' => $githubUser->getEmail(),
+                'email' => $email,
                 'password' => bcrypt(uniqid()), 
             ]);
         }
 
         Auth::login($user);
+        request()->session()->regenerate();
 
         return redirect('/dashboard');
     }
