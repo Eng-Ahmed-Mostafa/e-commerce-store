@@ -14,6 +14,7 @@ class Order extends Model
         'total',
         'status',
         'total_amount',
+        'paid_at',
         'ordered_date',
         'delivered_date',
         'user_id',
@@ -34,5 +35,6 @@ class Order extends Model
     protected $casts = [
         'ordered_date' => 'datetime',
         'delivered_date' => 'datetime',
+        'paid_at' => 'datetime',
     ];
 }

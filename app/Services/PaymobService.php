@@ -6,15 +6,46 @@ use Illuminate\Support\Facades\Http;
 
 class PaymobService
 {
-    protected $baseUrl;
-    protected $apiKey;
-    protected $integrationId;
+    /**
+     * The fields Paymob concatenates (in this exact order) before hashing the
+     * callback payload with the HMAC secret.
+     *
+     * @see https://docs.paymob.com/docs/hmac-calculation
+     */
+    protected const HMAC_FIELDS = [
+        'amount_cents',
+        'created_at',
+        'currency',
+        'error_occured',
+        'has_parent_transaction',
+        'id',
+        'integration_id',
+        'is_3d_secure',
+        'is_auth',
+        'is_capture',
+        'is_refunded',
+        'is_standalone_payment',
+        'is_voided',
+        'order.id',
+        'owner',
+        'pending',
+        'source_data.pan',
+        'source_data.sub_type',
+        'source_data.type',
+        'success',
+    ];
+
+    protected ?string $baseUrl;
+
+    protected ?string $apiKey;
+
+    protected ?string $integrationId;
 
     public function __construct()
     {
-        $this->baseUrl = env('PAYMOB_BASE_URL');
-        $this->apiKey = env('PAYMOB_API_KEY');
-        $this->integrationId = env('PAYMOB_INTEGRATION_ID');
+        $this->baseUrl = config('services.paymob.base_url');
+        $this->apiKey = config('services.paymob.api_key');
+        $this->integrationId = config('services.paymob.integration_id');
     }
 
     public function authenticate()
@@ -60,5 +91,36 @@ class PaymobService
         ]);
 
         return $response->json()['token'] ?? null;
+    }
+
+    /**
+     * Verify the HMAC signature Paymob sends with a transaction callback.
+     *
+     * The signature is a SHA-512 HMAC over the transaction fields in the order
+     * Paymob defines, keyed with the account's HMAC secret. Without this check
+     * anyone who knows the callback URL can post a "success" payload and mark
+     * an order as paid.
+     */
+    public function verifyCallbackSignature(array $payload, ?string $signature): bool
+    {
+        $secret = config('services.paymob.hmac_secret');
+
+        if (empty($secret) || empty($signature)) {
+            return false;
+        }
+
+        $concatenated = '';
+
+        foreach (self::HMAC_FIELDS as $field) {
+            $value = data_get($payload, $field);
+
+            if (is_bool($value)) {
+                $value = $value ? 'true' : 'false';
+            }
+
+            $concatenated .= $value === null ? '' : (string) $value;
+        }
+
+        return hash_equals(hash_hmac('sha512', $concatenated, $secret), strtolower($signature));
     }
 }

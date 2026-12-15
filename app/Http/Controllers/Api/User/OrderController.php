@@ -13,6 +13,7 @@ use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
@@ -233,13 +234,66 @@ class OrderController extends Controller
         return $this->successResponse(['url' => $paymentUrl], 'Payment link created successfully');
     }
 
-    public function paymentCallback(Request $request)
+    /**
+     * Paymob transaction callback.
+     *
+     * Paymob posts the transaction here without any authentication, so the HMAC
+     * signature in the payload is the only proof that the callback really came
+     * from Paymob and that the amount was not tampered with.
+     */
+    public function paymentCallback(Request $request, PaymobService $paymob)
     {
+        $payload = $request->input('obj');
 
-        $order = Order::find($request->obj['order']['merchant_order_id']);
+        if (! is_array($payload) || empty($payload)) {
+            Log::warning('Paymob callback rejected: missing payload', ['ip' => $request->ip()]);
 
-        if ($request->obj['success'] && $order) {
-            $order->update(['status' => 'paiding']);
+            return response()->json(['message' => 'Invalid payload'], 400);
+        }
+
+        if (! $paymob->verifyCallbackSignature($payload, $request->input('hmac'))) {
+            Log::warning('Paymob callback rejected: invalid HMAC signature', [
+                'merchant_order_id' => data_get($payload, 'order.merchant_order_id'),
+                'transaction_id' => data_get($payload, 'id'),
+                'ip' => $request->ip(),
+            ]);
+
+            return response()->json(['message' => 'Invalid signature'], 401);
+        }
+
+        $order = Order::find(data_get($payload, 'order.merchant_order_id'));
+
+        if (! $order) {
+            Log::warning('Paymob callback for an unknown order', [
+                'merchant_order_id' => data_get($payload, 'order.merchant_order_id'),
+            ]);
+
+            return response()->json(['message' => 'Order not found'], 404);
+        }
+
+        if (! filter_var(data_get($payload, 'success'), FILTER_VALIDATE_BOOLEAN)) {
+            Log::info('Paymob payment was not successful', [
+                'order_id' => $order->id,
+                'transaction_id' => data_get($payload, 'id'),
+            ]);
+
+            return response()->json(['message' => 'Payment not successful']);
+        }
+
+        $expectedCents = (int) round($order->total_amount * 100);
+
+        if ((int) data_get($payload, 'amount_cents') !== $expectedCents) {
+            Log::warning('Paymob callback amount does not match the order total', [
+                'order_id' => $order->id,
+                'expected_cents' => $expectedCents,
+                'received_cents' => (int) data_get($payload, 'amount_cents'),
+            ]);
+
+            return response()->json(['message' => 'Amount mismatch'], 422);
+        }
+
+        if (! $order->paid_at) {
+            $order->forceFill(['paid_at' => now(), 'status' => 'ordered'])->save();
         }
 
         return response()->json(['message' => 'Your pay done!']);
