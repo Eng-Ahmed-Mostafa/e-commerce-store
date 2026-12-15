@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Products;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ProductRequest extends FormRequest
 {
@@ -23,7 +24,12 @@ class ProductRequest extends FormRequest
     {
         return [
             'name' => 'required',
-            'slug' => 'required|string|max:255|unique:products,slug',
+            'slug' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('products', 'slug')->ignore($this->route('product')),
+            ],
             'image' => 'nullable|mimes:png,jpg,jpeg|image|max:2048',
             'images.*' => 'nullable|mimes:png,jpg,jpeg|image|max:2048',
             'short_description' => "required|string|max:255",
