@@ -931,7 +931,11 @@ a:hover { color: var(--accent); }
 
 /* ------------------------------------------- contained filter lists (shop) --- */
 /* The sidebar carries every category and brand; keep the page height sane
-   without hiding anything: each filter list scrolls inside a bounded panel. */
+   without hiding anything: each filter list scrolls inside a bounded panel.
+   The categories use `.list`, the brand multi-select `.list-unstyled`, so the
+   rule has to cover both or the page becomes one endless category column. */
+.shop-sidebar .accordion-collapse ul,
+.shop-sidebar .accordion-collapse .list,
 .shop-sidebar .accordion-collapse .list-unstyled {
     max-height: 260px;
     overflow-y: auto;
@@ -940,12 +944,22 @@ a:hover { color: var(--accent); }
     scrollbar-color: var(--line-strong) transparent;
 }
 
+.shop-sidebar .accordion-collapse ul::-webkit-scrollbar,
 .shop-sidebar .accordion-collapse .list-unstyled::-webkit-scrollbar { width: 6px; }
+.shop-sidebar .accordion-collapse ul::-webkit-scrollbar-thumb,
 .shop-sidebar .accordion-collapse .list-unstyled::-webkit-scrollbar-thumb {
     background: var(--line-strong);
     border-radius: 999px;
 }
+.shop-sidebar .accordion-collapse ul::-webkit-scrollbar-track,
 .shop-sidebar .accordion-collapse .list-unstyled::-webkit-scrollbar-track { background: transparent; }
+
+/* the cut row sits right on the scroll edge, so a soft bottom edge shows there is more */
+.shop-sidebar .accordion-collapse ul,
+.shop-sidebar .accordion-collapse .list,
+.shop-sidebar .accordion-collapse .list-unstyled {
+    box-shadow: inset 0 -14px 12px -12px rgba(0, 0, 0, .85);
+}
 
 /* mobile: the hero stacks instead of overlaying a floating image */
 @media (max-width: 767.98px) {
