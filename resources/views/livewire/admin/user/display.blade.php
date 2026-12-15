@@ -51,7 +51,7 @@
                                 <td class="pname">
                                     <div class="image">
                                         @if ($user->image)
-                                            <img src="{{ asset('storage/' . $user->image) }}" alt="{{ $user->name }}"
+                                            <img src="{{ \App\Support\Media::url($user->image) }}" alt="{{ $user->name }}"
                                                 class="image">
                                         @else
                                             <img src="{{ asset('storage/users/user.png') }}" alt="Default User Image"

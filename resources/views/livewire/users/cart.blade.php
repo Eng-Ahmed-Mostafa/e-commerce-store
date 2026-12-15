@@ -3,21 +3,21 @@
     <section class="shop-checkout container">
         <h2 class="page-title">Cart</h2>
         <div class="checkout-steps">
-            <a href="cart.html" class="checkout-steps__item active">
+            <a href="{{ route('cart') }}" class="checkout-steps__item active">
                 <span class="checkout-steps__item-number">01</span>
                 <span class="checkout-steps__item-title">
                     <span>Shopping Bag</span>
                     <em>Manage Your Items List</em>
                 </span>
             </a>
-            <a href="checkout.html" class="checkout-steps__item">
+            <a href="{{ route('user.checkout') }}" class="checkout-steps__item">
                 <span class="checkout-steps__item-number">02</span>
                 <span class="checkout-steps__item-title">
                     <span>Shipping and Checkout</span>
                     <em>Checkout Your Items List</em>
                 </span>
             </a>
-            <a href="order-confirmation.html" class="checkout-steps__item">
+            <a href="{{ route('confirmation') }}" class="checkout-steps__item">
                 <span class="checkout-steps__item-number">03</span>
                 <span class="checkout-steps__item-title">
                     <span>Confirmation</span>
@@ -44,7 +44,7 @@
                                 <tr>
                                     <td>
                                         <div class="shopping-cart__product-item">
-                                            <img loading="lazy" src="{{ asset('storage/' . $item->product->image) }}"
+                                            <img loading="lazy" src="{{ \App\Support\Media::url($item->product->image) }}"
                                                 width="120" height="120" alt="{{ $item->product->name }}" />
                                         </div>
                                     </td>

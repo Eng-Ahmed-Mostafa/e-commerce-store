@@ -143,7 +143,7 @@
                                     <div class="image overflow-hidden rounded-circle mx-auto mb-3"
                                         style="width: 124px; height: 124px;">
 
-                                        <img loading="lazy" src="{{ asset('storage/' . $category->images[0]) }}"
+                                        <img loading="lazy" src="{{ \App\Support\Media::url($category->images[0]) }}"
                                             class="w-100 h-100 object-fit-cover" alt="{{ $category->name }}" />
 
                                     </div>
@@ -256,16 +256,16 @@
                                 @foreach ($products as $product)
                                     <div class="swiper-slide product-card product-card_style3">
                                         <div class="pc__img-wrapper">
-                                            <a href="details.html">
+                                            <a href="{{ route('shop') }}">
                                                 @if (!empty($product->image))
                                                     <img loading="lazy"
-                                                        src="{{ asset('storage/' . $product->image) }}" width="258"
+                                                        src="{{ \App\Support\Media::url($product->image) }}" width="258"
                                                         height="313" alt="Cropped Faux leather Jacket"
                                                         class="pc__img">
                                                 @endif
                                                 @if (!empty($product->images))
                                                 <img loading="lazy"
-                                                    src="{{ asset('storage/'. $product->images[0]) }}"
+                                                    src="{{ \App\Support\Media::url($product->images[0]) }}"
                                                     width="258" height="313" alt="Cropped Faux leather Jacket"
                                                     class="pc__img pc__img-second">
                                                 @endif
@@ -273,7 +273,7 @@
                                         </div>
 
                                         <div class="pc__info position-relative">
-                                            <h6 class="pc__title"><a href="details.html">{{ $product->name }}</a></h6>
+                                            <h6 class="pc__title"><a href="{{ route('shop') }}">{{ $product->name }}</a></h6>
                                             <div class="product-card__price d-flex">
                                                 <span
                                                     class="money price text-secondary">${{ $product->sale_price }}</span>
@@ -361,15 +361,15 @@
                     <div class="col-6 col-md-4 col-lg-3">
                         <div class="product-card product-card_style3 mb-3 mb-md-4 mb-xxl-5">
                             <div class="pc__img-wrapper">
-                                <a href="details.html">
-                                    <img loading="lazy" src="{{ asset('storage/' . $product->image) }}"
+                                <a href="{{ route('shop') }}">
+                                    <img loading="lazy" src="{{ \App\Support\Media::url($product->image) }}"
                                         width="330" height="400" alt="Cropped Faux leather Jacket"
                                         class="pc__img">
                                 </a>
                             </div>
 
                             <div class="pc__info position-relative">
-                                <h6 class="pc__title"><a href="details.html">{{ $product->name }}</a></h6>
+                                <h6 class="pc__title"><a href="{{ route('shop') }}">{{ $product->name }}</a></h6>
                                 <div class="product-card__price d-flex align-items-center">
                                     <span class="money price text-secondary">${{ $product->sale_price }}</span>
                                 </div>

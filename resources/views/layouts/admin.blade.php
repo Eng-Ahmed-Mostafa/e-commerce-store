@@ -122,14 +122,14 @@
                                             </a>
                                         </li>
                                         <li class="sub-menu-item">
-                                            <a href="order" class="">
+                                            <a href="{{ route('admin.orders') }}" class="">
                                                 <div class="text">Order tracking</div>
                                             </a>
                                         </li>
                                     </ul>
                                 </li>
                                 <li class="menu-item">
-                                    <a href="slider.html" class="">
+                                    <a href="#" class="">
                                         <div class="icon"><i class="icon-image"></i></div>
                                         <div class="text">Slider</div>
                                     </a>
@@ -137,7 +137,7 @@
                                 <li class="menu-item">
                                     <a href="{{ route('admin.coupon') }}" class="">
                                         <div class="icon"><i class="icon-grid"></i></div>
-                                        <div class="text">Coupns</div>
+                                        <div class="text">Coupons</div>
                                     </a>
                                 </li>
 
@@ -174,7 +174,7 @@
                     <div class="header-dashboard">
                         <div class="wrap">
                             <div class="header-left">
-                                <a href="index-2.html">
+                                <a href="{{ route('admin.dashboard') }}">
                                     <img class="" id="logo_header_mobile" alt="" src="{{ asset('asset_admin/images/logo/logo.png') }}"
                                         data-light="{{ asset('asset_admin/images/logo/logo.png') }}" data-dark="{{ asset('asset_admin/images/logo/logo.png') }}"
                                         data-width="154px" data-height="52px" data-retina="{{ asset('asset_admin/images/logo/logo.png') }}">
@@ -208,7 +208,7 @@
                                                         </div>
                                                         <div class="flex items-center justify-between gap20 flex-grow">
                                                             <div class="name">
-                                                                <a href="product-list.html" class="body-text">Dog Food
+                                                                <a href="{{ route('admin.product') }}" class="body-text">Dog Food
                                                                     Rachael Ray Nutrish®</a>
                                                             </div>
                                                         </div>
@@ -222,7 +222,7 @@
                                                         </div>
                                                         <div class="flex items-center justify-between gap20 flex-grow">
                                                             <div class="name">
-                                                                <a href="product-list.html" class="body-text">Natural
+                                                                <a href="{{ route('admin.product') }}" class="body-text">Natural
                                                                     Dog Food Healthy Dog Food</a>
                                                             </div>
                                                         </div>
@@ -236,7 +236,7 @@
                                                         </div>
                                                         <div class="flex items-center justify-between gap20 flex-grow">
                                                             <div class="name">
-                                                                <a href="product-list.html" class="body-text">Freshpet
+                                                                <a href="{{ route('admin.product') }}" class="body-text">Freshpet
                                                                     Healthy Dog Food and Cat</a>
                                                             </div>
                                                         </div>
@@ -259,7 +259,7 @@
                                                         </div>
                                                         <div class="flex items-center justify-between gap20 flex-grow">
                                                             <div class="name">
-                                                                <a href="product-list.html" class="body-text">Sojos
+                                                                <a href="{{ route('admin.product') }}" class="body-text">Sojos
                                                                     Crunchy Natural Grain Free...</a>
                                                             </div>
                                                         </div>
@@ -273,7 +273,7 @@
                                                         </div>
                                                         <div class="flex items-center justify-between gap20 flex-grow">
                                                             <div class="name">
-                                                                <a href="product-list.html" class="body-text">Kristin
+                                                                <a href="{{ route('admin.product') }}" class="body-text">Kristin
                                                                     Watson</a>
                                                             </div>
                                                         </div>
@@ -287,7 +287,7 @@
                                                         </div>
                                                         <div class="flex items-center justify-between gap20 flex-grow">
                                                             <div class="name">
-                                                                <a href="product-list.html" class="body-text">Mega
+                                                                <a href="{{ route('admin.product') }}" class="body-text">Mega
                                                                     Pumpkin Bone</a>
                                                             </div>
                                                         </div>
@@ -301,7 +301,7 @@
                                                         </div>
                                                         <div class="flex items-center justify-between gap20 flex-grow">
                                                             <div class="name">
-                                                                <a href="product-list.html" class="body-text">Mega
+                                                                <a href="{{ route('admin.product') }}" class="body-text">Mega
                                                                     Pumpkin Bone</a>
                                                             </div>
                                                         </div>
@@ -435,7 +435,7 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="login.html" class="user-item">
+                                                <a href="{{ route('login') }}" class="user-item">
                                                     <div class="icon">
                                                         <i class="icon-log-out"></i>
                                                     </div>

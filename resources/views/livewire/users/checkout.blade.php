@@ -3,21 +3,21 @@
     <section class="shop-checkout container">
         <h2 class="page-title">Shipping and Checkout</h2>
         <div class="checkout-steps">
-            <a href="cart.html" class="checkout-steps__item active">
+            <a href="{{ route('cart') }}" class="checkout-steps__item active">
                 <span class="checkout-steps__item-number">01</span>
                 <span class="checkout-steps__item-title">
                     <span>Shopping Bag</span>
                     <em>Manage Your Items List</em>
                 </span>
             </a>
-            <a href="checkout.html" class="checkout-steps__item active">
+            <a href="{{ route('user.checkout') }}" class="checkout-steps__item active">
                 <span class="checkout-steps__item-number">02</span>
                 <span class="checkout-steps__item-title">
                     <span>Shipping and Checkout</span>
                     <em>Checkout Your Items List</em>
                 </span>
             </a>
-            <a href="order-confirmation.html" class="checkout-steps__item">
+            <a href="{{ route('confirmation') }}" class="checkout-steps__item">
                 <span class="checkout-steps__item-number">03</span>
                 <span class="checkout-steps__item-title">
                     <span>Confirmation</span>
@@ -203,7 +203,7 @@
                             <div class="policy-text">
                                 Your personal data will be used to process your order, support your experience
                                 throughout this
-                                website, and for other purposes described in our <a href="terms.html"
+                                website, and for other purposes described in our <a href="#"
                                     target="_blank">privacy
                                     policy</a>.
                             </div>

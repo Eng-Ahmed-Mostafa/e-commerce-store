@@ -79,7 +79,7 @@
                                 <div class="image">
 
                                     @if ($product && $product->image)
-                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
+                                        <img src="{{ \App\Support\Media::url($product->image) }}" alt="{{ $product->name }}"
                                             class="image">
                                     @else
                                         <img src="{{ asset('images/no-image.png') }}" alt="No Image" class="image">

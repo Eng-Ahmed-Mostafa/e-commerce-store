@@ -51,7 +51,7 @@
                             <td class="pname">
                                 <div class="image">
 
-                                    <img src="{{ asset('storage/' . $brand->image) }}" alt="" class="image">
+                                    <img src="{{ \App\Support\Media::url($brand->image) }}" alt="" class="image">
 
                                 </div>
                                 <div class="name">

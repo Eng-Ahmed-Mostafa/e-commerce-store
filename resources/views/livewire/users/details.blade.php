@@ -8,9 +8,9 @@
                         <div class="swiper-container">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide product-single__image-item">
-                                    <img loading="lazy" class="h-auto" src="{{ asset('storage/'.$product->image) }}"
-                                        width="674" height="674" alt="{{ asset('storage/'.$product->image) }}" />
-                                    <a data-fancybox="gallery" href="{{ asset('storage/'.$product->image) }}"
+                                    <img loading="lazy" class="h-auto" src="{{ \App\Support\Media::url($product->image) }}"
+                                        width="674" height="674" alt="{{ $product->name }}" />
+                                    <a data-fancybox="gallery" href="{{ \App\Support\Media::url($product->image) }}"
                                         data-bs-toggle="tooltip" data-bs-placement="left" title="Zoom">
                                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
@@ -21,9 +21,9 @@
 
                                 @foreach ($product->images ?? [] as $img)
                                     <div class="swiper-slide product-single__image-item">
-                                        <img loading="lazy" class="h-auto" src="{{ asset('storage/'.$img) }}"
+                                        <img loading="lazy" class="h-auto" src="{{ \App\Support\Media::url($img) }}"
                                             width="674" height="674" alt="" />
-                                        <a data-fancybox="gallery" href="{{ asset('storage/'.$img) }}"
+                                        <a data-fancybox="gallery" href="{{ \App\Support\Media::url($img) }}"
                                             data-bs-toggle="tooltip" data-bs-placement="left" title="Zoom">
                                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
@@ -48,13 +48,13 @@
                         <div class="swiper-container">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto"
-                                        src="{{ asset('storage/'.$product->image) }}" width="104" height="104"
+                                        src="{{ \App\Support\Media::url($product->image) }}" width="104" height="104"
                                         alt="" /></div>
 
 
                                     @foreach ($product->images ?? [] as $img)
                                         <div class="swiper-slide product-single__image-item"><img loading="lazy"
-                                                class="h-auto" src="{{ asset('storage/'.$img) }}" width="104"
+                                                class="h-auto" src="{{ \App\Support\Media::url($img) }}" width="104"
                                                 height="104" alt="" /></div>
                                     @endforeach
 
@@ -437,11 +437,11 @@
                         <div class="swiper-slide product-card">
                             <div class="pc__img-wrapper">
                                 <a href="{{ route('details',['product'=>$prod->id]) }}">
-                                    <img loading="lazy" src="{{ asset('storage/'.$prod->image) }}" width="330"
+                                    <img loading="lazy" src="{{ \App\Support\Media::url($prod->image) }}" width="330"
                                         height="400" alt="Cropped Faux leather Jacket" class="pc__img">
 
                                     @if ($product->images && count($product->images) > 0)
-                                        <img loading="lazy" src="{{ asset('storage/'.$product->images[0]) }}" width="330"
+                                        <img loading="lazy" src="{{ \App\Support\Media::url($product->images[0]) }}" width="330"
                                             height="400" alt="Cropped Faux leather Jacket" class="pc__img pc__img-second">
                                     @endif
 

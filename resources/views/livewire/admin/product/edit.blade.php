@@ -123,7 +123,7 @@
                     @elseif ($existingImage)
                         {{-- Old image preview --}}
                         <div class="item" id="imgpreview">
-                            <img src="{{ asset('storage/' . $existingImage) }}" class="effect8" alt="">
+                            <img src="{{ \App\Support\Media::url($existingImage) }}" class="effect8" alt="">
                         </div>
                     @endif
                     <div id="upload-file" class="item up-load">
@@ -150,7 +150,7 @@
                     @if (!empty($existingImages) && empty($images))
                         @foreach ($existingImages as $img)
                             <div class="item">
-                                <img src="{{ asset('storage/' . $img) }}" alt="">
+                                <img src="{{ \App\Support\Media::url($img) }}" alt="">
                             </div>
                         @endforeach
                     @endif

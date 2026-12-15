@@ -52,7 +52,7 @@
                                 <div class="image">
                                         @if (!empty($category->images))
                                             @foreach ($category->images as $image)
-                                                <img src="{{ asset('storage/' . $image) }}" alt="" class="image">
+                                                <img src="{{ \App\Support\Media::url($image) }}" alt="" class="image">
                                             @endforeach
                                         @endif
                                 </div>

@@ -50,7 +50,7 @@
                             @if ($image instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile)
                                 <img src="{{ $image->temporaryUrl() }}" class="effect8" alt="">
                             @else
-                                <img src="{{ asset('storage/' . $image) }}" class="effect8" alt="">
+                                <img src="{{ \App\Support\Media::url($image) }}" class="effect8" alt="">
                             @endif
                         </div>
                     @endif

@@ -148,7 +148,7 @@
                     @else
                         @foreach ($existingImages as $image)
                             <div class="item">
-                                <img src="{{ asset('storage/' . $image) }}" class="effect8" alt="">
+                                <img src="{{ \App\Support\Media::url($image) }}" class="effect8" alt="">
                             </div>
                         @endforeach
                     @endif

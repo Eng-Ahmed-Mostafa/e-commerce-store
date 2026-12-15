@@ -370,7 +370,7 @@
                                     <div class="swiper-wrapper">
                                         <div class="swiper-slide">
                                             <a href="{{ route('details', ['product' => $product->id]) }}"><img
-                                                    loading="lazy" src="{{ asset('storage/' . $product->image) }}"
+                                                    loading="lazy" src="{{ \App\Support\Media::url($product->image) }}"
                                                     width="330" height="400" alt="Cropped Faux leather Jacket"
                                                     class="pc__img"></a>
                                         </div>
@@ -378,7 +378,7 @@
                                         @foreach ($product->images ?? [] as $img)
                                             <div class="swiper-slide">
                                                 <a href="{{ route('details', ['product' => $product->id]) }}"><img
-                                                        loading="lazy" src="{{ asset('storage/' . $img) }}"
+                                                        loading="lazy" src="{{ \App\Support\Media::url($img) }}"
                                                         width="330" height="400"
                                                         alt="Cropped Faux leather Jacket" class="pc__img"></a>
                                             </div>
