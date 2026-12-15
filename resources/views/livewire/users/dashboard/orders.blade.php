@@ -8,7 +8,7 @@
             <div class="col-lg-9">
                 <div class="wg-table table-all-user">
                     <div class="table-responsive">
-                        <table class="table table-striped table-bordered">
+                        <table class="table table-striped table-bordered table-orders">
                             <thead>
                                 <tr>
                                     <th style="width: 80px">OrderNo</th>

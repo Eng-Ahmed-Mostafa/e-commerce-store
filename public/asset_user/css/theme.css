@@ -1179,3 +1179,98 @@ body ::-webkit-scrollbar-track { background: var(--bg); }
 .notice,
 .no-results,
 .product-single__meta-info { color: var(--muted); }
+
+/* ==========================================================================
+   Mobile chrome at phone widths
+   ========================================================================== */
+
+/* `.bg-body` is this template's page surface. It has to paint on dark, or the
+   nav drawer and the fixed tab bar let the page show through them. */
+.bg-body { background-color: var(--bg) !important; }
+
+.header-mobile__navigation {
+    background-color: var(--surface) !important;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+}
+.header-mobile__navigation .navigation__link { background-color: transparent; }
+
+.footer-mobile {
+    background-color: rgba(22, 25, 30, .97) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+}
+
+/* the count badges kept the template's tan chip with white digits (2.4:1) */
+.header-tools__cart .cart-amount,
+.footer-mobile .cart-amount,
+.footer-mobile .wishlist-amount {
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+}
+
+/* back-to-top: a #eeeeee disc with a #222222 chevron */
+#scrollTop {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background-image: url("data:image/svg+xml,%3csvg width='14' height='8' viewBox='0 0 14 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M7.49932 0.360778C7.22726 0.0887249 6.77274 0.0887249 6.49999 0.360778L0.206656 6.638C-0.0688853 6.91355 -0.0688853 7.3604 0.206656 7.63524C0.482197 7.91078 0.929749 7.91078 1.20529 7.63524L6.99997 1.85667L12.794 7.63594C13.0702 7.91148 13.517 7.91148 13.7933 7.63594C14.0688 7.3604 14.0688 6.91355 13.7933 6.6387L7.49932 0.360778Z' fill='%23f3f5f7'/%3e%3c/svg%3e");
+}
+
+/* quantity stepper on the product page: a 2px #E4E4E4 frame */
+.product-single__addtocart .qty-control__number {
+    border: 1px solid var(--line-strong);
+}
+
+/* carousel arrows hang 10px past their track, off the right edge on a phone */
+@media (max-width: 575.98px) {
+    .products-carousel__prev { left: 0 !important; }
+    .products-carousel__next { right: 0 !important; }
+}
+
+/* account orders: ten columns cannot fit 360px, so each order reads as a card */
+@media (max-width: 575.98px) {
+    .table-orders { display: block; width: 100%; border: 0; }
+    .table-orders thead { display: none; }
+    .table-orders tbody { display: block; }
+    .table-orders tbody tr {
+        display: block;
+        margin-bottom: .75rem;
+        padding: .8rem 1rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+    }
+    .table-orders tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .3rem 0;
+        border: 0;
+        background: transparent !important;
+        text-align: right;
+    }
+    .table-orders tbody td::before {
+        flex: 0 0 auto;
+        content: "";
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+    }
+    .table-orders tbody td[colspan]::before { content: "" !important; }
+    .table-orders tbody td:nth-child(1)::before { content: "Order"; }
+    .table-orders tbody td:nth-child(2)::before { content: "Name"; }
+    .table-orders tbody td:nth-child(3)::before { content: "Phone"; }
+    .table-orders tbody td:nth-child(4)::before { content: "Subtotal"; }
+    .table-orders tbody td:nth-child(5)::before { content: "Tax"; }
+    .table-orders tbody td:nth-child(6)::before { content: "Total"; }
+    .table-orders tbody td:nth-child(7)::before { content: "Status"; }
+    .table-orders tbody td:nth-child(8)::before { content: "Order date"; }
+    .table-orders tbody td:nth-child(9)::before { content: "Items"; }
+    .table-orders tbody td:nth-child(10)::before { content: "Delivered"; }
+}
