@@ -60,14 +60,14 @@
 
                                     </div>
                                     <div class="name">
-                                        <a href="#" class="body-title-2">{{ $user->name }}</a>
+                                        <span class="body-title-2">{{ $user->name }}</span>
                                         <div class="text-tiny mt-3">{{ strtoupper(substr($user->role, 0, 3)) }}</div>
                                     </div>
                                 </td>
                                 <td>{{ $user->phone ?? '-' }}</td>
                                 <td>{{ $user->email }}</td>
-                                <td class="text-center"><a href="#"
-                                        target="_blank">{{ $user->orders->count() }}</a></td>
+                                <td class="text-center">{{ $user->orders->count() }}</td>
+                            </tr>
                         @endforeach
 
                     </tbody>
