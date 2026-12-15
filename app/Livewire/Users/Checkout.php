@@ -7,6 +7,7 @@ use App\Interface\Http\User\Checkouts\CheckoutInterface;
 use App\Interface\Http\User\Details\DetailInterface;
 use App\Interface\Http\User\Orders\OrderInterface;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Date;
 use Livewire\Component;
 
@@ -82,16 +83,26 @@ class Checkout extends Component
         $this->validate();
 
         $orderData = $this->orderData();
-        $order = $this->orderRepository->createOrder($orderData);
 
-        $detailData = $this->detailData();
-        $detailData['order_id'] = $order->id;
-        
-        $this->detailRepository->createDetail($detailData);
+        $order = DB::transaction(function () use ($orderData) {
+            $order = $this->orderRepository->createOrder($orderData);
 
-        foreach ($this->cart->items as $item) {
-            $this->orderRepository->createItem($order->id, $item);
-        }
+            $detailData = $this->detailData();
+            $detailData['order_id'] = $order->id;
+
+            $this->detailRepository->createDetail($detailData);
+
+            foreach ($this->cart->items as $item) {
+                $this->orderRepository->createItem($order->id, $item);
+            }
+
+            // The cart has become an order: empty it and drop the coupon so the
+            // same items cannot be ordered a second time.
+            $this->cart->items()->delete();
+            $this->cart->update(['total' => 0, 'discount_value' => 0, 'coupon_id' => null]);
+
+            return $order;
+        });
 
         session()->flash('messafe', 'ordered success');
         $this->redirectRoute('confirmation', navigate: true);
@@ -111,9 +122,10 @@ class Checkout extends Component
         return [
             'discount' => $data['discount'],
             'tax' => $data['tax'],
-            'total' => $data['total'],
+            // total is the items subtotal, total_amount what the customer owes.
+            'total' => $data['subtotal'],
             'status' => 'ordered',
-            'total_amount' => $data['subtotal'],
+            'total_amount' => $data['total'],
             'ordered_date' => Date::now(),
             'user_id' => Auth::id(),
         ];
