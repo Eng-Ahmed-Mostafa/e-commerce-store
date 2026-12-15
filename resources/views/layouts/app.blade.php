@@ -328,10 +328,10 @@
                             <a href="{{ route('cart') }}" class="navigation__link">Cart</a>
                         </li>
                         <li class="navigation__item">
-                            <a href="#" class="navigation__link">About</a>
+                            <a href="{{ route('about') }}" class="navigation__link">About</a>
                         </li>
                         <li class="navigation__item">
-                            <a href="#" class="navigation__link">Contact</a>
+                            <a href="{{ route('contact') }}" class="navigation__link">Contact</a>
                         </li>
                     </ul>
                 </div>
@@ -417,10 +417,10 @@
                             <a href="{{ route('cart') }}" class="navigation__link">Cart</a>
                         </li>
                         <li class="navigation__item">
-                            <a href="#" class="navigation__link">About</a>
+                            <a href="{{ route('about') }}" class="navigation__link">About</a>
                         </li>
                         <li class="navigation__item">
-                            <a href="#" class="navigation__link">Contact</a>
+                            <a href="{{ route('contact') }}" class="navigation__link">Contact</a>
                         </li>
                     </ul>
                 </nav>
@@ -519,9 +519,18 @@
                             <img src="{{ asset('asset_user/images/logo.png') }}" alt="SurfsideMedia" class="logo__image d-block" />
                         </a>
                     </div>
-                    <p class="footer-address">123 Beach Avenue, Surfside City, CA 00000</p>
-                    <p class="m-0"><strong class="fw-medium">contact@surfsidemedia.in</strong></p>
-                    <p><strong class="fw-medium">+1 000-000-0000</strong></p>
+                    {{-- Store details come from config/store.php; nothing is shown until it is set. --}}
+                    @if (config('store.address'))
+                        <p class="footer-address">{{ config('store.address') }}</p>
+                    @endif
+                    @if (config('store.contact_email'))
+                        <p class="m-0"><strong class="fw-medium">
+                                <a href="mailto:{{ config('store.contact_email') }}">{{ config('store.contact_email') }}</a>
+                            </strong></p>
+                    @endif
+                    @if (config('store.contact_phone'))
+                        <p><strong class="fw-medium">{{ config('store.contact_phone') }}</strong></p>
+                    @endif
 
                     <ul class="social-links list-unstyled d-flex flex-wrap mb-0">
                         <li>
@@ -571,7 +580,7 @@
                 <div class="footer-column footer-menu mb-4 mb-lg-0">
                     <h6 class="sub-menu__title text-uppercase">Company</h6>
                     <ul class="sub-menu__list list-unstyled">
-                        <li class="sub-menu__item"><a href="#" class="menu-link menu-link_us-s">About
+                        <li class="sub-menu__item"><a href="{{ route('about') }}" class="menu-link menu-link_us-s">About
                                 Us</a></li>
                         <li class="sub-menu__item"><a href="#" class="menu-link menu-link_us-s">Careers</a>
                         </li>
@@ -580,7 +589,7 @@
                         <li class="sub-menu__item"><a href="#"
                                 class="menu-link menu-link_us-s">Blog</a>
                         </li>
-                        <li class="sub-menu__item"><a href="#"
+                        <li class="sub-menu__item"><a href="{{ route('contact') }}"
                                 class="menu-link menu-link_us-s">Contact
                                 Us</a></li>
                     </ul>
@@ -606,7 +615,7 @@
                 <div class="footer-column footer-menu mb-4 mb-lg-0">
                     <h6 class="sub-menu__title text-uppercase">Help</h6>
                     <ul class="sub-menu__list list-unstyled">
-                        <li class="sub-menu__item"><a href="#" class="menu-link menu-link_us-s">Customer
+                        <li class="sub-menu__item"><a href="{{ route('contact') }}" class="menu-link menu-link_us-s">Customer
                                 Service</a></li>
                         <li class="sub-menu__item"><a href="{{ route('dashboard') }}"
                                 class="menu-link menu-link_us-s">My
@@ -616,7 +625,7 @@
                                 class="menu-link menu-link_us-s">Find a
                                 Store</a>
                         </li>
-                        <li class="sub-menu__item"><a href="#" class="menu-link menu-link_us-s">Legal &
+                        <li class="sub-menu__item"><a href="{{ route('privacy') }}" class="menu-link menu-link_us-s">Legal &
                                 Privacy</a></li>
                         <li class="sub-menu__item"><a href="#" class="menu-link menu-link_us-s">Gift
                                 Card</a></li>
@@ -645,8 +654,8 @@
             <div class="container d-md-flex align-items-center">
                 <span class="footer-copyright me-auto">©2024 Surfside Media</span>
                 <div class="footer-settings d-md-flex align-items-center">
-                    <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a
-                        href="#">Terms
+                    <a href="{{ route('privacy') }}">Privacy Policy</a> &nbsp;|&nbsp; <a
+                        href="{{ route('terms') }}">Terms
                         &amp;
                         Conditions</a>
                 </div>
