@@ -111,7 +111,9 @@ class CartRepository implements CartInterface
      */
     public function calcTax(float $amount, float $taxRate): float
     {
-        return $amount * ($taxRate / 100);
+        // Money is stored with two decimals; do not carry float noise into the
+        // order's tax and total columns.
+        return round($amount * ($taxRate / 100), 2);
     }
 
     // ! CartItem methods
