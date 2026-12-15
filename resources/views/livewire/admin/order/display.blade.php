@@ -62,7 +62,7 @@
                                 <td class="text-center">{{ $order->status }}</td>
                                 <td class="text-center">{{ $order->ordered_date }}</td>
                                 <td class="text-center">{{ $order->order_items->sum('quantity') }}</td>
-                                <td></td>
+                                <td class="text-center">{{ $order->delivered_date }}</td>
                                 <td class="text-center">
                                     <a href="{{ route('admin.orders.details', $order->id) }}">
                                         <div class="list-icon-function view-icon">

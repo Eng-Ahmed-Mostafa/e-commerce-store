@@ -15,7 +15,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Total Orders</div>
-                                        <h4>3</h4>
+                                        <h4>{{ number_format($stats['total_orders']) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -30,7 +30,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Total Amount</div>
-                                        <h4>481.34</h4>
+                                        <h4>{{ number_format($stats['total_amount'], 2) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -45,7 +45,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Pending Orders</div>
-                                        <h4>3</h4>
+                                        <h4>{{ number_format($stats['pending_orders']) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -60,7 +60,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Pending Orders Amount</div>
-                                        <h4>481.34</h4>
+                                        <h4>{{ number_format($stats['pending_amount'], 2) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -78,7 +78,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Delivered Orders</div>
-                                        <h4>0</h4>
+                                        <h4>{{ number_format($stats['delivered_orders']) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -93,7 +93,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Delivered Orders Amount</div>
-                                        <h4>0.00</h4>
+                                        <h4>{{ number_format($stats['delivered_amount'], 2) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -108,7 +108,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Canceled Orders</div>
-                                        <h4>0</h4>
+                                        <h4>{{ number_format($stats['cancelled_orders']) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -123,7 +123,7 @@
                                     </div>
                                     <div>
                                         <div class="body-text mb-2">Canceled Orders Amount</div>
-                                        <h4>0.00</h4>
+                                        <h4>{{ number_format($stats['cancelled_amount'], 2) }}</h4>
                                     </div>
                                 </div>
                             </div>
@@ -160,11 +160,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap10">
-                                <h4>$37,802</h4>
-                                <div class="box-icon-trending up">
-                                    <i class="icon-trending-up"></i>
-                                    <div class="body-title number">0.56%</div>
-                                </div>
+                                <h4>${{ number_format($stats['revenue'], 2) }}</h4>
                             </div>
                         </div>
                         <div>
@@ -175,11 +171,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap10">
-                                <h4>$28,305</h4>
-                                <div class="box-icon-trending up">
-                                    <i class="icon-trending-up"></i>
-                                    <div class="body-title number">0.56%</div>
-                                </div>
+                                <h4>${{ number_format($stats['order_value'], 2) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -240,7 +232,7 @@
                                             <td class="text-center">{{ $order->order_items->sum('quantity') }}</td>
                                             <td>{{ $order->delivered_date }}</td>
                                             <td class="text-center">
-                                                <a href="#">
+                                                <a href="{{ route('admin.orders.details', $order->id) }}">
                                                     <div class="list-icon-function view-icon">
                                                         <div class="item eye">
                                                             <i class="icon-eye"></i>
@@ -272,3 +264,70 @@
         <div class="body-text">Copyright © 2024 SurfsideMedia</div>
     </div>
 </div>
+
+<script>
+    (function () {
+        var chart = null;
+
+        function render() {
+            var el = document.querySelector('#line-chart-8');
+
+            if (!el || typeof ApexCharts === 'undefined') {
+                return;
+            }
+
+            if (chart) {
+                chart.destroy();
+                chart = null;
+            }
+
+            chart = new ApexCharts(el, {
+                series: [
+                    { name: 'Total', data: @json(array_values($chart['total'])) },
+                    { name: 'Pending', data: @json(array_values($chart['pending'])) },
+                    { name: 'Delivered', data: @json(array_values($chart['delivered'])) },
+                    { name: 'Canceled', data: @json(array_values($chart['cancelled'])) }
+                ],
+                chart: {
+                    type: 'bar',
+                    height: 325,
+                    toolbar: { show: false },
+                },
+                plotOptions: {
+                    bar: {
+                        horizontal: false,
+                        columnWidth: '10px',
+                        endingShape: 'rounded'
+                    },
+                },
+                dataLabels: { enabled: false },
+                legend: { show: false },
+                colors: ['#0F766E', '#5EAAA2', '#98A2B3', '#D92D20'],
+                stroke: { show: false },
+                xaxis: {
+                    labels: { style: { colors: '#212529' } },
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                },
+                yaxis: { show: false },
+                fill: { opacity: 1 },
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return "$ " + val.toFixed(2)
+                        }
+                    }
+                }
+            });
+
+            chart.render();
+        }
+
+        document.addEventListener('livewire:navigated', render);
+
+        if (document.readyState === 'complete') {
+            render();
+        } else {
+            window.addEventListener('load', render);
+        }
+    })();
+</script>
