@@ -34,7 +34,7 @@
                                     <tr>
                                         <td class="text-center">
                                             <a href="{{ route('orders.detail', $order->id) }}"
-                                                class="body-title-2 text-decoration-underline">{{ $order->id ?? '-' }}</a>
+                                                class="badge bg-dark text-white" title="View this order">{{ $order->id ?? '-' }}</a>
                                         </td>
                                         <td class="text-center">{{ $order->detail?->full_name ?? $order->user->name }}</td>
                                         <td class="text-center">{{ $order->detail?->phone ?? $order->user->phone ?? '-' }}</td>
