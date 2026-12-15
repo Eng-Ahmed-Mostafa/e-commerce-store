@@ -17,6 +17,7 @@
     <link rel="apple-touch-icon-precomposed" href="{{ asset('asset_admin/images/favicon.ico') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('asset_admin/css/sweetalert.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('asset_admin/css/custom.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('asset_admin/css/theme.css') }}">
     @livewireStyles
 </head>
 

@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Admin theme
+   Same design system as the storefront, in a calmer, denser variant.
+   Loaded after the template stylesheet; colours and surfaces only.
+   ========================================================================== */
+
+:root {
+    --Main: #0f766e;
+    --Main-Hover: #0b5f59;
+    --Main-Soft: #e9f4f2;
+    --White: #ffffff;
+    --Black: #101317;
+    --Heading: #101317;
+    --Body-Text: #5b6472;
+    --Style: #b45309;
+    --Palette-Green-500: #067647;
+    --Palette-Blue-Gray-300: #d5dae1;
+    --Palette-Blue-Gray-200: #e5e8ec;
+    --Palette-Blue-300: #93c5fd;
+    --Palette-Blue-200: #dbeafe;
+    --Palette-Orange-400: #f79009;
+    --Palette-Red-400: #f97066;
+    --Palette-Red-500: #d92d20;
+    --Input: #f3f5f7;
+    --Icon: #98a2b3;
+    --Note: #8a919c;
+    --Text-Holder: #98a2b3;
+    --Stroke: #e5e8ec;
+    --bg-table: #fafbfc;
+    --bg-table-1: #f7f8fa;
+    --backdrop: #f6f7f9;
+    --hv-item: #eef2f3;
+}
+
+body.body {
+    background: var(--backdrop);
+    color: var(--Body-Text);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------- sidebar --- */
+.section-menu-left {
+    background: var(--White);
+    border-right: 1px solid var(--Stroke);
+}
+
+.box-logo {
+    border-bottom: 1px solid var(--Stroke);
+    padding: 20px 24px;
+}
+
+#site-logo-inner img,
+#logo_header { max-height: 30px; width: auto; }
+
+.center-heading {
+    color: var(--Note);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 0 12px 8px;
+}
+
+.menu-item > a,
+.menu-item-button {
+    border-radius: 10px;
+    color: var(--Body-Text);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color .16s ease, color .16s ease;
+}
+
+.menu-item > a:hover,
+.menu-item-button:hover,
+.menu-item.active > a {
+    background: var(--Main-Soft);
+    color: var(--Main);
+}
+
+.menu-item > a .icon,
+.menu-item-button .icon { color: var(--Icon); }
+.menu-item > a:hover .icon,
+.menu-item-button:hover .icon,
+.menu-item.active > a .icon { color: var(--Main); }
+
+.sub-menu-item a {
+    border-radius: 8px;
+    color: var(--Note);
+    font-size: 13px;
+}
+.sub-menu-item a:hover { background: var(--Main-Soft); color: var(--Main); }
+
+/* -------------------------------------------------------------- header --- */
+.header-dashboard {
+    background: var(--White);
+    border-bottom: 1px solid var(--Stroke);
+}
+
+.header-dashboard .form-search fieldset.name input,
+.header-dashboard .show-search {
+    background: var(--Input);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--Heading);
+    font-size: 13px;
+    height: 40px;
+}
+
+.header-dashboard .form-search fieldset.name input:focus {
+    background: var(--White);
+    border-color: var(--Main);
+    outline: none;
+}
+
+.header-dashboard .button-submit button { color: var(--Icon); }
+.header-dashboard .button-submit button:hover { color: var(--Main); }
+
+.header-dashboard .icon-box,
+.header-dashboard .avatar { border-radius: 10px; }
+
+/* --------------------------------------------------------------- cards --- */
+.wg-box {
+    background: var(--White);
+    border: 1px solid var(--Stroke);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16, 19, 23, .04);
+}
+
+.wg-chart-default { border-radius: 14px; }
+
+.body-title {
+    color: var(--Heading);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+.body-text { color: var(--Body-Text); font-size: 13px; }
+.text-tiny { color: var(--Note); font-size: 12px; }
+
+.tf-section { margin-bottom: 20px; }
+
+/* stat tiles */
+.wg-box .icon,
+.wg-box .box-icon-trending .icon {
+    border-radius: 10px;
+    background: var(--Main-Soft);
+    color: var(--Main);
+}
+
+.wg-box .number,
+.wg-box .t1,
+.wg-box .t2 {
+    color: var(--Heading);
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+
+/* -------------------------------------------------------------- buttons --- */
+.btn {
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    padding: .55rem 1.1rem;
+    box-shadow: none;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.btn-secondary,
+.btn-primary {
+    background: var(--Main);
+    border-color: var(--Main);
+    color: #fff;
+}
+
+.btn-secondary:hover,
+.btn-primary:hover {
+    background: var(--Main-Hover);
+    border-color: var(--Main-Hover);
+    color: #fff;
+}
+
+.btn-light,
+.btn-outline {
+    background: var(--White);
+    border: 1px solid var(--Stroke);
+    color: var(--Heading);
+}
+.btn-light:hover { background: var(--bg-table-1); border-color: var(--Palette-Blue-Gray-300); color: var(--Heading); }
+
+.btn-danger { background: var(--Palette-Red-500); border-color: var(--Palette-Red-500); }
+
+/* --------------------------------------------------------------- forms --- */
+.form-control,
+.form-select,
+select.form-control,
+textarea.form-control {
+    background: var(--White);
+    border: 1px solid var(--Stroke);
+    border-radius: 10px;
+    color: var(--Heading);
+    font-size: 13.5px;
+    padding: .55rem .85rem;
+    box-shadow: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--Main);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+    background: var(--White);
+    color: var(--Heading);
+}
+
+.form-control::placeholder { color: var(--Text-Holder); }
+
+label,
+.form-label {
+    color: var(--Body-Text);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.form-check-input:checked { background-color: var(--Main); border-color: var(--Main); }
+
+/* -------------------------------------------------------------- tables --- */
+.table,
+.table-all-user {
+    border-color: var(--Stroke);
+    color: var(--Body-Text);
+    font-size: 13px;
+}
+
+.table > :not(caption) > * > * {
+    border-color: var(--Stroke);
+    padding: 12px 14px;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: var(--bg-table-1);
+    border-bottom: 1px solid var(--Stroke);
+    color: var(--Note);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background: transparent;
+    color: var(--Body-Text);
+}
+.table-striped > tbody > tr:nth-of-type(odd) > * { box-shadow: none; }
+
+.table tbody tr:hover > * { background: var(--hv-item); }
+
+.table-responsive { border-radius: 12px; }
+
+.view-icon { color: var(--Icon); border-radius: 8px; }
+.view-icon:hover { color: var(--Main); background: var(--Main-Soft); }
+
+/* status pills */
+.badge,
+.status,
+.item.status { border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+
+/* ------------------------------------------------------------- widgets --- */
+.divider { background: var(--Stroke); }
+.box-content-search { border-radius: 12px; border: 1px solid var(--Stroke); box-shadow: 0 18px 40px -24px rgba(16, 19, 23, .5); }
+
+.pagination .page-link,
+.wgp-pagination .page-link {
+    border: 1px solid var(--Stroke);
+    border-radius: 8px;
+    color: var(--Body-Text);
+    font-size: 12.5px;
+    margin: 0 2px;
+}
+.pagination .page-item.active .page-link {
+    background: var(--Main);
+    border-color: var(--Main);
+    color: #fff;
+}
+
+.dropdown-menu {
+    border: 1px solid var(--Stroke);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px -24px rgba(16, 19, 23, .5);
+    font-size: 13px;
+}
+.dropdown-item { color: var(--Body-Text); }
+.dropdown-item:hover { background: var(--Main-Soft); color: var(--Main); }
+
+.swal2-popup,
+.sweet-alert { border-radius: 16px; }
+
+/* --------------------------------------------------------------- misc ---- */
+.icon-box,
+.avatar,
+.image { border-radius: 10px; }
+
+.main-content { padding-top: 4px; }
+.bottom-page { color: var(--Note); font-size: 12px; }
+
+@media (max-width: 991.98px) {
+    .section-menu-left { border-right: 0; border-bottom: 1px solid var(--Stroke); }
+    .table > :not(caption) > * > * { padding: 10px 10px; font-size: 12.5px; }
+}
