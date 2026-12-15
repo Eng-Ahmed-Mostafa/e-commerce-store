@@ -458,3 +458,22 @@ select option { background: var(--Input); color: var(--Heading); }
     background: transparent;
     color: var(--Note);
 }
+
+/* the template's disabled page link stayed a white chip with a pale chevron */
+.pagination .page-item.disabled .page-link,
+.pagination .page-item.disabled > span {
+    background: var(--bg-table-1);
+    border-color: var(--Stroke);
+    color: var(--Note);
+    opacity: 1;
+}
+.pagination .page-item.active .page-link {
+    background: var(--Main);
+    border-color: var(--Main);
+    color: var(--On-Main);
+}
+.pagination .page-link:hover {
+    background: var(--Main-Soft);
+    border-color: var(--Main-Soft);
+    color: var(--Main);
+}
