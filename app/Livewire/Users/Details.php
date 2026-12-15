@@ -24,7 +24,7 @@ class Details extends Component
 
 
     public function mount($product) {
-        $this->product = Product::with(['brand','category'])->find($product);
+        $this->product = Product::with(['brand','category'])->findOrFail($product);
         $this->quantity = $this->product->quantity;
     }
     public function render()
