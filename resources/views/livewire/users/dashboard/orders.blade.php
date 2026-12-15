@@ -22,10 +22,14 @@
                                     <th class="text-center">Order Date</th>
                                     <th class="text-center">Items</th>
                                     <th class="text-center">Delivered On</th>
-                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
+                                @if ($orders->isEmpty())
+                                    <tr>
+                                        <td colspan="10" class="text-center">You have not placed any order yet.</td>
+                                    </tr>
+                                @endif
                                 @foreach ($orders as $order)
                                     <tr>
                                         <td class="text-center">{{ $order->id ?? '-' }}</td>
@@ -52,15 +56,6 @@
                                         <td class="text-center">{{ $order->ordered_date ?? '-' }}</td>
                                         <td class="text-center">{{ $order->order_items->sum('quantity') }}</td>
                                         <td>{{ $order->delivered_date ?? '' }}</td>
-                                        <td class="text-center">
-                                            <a href="account-orders-details.html">
-                                                <div class="list-icon-function view-icon">
-                                                    <div class="item eye">
-                                                        <i class="fa fa-eye"></i>
-                                                    </div>
-                                                </div>
-                                            </a>
-                                        </td>
                                     </tr>
                                 @endforeach
 

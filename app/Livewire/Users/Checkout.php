@@ -75,7 +75,9 @@ class Checkout extends Component
     {
         $this->cart = $this->cartRepository->findCartBySession();
         if (! $this->cart) {
-            abort(404, 'Cart not found');
+            session()->flash('error', 'Your cart is empty.');
+
+            return $this->redirectRoute('cart');
         }
 
         $this->cart->load('items.product', 'coupon');

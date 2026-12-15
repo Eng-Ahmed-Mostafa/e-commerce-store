@@ -3,21 +3,21 @@
     <section class="shop-checkout container">
         <h2 class="page-title">Order Received</h2>
         <div class="checkout-steps">
-            <a href="cart.html" class="checkout-steps__item active">
+            <a href="{{ route('cart') }}" class="checkout-steps__item active">
                 <span class="checkout-steps__item-number">01</span>
                 <span class="checkout-steps__item-title">
                     <span>Shopping Bag</span>
                     <em>Manage Your Items List</em>
                 </span>
             </a>
-            <a href="checkout.html" class="checkout-steps__item active">
+            <a href="{{ route('user.checkout') }}" class="checkout-steps__item active">
                 <span class="checkout-steps__item-number">02</span>
                 <span class="checkout-steps__item-title">
                     <span>Shipping and Checkout</span>
                     <em>Checkout Your Items List</em>
                 </span>
             </a>
-            <a href="order-confirmation.html" class="checkout-steps__item active">
+            <a href="#" class="checkout-steps__item active">
                 <span class="checkout-steps__item-number">03</span>
                 <span class="checkout-steps__item-title">
                     <span>Confirmation</span>
@@ -25,6 +25,7 @@
                 </span>
             </a>
         </div>
+        @if ($order)
         <div class="order-complete">
             <div class="order-complete__message">
                 <svg width="80" height="80" viewBox="0 0 80 80" fill="none"
@@ -51,7 +52,7 @@
                     <span>${{ $order->total }}</span>
                 </div>
                 <div class="order-info__item">
-                    <label>Paymetn Method</label>
+                    <label>Payment Method</label>
                     <span>Direct Bank Transfer</span>
                 </div>
             </div>
@@ -101,5 +102,14 @@
                 </div>
             </div>
         </div>
+        @else
+        <div class="order-complete">
+            <div class="order-complete__message">
+                <h3>No order to show yet</h3>
+                <p>You have not placed an order yet. Once you do, its confirmation appears here.</p>
+                <a href="{{ route('shop') }}" class="btn btn-dark">Continue shopping</a>
+            </div>
+        </div>
+        @endif
     </section>
 </main>

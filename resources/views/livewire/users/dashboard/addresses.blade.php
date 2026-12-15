@@ -36,6 +36,11 @@
                             <hr>
                         </div>
                     </div>
+                @else
+                    <div class="page-content my-account__address">
+                        <p class="notice">You have no saved shipping address yet. The address you enter at checkout is kept with your order and shown here.</p>
+                        <a href="{{ route('shop') }}" class="btn btn-sm btn-dark">Start shopping</a>
+                    </div>
                 @endif
             </div>
         </div>
