@@ -32,7 +32,10 @@
                                 @endif
                                 @foreach ($orders as $order)
                                     <tr>
-                                        <td class="text-center">{{ $order->id ?? '-' }}</td>
+                                        <td class="text-center">
+                                            <a href="{{ route('orders.detail', $order->id) }}"
+                                                class="body-title-2 text-decoration-underline">{{ $order->id ?? '-' }}</a>
+                                        </td>
                                         <td class="text-center">{{ $order->detail?->full_name ?? $order->user->name }}</td>
                                         <td class="text-center">{{ $order->detail?->phone ?? $order->user->phone ?? '-' }}</td>
                                         <td class="text-center">${{ $order->total ?? '-' }}</td>
