@@ -80,6 +80,12 @@ class Checkout extends Component
 
         $this->cart->load('items.product', 'coupon');
 
+        if ($this->cart->items()->count() === 0) {
+            session()->flash('error', 'Your cart is empty.');
+
+            return $this->redirectRoute('cart');
+        }
+
         // Totals shown on the page must come from the same calculation the order
         // uses, not from a stale session value or a hardcoded VAT figure.
         $coupon = $this->cart->coupon;
@@ -107,6 +113,14 @@ class Checkout extends Component
 
     public function save()
     {
+        // An empty cart used to place a zero-value order; send the customer back
+        // to the cart instead.
+        if ($this->cart->items()->count() === 0) {
+            session()->flash('error', 'Your cart is empty.');
+
+            return $this->redirectRoute('cart');
+        }
+
         $this->validate();
 
         $orderData = $this->orderData();
