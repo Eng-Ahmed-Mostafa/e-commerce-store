@@ -20,7 +20,7 @@ class LoginForm extends Component
 
         if (Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
             session()->regenerate();
-            return redirect()->intended('home');
+            return redirect()->intended(route('dashboard'));
         }
 
         $this->addError('email', 'the email or password not correct.');
