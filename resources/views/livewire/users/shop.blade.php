@@ -221,7 +221,7 @@
                     <div class="swiper-slide">
                         <div class="slide-split h-100 d-block d-md-flex overflow-hidden">
                             <div class="slide-split_text position-relative d-flex align-items-center"
-                                style="background-color: #f5e6e0;">
+                               >
                                 <div class="slideshow-text container p-3 p-xl-5">
                                     <h2
                                         class="text-uppercase section-title fw-normal mb-3 animate animate_fade animate_btt animate_delay-2">
@@ -233,7 +233,7 @@
                                 </div>
                             </div>
                             <div class="slide-split_media position-relative">
-                                <div class="slideshow-bg" style="background-color: #f5e6e0;">
+                                <div class="slideshow-bg">
                                     <img loading="lazy" src="{{ asset('asset_user/images/shop/shop_banner3.jpg') }}"
                                         width="630" height="450" alt="Women's accessories"
                                         class="slideshow-bg__img object-fit-cover" />
@@ -245,7 +245,7 @@
                     <div class="swiper-slide">
                         <div class="slide-split h-100 d-block d-md-flex overflow-hidden">
                             <div class="slide-split_text position-relative d-flex align-items-center"
-                                style="background-color: #f5e6e0;">
+                               >
                                 <div class="slideshow-text container p-3 p-xl-5">
                                     <h2
                                         class="text-uppercase section-title fw-normal mb-3 animate animate_fade animate_btt animate_delay-2">
@@ -257,7 +257,7 @@
                                 </div>
                             </div>
                             <div class="slide-split_media position-relative">
-                                <div class="slideshow-bg" style="background-color: #f5e6e0;">
+                                <div class="slideshow-bg">
                                     <img loading="lazy" src="{{ asset('asset_user/images/shop/shop_banner3.jpg') }}"
                                         width="630" height="450" alt="Women's accessories"
                                         class="slideshow-bg__img object-fit-cover" />
@@ -269,7 +269,7 @@
                     <div class="swiper-slide">
                         <div class="slide-split h-100 d-block d-md-flex overflow-hidden">
                             <div class="slide-split_text position-relative d-flex align-items-center"
-                                style="background-color: #f5e6e0;">
+                               >
                                 <div class="slideshow-text container p-3 p-xl-5">
                                     <h2
                                         class="text-uppercase section-title fw-normal mb-3 animate animate_fade animate_btt animate_delay-2">
@@ -281,7 +281,7 @@
                                 </div>
                             </div>
                             <div class="slide-split_media position-relative">
-                                <div class="slideshow-bg" style="background-color: #f5e6e0;">
+                                <div class="slideshow-bg">
                                     <img loading="lazy" src="{{ asset('asset_user/images/shop/shop_banner3.jpg') }}"
                                         width="630" height="450" alt="Women's accessories"
                                         class="slideshow-bg__img object-fit-cover" />

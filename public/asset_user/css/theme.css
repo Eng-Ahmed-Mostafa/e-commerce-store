@@ -5,27 +5,49 @@
    ========================================================================== */
 
 :root {
-    --ink: #101317;
-    --ink-soft: #2b313a;
-    --muted: #6c7480;
-    --muted-2: #8b929c;
-    --line: #e5e8ec;
-    --line-strong: #d6dbe1;
-    --surface: #ffffff;
-    --surface-2: #f2f4f6;
-    --bg: #f6f7f9;
-    --accent: #0f766e;
-    --accent-strong: #0b5f59;
-    --accent-soft: #e9f4f2;
-    --danger: #b42318;
-    --danger-soft: #fef3f2;
-    --success: #067647;
-    --success-soft: #ecfdf3;
-    --radius-lg: 18px;
-    --radius-md: 12px;
-    --radius-sm: 8px;
-    --shadow-sm: 0 1px 2px rgba(16, 19, 23, .06);
-    --shadow-md: 0 14px 34px -20px rgba(16, 19, 23, .45);
+    /* canvas: near-black; cards sit one step up, nothing pure white */
+    --bg: #0d0f12;
+    --surface: #16191e;
+    --surface-2: #1d2229;
+
+    /* ink: light text */
+    --ink: #f3f5f7;
+    --ink-soft: #d7dee6;
+    --muted: #a3adba;
+    --muted-2: #8b95a3;
+
+    --line: #262c34;
+    --line-strong: #3a434f;
+    /* a raised dark used where the template painted a solid dark chip */
+    --chip: #2b323b;
+
+    /* accent: one restrained chartreuse, used sparingly */
+    --accent: #c3f53c;
+    --accent-strong: #a8dd22;
+    --accent-soft: rgba(195, 245, 60, .14);
+    --accent-ring: rgba(195, 245, 60, .22);
+    /* the accent is light, so anything sitting on it takes dark ink */
+    --on-accent: #0d0f12;
+
+    --danger: #ff9b90;
+    --danger-soft: rgba(255, 99, 99, .13);
+    --success: #6ee7a8;
+    --success-soft: rgba(110, 231, 168, .12);
+    --star: #e2b23f;
+
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .6);
+    --shadow-md: 0 20px 44px -22px rgba(0, 0, 0, .9);
+
+    /* header / footer */
+    --header-bg: rgba(13, 15, 18, .94);
+    --footer-bg: #08090b;
+    --footer-ink: #f3f5f7;
+    --footer-muted: #99a2ae;
+    --footer-line: rgba(255, 255, 255, .1);
+
     --font: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -114,7 +136,7 @@ a:hover { color: var(--accent); }
 
 /* -------------------------------------------------------------- header --- */
 .header {
-    background: rgba(255, 255, 255, .92);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--line);
     backdrop-filter: saturate(180%) blur(8px);
     -webkit-backdrop-filter: saturate(180%) blur(8px);
@@ -163,7 +185,7 @@ a:hover { color: var(--accent); }
 
 .cart-amount {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 10px;
     font-weight: 600;
     line-height: 1;
@@ -202,11 +224,11 @@ a:hover { color: var(--accent); }
     padding: .8rem 1rem;
     font-size: .95rem;
 }
-.search-field__input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, .12); outline: none; }
+.search-field__input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); outline: none; }
 
 /* ------------------------------------------------------------- buttons --- */
 .btn {
-    --bs-btn-focus-box-shadow: 0 0 0 3px rgba(15, 118, 110, .18);
+    --bs-btn-focus-box-shadow: 0 0 0 3px var(--accent-ring);
     border-radius: var(--radius-md);
     font-family: var(--font);
     font-size: .78rem;
@@ -226,7 +248,7 @@ a:hover { color: var(--accent); }
 .btn.btn-solid {
     background: var(--accent) !important;
     border-color: var(--accent) !important;
-    color: #fff !important;
+    color: var(--on-accent) !important;
 }
 
 .btn-primary:hover,
@@ -235,7 +257,7 @@ a:hover { color: var(--accent); }
 .btn-checkout:hover {
     background: var(--accent-strong) !important;
     border-color: var(--accent-strong) !important;
-    color: #fff !important;
+    color: var(--on-accent) !important;
 }
 
 .btn-primary:active,
@@ -297,7 +319,7 @@ a:hover { color: var(--accent); }
 .form-control_gray:focus {
     background: var(--surface);
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+    box-shadow: 0 0 0 3px var(--accent-ring);
     color: var(--ink);
 }
 
@@ -332,7 +354,7 @@ a:hover { color: var(--accent); }
 }
 .form-check-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, .15);
+    box-shadow: 0 0 0 3px var(--accent-ring);
 }
 .form-check-label { color: var(--ink-soft); font-size: .95rem; }
 
@@ -357,7 +379,7 @@ a:hover { color: var(--accent); }
 .products-carousel__prev:hover {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 
 .swiper-pagination-bullet { background: var(--line-strong); opacity: 1; }
@@ -449,7 +471,7 @@ a:hover { color: var(--accent); }
 .product-card__price .current-price,
 .price .current-price { color: var(--accent); }
 
-.product-card__review .review-star { color: #d9a521; }
+.product-card__review .review-star { color: var(--star); }
 
 .pc__btn-wl,
 .pc__atc,
@@ -462,14 +484,14 @@ a:hover { color: var(--accent); }
 }
 
 .pc__atc:hover,
-.pc__btn-wl:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pc__btn-wl:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* --------------------------------------------------------------- promo --- */
 .category-banner__item { border-radius: var(--radius-lg); overflow: hidden; }
-.category-banner__item-content { color: #fff; }
+.category-banner__item-content { color: var(--ink); }
 .category-banner__item-mark {
     background: var(--accent) !important;
-    color: #fff;
+    color: var(--on-accent);
     font-size: .7rem;
     font-weight: 600;
     letter-spacing: .12em;
@@ -541,7 +563,7 @@ a:hover { color: var(--accent); }
 .pagination .page-item.active .page-link {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 .pagination .page-link:hover { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent-soft); }
 
@@ -608,7 +630,7 @@ a:hover { color: var(--accent); }
 .qty-control__reduce:hover,
 .qty-control__increase:hover { background: var(--accent-soft); color: var(--accent-strong); }
 
-.review-star { color: #d9a521; }
+.review-star { color: var(--star); }
 .review-text, .review-date { color: var(--muted); font-size: .92rem; }
 
 /* ---------------------------------------------------------------- cart --- */
@@ -625,7 +647,7 @@ a:hover { color: var(--accent); }
 .cart-table thead th {
     background: var(--surface-2);
     border-bottom: 1px solid var(--line);
-    color: #55606d;
+    color: var(--muted);
     font-size: .72rem;
     font-weight: 600;
     letter-spacing: .1em;
@@ -695,7 +717,7 @@ a:hover { color: var(--accent); }
 .checkout-steps__item.active .checkout-steps__item-number,
 .checkout-steps__item.done .checkout-steps__item-number {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 
 .checkout-steps__item-title {
@@ -794,8 +816,8 @@ a:hover { color: var(--accent); }
 
 /* -------------------------------------------------------------- alerts --- */
 .alert { border-radius: var(--radius-md); border: 1px solid var(--line); font-size: .92rem; padding: .9rem 1.1rem; }
-.alert-success { background: var(--success-soft); border-color: #abefc6; color: #05603a; }
-.alert-danger { background: var(--danger-soft); border-color: #fecdca; color: #912018; }
+.alert-success { background: var(--success-soft); border-color: rgba(110, 231, 168, .38); color: var(--success); }
+.alert-danger { background: var(--danger-soft); border-color: rgba(255, 155, 144, .38); color: var(--danger); }
 
 /* ------------------------------------------------------- login/register --- */
 .login-form {
@@ -810,7 +832,7 @@ a:hover { color: var(--accent); }
 .login-form .form-control_gray:focus,
 .form-control_gray:focus {
     border-color: var(--accent) !important;
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12) !important;
+    box-shadow: 0 0 0 3px var(--accent-ring) !important;
     outline: 0 !important;
 }
 
@@ -839,8 +861,8 @@ a:hover { color: var(--accent); }
 /* -------------------------------------------------------------- footer --- */
 .footer,
 .footer_type_2 {
-    background: #0d1014;
-    color: #a7aeb8;
+    background: var(--footer-bg);
+    color: var(--footer-muted);
     border-top: 0;
     margin-top: 4rem;
 }
@@ -848,7 +870,7 @@ a:hover { color: var(--accent); }
 .footer .footer-column h6,
 .footer .footer-title,
 .footer-column h6 {
-    color: #fff;
+    color: var(--footer-ink);
     font-size: .78rem;
     font-weight: 600;
     letter-spacing: .12em;
@@ -857,25 +879,25 @@ a:hover { color: var(--accent); }
 }
 
 .footer a,
-.footer .menu-link { color: #a7aeb8; font-size: .92rem; }
+.footer .menu-link { color: var(--footer-muted); font-size: .92rem; }
 .footer a:hover,
-.footer .menu-link:hover { color: #fff; }
+.footer .menu-link:hover { color: var(--footer-ink); }
 
 .footer-address,
-.footer p { color: #8f97a2; font-size: .9rem; }
+.footer p { color: var(--footer-muted); font-size: .9rem; }
 
-.footer__social-link { color: #8f97a2; }
-.footer__social-link:hover { color: #fff; }
+.footer__social-link { color: var(--footer-muted); }
+.footer__social-link:hover { color: var(--footer-ink); }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, .1);
-    color: #8f97a2;
+    border-top: 1px solid var(--footer-line);
+    color: var(--footer-muted);
     font-size: .82rem;
     padding: 1.1rem 0;
 }
 
-.footer-copyright { color: #8f97a2; }
-.footer-settings a { color: #8f97a2; font-size: .82rem; }
+.footer-copyright { color: var(--footer-muted); }
+.footer-settings a { color: var(--footer-muted); font-size: .82rem; }
 
 .footer-mobile {
     background: var(--surface) !important;
@@ -976,3 +998,184 @@ a:hover { color: var(--accent); }
     .products-carousel .product-card { min-width: 190px; }
     .products-carousel { padding: 0 4px; }
 }
+
+
+/* ==========================================================================
+   Dark theme: the template rules that paint their own surfaces or ink
+   --------------------------------------------------------------------------
+   The palette above is the site's theme. Everything here fixes a rule that
+   still hard-codes a light surface, a dark label, or an accent it invented,
+   so no page needs a page-level override.
+   ========================================================================== */
+
+/* --- the logo is a dark wordmark: it keeps a light plate on dark chrome --- */
+.header .logo,
+.header-mobile .logo,
+.footer .logo {
+    background: rgba(255, 255, 255, .94);
+    border-radius: 8px;
+    padding: 4px 10px;
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+}
+
+/* --- inputs ------------------------------------------------------------- */
+.form-control,
+.form-select,
+.form-control_gray,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="search"],
+textarea {
+    background-color: var(--surface);
+    color: var(--ink);
+    border-color: var(--line-strong);
+}
+
+.form-control::placeholder,
+.form-control_gray::placeholder,
+textarea::placeholder { color: var(--muted-2); opacity: 1; }
+
+/* Chrome paints its own pale yellow/blue over autofilled fields */
+.form-control:-webkit-autofill,
+.form-control_gray:-webkit-autofill,
+input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+    caret-color: var(--ink);
+}
+
+/* native dropdowns must not stay white-on-white */
+select option,
+.form-select option { background: var(--surface); color: var(--ink); }
+
+/* --- checkboxes and radios (incl. the payment method radios) ------------- */
+.form-check-input {
+    background-color: var(--surface-2);
+    border: 1px solid var(--muted-2);
+}
+.form-check-input[type="radio"] { border-radius: 50%; }
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    /* bootstrap draws a white tick/dot; on the chartreuse fill it must be dark */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230d0f12' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e");
+}
+.form-check-input[type="radio"]:checked {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%230d0f12'/%3e%3c/svg%3e");
+}
+.form-check-input:disabled { opacity: .5; }
+.form-check-input:disabled ~ .form-check-label { color: var(--muted-2); }
+
+/* --- image wells: photos sit on a dark plate, never a white block -------- */
+.pc__img-wrapper,
+.product-single__media,
+.product-single__image,
+.product-single__image-item,
+.shopping-cart__product-item img,
+.product-single__thumbnail,
+.anim_appear-bottom {
+    background: var(--surface-2);
+}
+
+.product-single__thumbnail img { background: var(--surface-2); }
+
+/* promo tiles: dim the photo so the tile reads as a dark card */
+.category-banner__item { background: var(--surface); }
+.category-banner__item > img { filter: brightness(.42) contrast(1.08) saturate(.85); }
+.category-banner__item-content {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+.category-banner__item-content h5,
+.category-banner__item-content .h5,
+.category-banner__item-content a { color: var(--ink); }
+
+/* --- badges, labels and status pills ------------------------------------ */
+.badge {
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    padding: .4em .7em;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+}
+.badge.bg-dark,
+.badge.bg-primary { background: var(--chip) !important; color: var(--ink) !important; border-color: var(--line-strong); }
+.badge.bg-success { background: rgba(110, 231, 168, .16) !important; color: var(--success) !important; border-color: rgba(110, 231, 168, .34); }
+.badge.bg-info { background: rgba(142, 208, 255, .16) !important; color: #8ed0ff !important; border-color: rgba(142, 208, 255, .34); }
+.badge.bg-warning { background: rgba(243, 209, 122, .16) !important; color: #f3d17a !important; border-color: rgba(243, 209, 122, .34); }
+.badge.bg-danger { background: rgba(255, 155, 144, .16) !important; color: var(--danger) !important; border-color: rgba(255, 155, 144, .34); }
+
+.pc-label { color: var(--ink); border-radius: var(--radius-sm); }
+.pc-label_sale { background-color: #c32929; color: #fff; }
+.pc-label_sale-text { background-color: var(--accent); color: var(--on-accent); }
+
+/* --- alerts and validation ---------------------------------------------- */
+.alert { background: var(--surface-2); border-color: var(--line); color: var(--ink-soft); }
+.invalid-feedback,
+.text-danger { color: var(--danger) !important; }
+.was-validated .form-control:invalid,
+.form-control.is-invalid { border-color: rgba(255, 155, 144, .6); background-color: var(--surface); }
+.was-validated .form-control:valid,
+.form-control.is-valid { border-color: rgba(110, 231, 168, .5); background-color: var(--surface); }
+
+/* --- overlays: menus, modals, popovers, drawers -------------------------- */
+.dropdown-item { color: var(--ink-soft); }
+.dropdown-item:hover,
+.dropdown-item:focus { background: var(--surface-2); color: var(--ink); }
+.dropdown-item.active,
+.dropdown-item:active { background: var(--chip); color: var(--ink); }
+.modal-content,
+.popover,
+.popover-point,
+.cart-drawer { background: var(--surface); color: var(--ink-soft); border-color: var(--line); }
+.modal-header,
+.modal-footer { border-color: var(--line); }
+
+/* the template's close glyphs are dark on light */
+.btn-close,
+.btn-close-lg,
+.btn-close-white { filter: invert(1) grayscale(1) brightness(1.6); opacity: .75; }
+.btn-close:hover,
+.btn-close-lg:hover { opacity: 1; }
+
+/* --- typography utilities ------------------------------------------------ */
+.text-dark,
+.text-black,
+.link-dark,
+.text-body { color: var(--ink) !important; }
+.text-muted,
+.text-secondary,
+.text-black-50 { color: var(--muted) !important; }
+.text-white-50 { color: var(--muted-2) !important; }
+.bg-body,
+.bg-white { background-color: transparent !important; }
+hr { border-color: var(--line); opacity: 1; }
+kbd { background-color: var(--chip); color: var(--ink); }
+
+/* --- tables: hairlines and striping that stay easy to scan --------------- */
+.table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: rgba(255, 255, 255, .035);
+    color: var(--ink-soft);
+}
+.table-hover > tbody > tr:hover > * { background-color: rgba(255, 255, 255, .06); color: var(--ink); }
+
+/* --- scrollbars ---------------------------------------------------------- */
+body ::-webkit-scrollbar { width: 10px; height: 10px; background: var(--bg); }
+body ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+body ::-webkit-scrollbar-track { background: var(--bg); }
+
+/* --- selection and focus ------------------------------------------------- */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* --- empty / muted states ------------------------------------------------ */
+.notice,
+.no-results,
+.product-single__meta-info { color: var(--muted); }
