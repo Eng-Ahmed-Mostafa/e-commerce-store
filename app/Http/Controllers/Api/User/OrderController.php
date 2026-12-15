@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
+use App\Interface\Api\User\Carts\CartInterface;
 use App\Models\Cart;
 use App\Models\Detail;
 use App\Models\Order;
@@ -12,6 +13,7 @@ use App\Services\PaymobService;
 use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -19,6 +21,10 @@ use Illuminate\Validation\ValidationException;
 class OrderController extends Controller
 {
     use ApiResponseTrait;
+
+    public function __construct(private CartInterface $cartRepository)
+    {
+    }
 
     /**
      * Display a listing of the resource.
@@ -55,52 +61,64 @@ class OrderController extends Controller
             return $this->errorResponse('Validation failed', 422, $e->errors());
         }
 
-        $cart = Cart::where('user_id', Auth::id())->with('items.product')->first();
+        $cart = Cart::where('user_id', Auth::id())->with('items.product', 'coupon')->first();
 
         if (! $cart || $cart->items->isEmpty()) {
             return $this->errorResponse('Cart is empty', 400);
         }
 
-        $order = Order::create([
-            'user_id' => Auth::id(),
-            'discount' => $cart->discount_value ?? 0,
-            'tax' => 19,
-            'total' => $cart->total,
-            'status' => 'ordered',
-            'total_amount' => $cart->total + 19,
-            'ordered_date' => Date::now(),
-        ]);
+        // Totals come from the cart so the order stores the same subtotal,
+        // discount, 19% tax and payable total the customer saw.
+        $coupon = $cart->coupon;
 
-        foreach ($cart->items as $cartItem) {
-            OrderItem::create([
-                'order_id' => $order->id,
-                'product_id' => $cartItem->product_id,
-                'quantity' => $cartItem->quantity,
-                'price' => $cartItem->price,
+        $totals = $this->cartRepository->calculateTotalForCart(
+            $cart,
+            $coupon?->type ?? 'fixed',
+            $coupon?->value ?? 0
+        );
+
+        $order = DB::transaction(function () use ($request, $cart, $totals) {
+            $order = Order::create([
+                'user_id' => Auth::id(),
+                'discount' => $totals['discount'],
+                'tax' => $totals['tax'],
+                'total' => $totals['subtotal'],
+                'status' => 'ordered',
+                'total_amount' => $totals['total'],
+                'ordered_date' => Date::now(),
             ]);
-        }
 
-        Detail::create([
-            'order_id' => $order->id,
-            'full_name' => $request->full_name,
-            'phone' => $request->phone,
-            'pincode' => $request->pincode,
-            'state' => $request->state,
-            'town' => $request->town,
-            'city' => $request->city,
-            'no_building' => $request->no_building,
-            'area' => $request->area,
-            'landmark' => $request->landmark,
-        ]);
+            foreach ($cart->items as $cartItem) {
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_id' => $cartItem->product_id,
+                    'quantity' => $cartItem->quantity,
+                    'price' => $cartItem->price,
+                ]);
+            }
+
+            Detail::create([
+                'order_id' => $order->id,
+                'full_name' => $request->full_name,
+                'phone' => $request->phone,
+                'pincode' => $request->pincode,
+                'state' => $request->state,
+                'town' => $request->town,
+                'city' => $request->city,
+                'no_building' => $request->no_building,
+                'area' => $request->area,
+                'landmark' => $request->landmark,
+            ]);
+
+            // The cart is now an order: empty it and drop the coupon so the
+            // same items cannot be ordered twice.
+            $cart->items()->delete();
+            $cart->update(['total' => 0, 'discount_value' => 0, 'coupon_id' => null]);
+
+            return $order;
+        });
 
         $order->load('order_items.product', 'detail');
-        $order->total = $order->order_items->sum(fn ($item) => $item->price * $item->quantity);
-        $order->total_amount = $order->total + $order->tax - $order->discount;
-        $order->save();
-
-        $cart->items()->delete();
-        $cart->total = 0;
-        $cart->save();
 
         return $this->successResponse(new OrderResource($order->load('order_items.product', 'detail')), 'Order created successfully');
     }
