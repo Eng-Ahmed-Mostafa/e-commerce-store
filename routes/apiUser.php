@@ -15,4 +15,9 @@ Route::group(['prefix' => 'cart'], function () {
 
 Route::apiResource('orders',OrderController::class);
 Route::get('order/user/last', [OrderController::class, 'lastOrder'])->name('orders.user.last');
-Route::get('order/{order}/pay', [OrderController::class, 'pay']);
+
+// Paying creates a Paymob order and a payment key, so it must not be a GET.
+// POST is the route to use; the GET version stays as a deprecated alias so
+// older clients keep working.
+Route::post('order/{order}/pay', [OrderController::class, 'pay'])->name('orders.pay');
+Route::get('order/{order}/pay', [OrderController::class, 'pay'])->name('orders.pay.legacy');

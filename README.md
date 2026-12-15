@@ -5,9 +5,9 @@ A single-vendor e-commerce application on Laravel 12 with two front doors: a Bla
 ## Features
 
 - **Storefront** - home page, shop listing, product details, cart, checkout and order confirmation, all Livewire components.
-- **Cart** - add and remove items, increment and decrement quantities, and apply coupons.
-- **Checkout and orders** - shipping details are saved against the user, an order and its items are created, and the customer lands on a confirmation page.
-- **Payments** - Paymob integration in `app/Services/PaymobService.php`: authenticate, register the order, request a payment key, and handle the Paymob callback that marks the order paid. Exposed as `GET /api/order/{order}/pay` plus `POST /api/paymob/callback`.
+- **Cart** - add and remove items, increment and decrement quantities, and apply coupons. Coupons can carry a usage limit and a one-use-per-customer rule.
+- **Checkout and orders** - shipping details are saved against the user, an order and its items are created, the stock is taken inside the same transaction, and the customer lands on a confirmation page.
+- **Payments** - Paymob integration in `app/Services/PaymobService.php`: authenticate, register the order, request a payment key, and handle the Paymob callback that marks the order paid. Exposed as `POST /api/order/{order}/pay` (a deprecated `GET` alias still answers) plus `POST /api/paymob/callback`.
 - **Customer dashboard** - order history and saved addresses.
 - **Admin panel** - Livewire CRUD screens for users, categories, brands, products, orders and coupons, behind a role middleware (`role:admin`).
 - **JSON API for mobile** - JWT authentication (`tymon/jwt-auth`) with register, login, current user and logout; cart and order routes for customers; product, category, brand, coupon and order routes for admins.
