@@ -91,6 +91,7 @@ class CartRepository implements CartInterface
         return [
             'subtotal' => $subtotal,
             'discount' => $discount,
+            'tax' => $tax,
             'total' => $total,
         ];
     }
