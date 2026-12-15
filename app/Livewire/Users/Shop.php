@@ -2,14 +2,12 @@
 
 namespace App\Livewire\Users;
 
-use App\Models\Cart;
+use App\Interface\Http\User\Carts\CartInterface;
 use App\Models\Brand;
 use App\Models\Product;
-use Livewire\Component;
-use App\Models\CartItem;
 use App\Models\Category;
+use Livewire\Component;
 use Livewire\WithPagination;
-use Illuminate\Support\Facades\Auth;
 
 class Shop extends Component
 {
@@ -25,63 +23,44 @@ class Shop extends Component
         $this->brands = Brand::with('products')->get();
     }
 
-    public function addToCart($productId)
+    /**
+     * Add to cart from the product card. This used to look the cart up by
+     * user_id only, so a signed-out visitor's click could land in another
+     * visitor's cart; it now uses the same session cart as the product page.
+     */
+    public function addToCart($productId, CartInterface $cartRepository)
     {
-        $userId = Auth::id();
-
-        $cart = Cart::with('items')->where('user_id', $userId)
-            ->where('status', 'active')
-            ->first();
-
-        if (! $cart) {
-            $cart = Cart::create([
-                'user_id' => $userId,
-                'total' => 0,
-                'status' => 'active',
-                'session_id' => session()->getId(),
-            ]);
-        }
-
         $product = Product::findOrFail($productId);
 
-        if ($product->quantity < 1) {
+        if ((int) $product->quantity < 1) {
             session()->flash('error', 'This product is out of stock.');
 
             return;
         }
 
-        $item = CartItem::where('cart_id', $cart->id)
-            ->where('product_id', $product->id)
-            ->first();
+        $cart = $cartRepository->findCartBySession() ?? $cartRepository->create();
 
-        if($item) {
-            if ($item->quantity + 1 > $product->quantity) {
+        $price = (float) ($product->sale_price ?: $product->price);
+        $item = $cart->items()->where('product_id', $product->id)->first();
+
+        if ($item) {
+            if ($item->quantity + 1 > (int) $product->quantity) {
                 session()->flash('error', 'You cannot add more of this product than the quantity in stock.');
 
                 return;
             }
 
-            $item->quantity += 1;
-            $item->price = $product->sale_price ?? $product->price;
-            $item->save();
+            $item->update(['quantity' => $item->quantity + 1, 'price' => $price]);
         } else {
-            CartItem::create([
-                'cart_id' => $cart->id,
+            $cart->items()->create([
                 'product_id' => $product->id,
                 'quantity' => 1,
-                'price' => $product->sale_price ?? $product->price,
+                'price' => $price,
             ]);
         }
 
-        // The items were loaded before the line was created or changed, so the
-        // cart total has to be recalculated from fresh rows.
-        $cart->load('items');
-
-        $cart->total = $cart->items->sum(function($item) {
-            return $item->price * $item->quantity;
-        });
-
-        $cart->save();
+        $coupon = $cart->coupon;
+        $cartRepository->calculateTotalForCart($cart, $coupon?->type ?? 'fixed', $coupon?->value ?? 0);
 
         session()->flash('success', 'Product added to cart!');
     }

@@ -79,6 +79,25 @@ class SweepFlowsTest extends TestCase
         $this->assertSame(1, \App\Models\Cart::where('user_id', $user->id)->count());
     }
 
+    public function test_shop_card_add_to_cart_uses_the_session_cart(): void
+    {
+        $product = Product::where('quantity', '>', 5)->first();
+
+        // A cart that belongs to nobody must not be picked up by a guest click.
+        $stray = CartModel::create(['user_id' => null, 'session_id' => 'someone-else', 'total' => 0]);
+
+        Livewire::test(\App\Livewire\Users\Shop::class)
+            ->call('addToCart', $product->id)
+            ->assertHasNoErrors();
+
+        $this->assertSame(0, $stray->items()->count(), 'a guest click wrote into another cart');
+
+        $item = \App\Models\CartItem::where('product_id', $product->id)->first();
+        $this->assertNotNull($item);
+        $this->assertNotSame($stray->id, $item->cart_id);
+        $this->assertSame(1, (int) $item->quantity);
+    }
+
     public function test_add_to_cart_respects_stock(): void
     {
         $product = Product::where('quantity', '>', 0)->first();

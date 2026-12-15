@@ -395,7 +395,7 @@
                                 </div>
                                 <button
                                     class="pc__atc btn anim_appear-bottom btn position-absolute border-0 text-uppercase fw-medium js-add-cart"
-                                    data-aside="cartDrawer" title="Add To Cart"
+                                    title="Add To Cart"
                                     wire:click="addToCart({{ $product->id }})">Add To Cart</button>
                             </div>
 
