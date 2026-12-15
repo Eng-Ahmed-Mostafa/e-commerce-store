@@ -17,6 +17,10 @@ class Coupon extends Model
         'expiry_date',
     ];
 
+    protected $casts = [
+        'expiry_date' => 'date',
+    ];
+
     public function carts() {
         return $this->hasMany(Cart::class);
     }

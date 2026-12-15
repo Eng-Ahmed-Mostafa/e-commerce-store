@@ -140,6 +140,17 @@ class Cart extends Component
             return;
         }
 
+        $subtotal = $this->cart->items->sum(function ($item) {
+            $price = $item->product->sale_price ?? $item->product->price;
+
+            return $price * $item->quantity;
+        });
+
+        if ($error = $this->cartRepository->couponError($coupon, $subtotal)) {
+            session()->flash('faild', $error);
+            return;
+        }
+
         $data = $this->cartRepository->calculateTotalForCart($this->cart, $coupon->type, $coupon->value);
 
         $subtotal = $data['subtotal'];

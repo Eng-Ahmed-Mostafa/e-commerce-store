@@ -42,5 +42,7 @@ interface CartInterface
      */
     public function getCouponByCode(string $code): ?Coupon; // good
 
-    public function applyCoupon(Cart $cart, Coupon $coupon): void; // good
+    public function applyCoupon(Cart $cart, Coupon $coupon): void;
+
+    public function couponError(Coupon $coupon, float $subtotal): ?string; // good
 }

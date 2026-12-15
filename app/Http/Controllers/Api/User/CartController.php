@@ -224,15 +224,14 @@ class CartController extends Controller
             );
         }
 
-        // Optional: check coupon validity here
-        if (
-            isset($coupon->status)
-            && !$coupon->status
-        ) {
-            return $this->errorResponse(
-                'Coupon is inactive',
-                400
-            );
+        $subtotal = $cart->items->sum(function ($item) {
+            $price = $item->product->sale_price ?? $item->product->price;
+
+            return $price * $item->quantity;
+        });
+
+        if ($error = $this->cartRepository->couponError($coupon, $subtotal)) {
+            return $this->errorResponse($error, 400);
         }
 
         $this->cartRepository->applyCoupon(

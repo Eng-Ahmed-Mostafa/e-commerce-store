@@ -155,4 +155,21 @@ class CartRepository implements CartInterface
     {
         $cart->update(['coupon_id' => $coupon->id]);
     }
+
+    /**
+     * Explain why a coupon cannot be used on a cart worth $subtotal, or return
+     * null when it can be applied.
+     */
+    public function couponError(Coupon $coupon, float $subtotal): ?string
+    {
+        if ($coupon->expiry_date && $coupon->expiry_date->lt(now()->startOfDay())) {
+            return 'This coupon has expired.';
+        }
+
+        if ($coupon->cart_value !== null && $subtotal < (float) $coupon->cart_value) {
+            return 'This coupon needs a cart total of at least ' . number_format((float) $coupon->cart_value, 2) . '.';
+        }
+
+        return null;
+    }
 }
