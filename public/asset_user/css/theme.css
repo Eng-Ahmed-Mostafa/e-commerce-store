@@ -1274,3 +1274,19 @@ body ::-webkit-scrollbar-track { background: var(--bg); }
     .table-orders tbody td:nth-child(9)::before { content: "Items"; }
     .table-orders tbody td:nth-child(10)::before { content: "Delivered"; }
 }
+
+/* ==========================================================================
+   Contrast on real pixels
+   ========================================================================== */
+
+/* hero pagination carries its slide number inside the pill: the active pill
+   is the accent fill, so its digit has to be the dark ink (was #f3f5f7, 1.2:1) */
+.slideshow-pagination .swiper-pagination-bullet { color: var(--ink-soft); }
+.slideshow-pagination .swiper-pagination-bullet-active { color: var(--on-accent); }
+
+/* breadcrumb slashes were the hairline colour (1.9:1) */
+.breadcrumb-separator { color: var(--muted-2); }
+
+/* the payment panel's privacy link kept the template red (3.1:1) */
+.checkout-form .checkout__payment-methods .policy-text > a,
+.checkout__payment-methods .policy-text a { color: var(--accent) !important; }
