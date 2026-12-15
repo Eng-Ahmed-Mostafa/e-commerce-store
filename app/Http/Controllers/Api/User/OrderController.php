@@ -151,7 +151,15 @@ class OrderController extends Controller
 
         $order = Order::where('user_id', Auth::id())->where('id', $id)->first();
 
+        if (! $order) {
+            return $this->errorResponse('Order not found', 404);
+        }
+
         $detail = $order->detail;
+
+        if (! $detail) {
+            return $this->errorResponse('Order not found', 404);
+        }
 
         $detail->update([
             'order_id' => $order->id,
