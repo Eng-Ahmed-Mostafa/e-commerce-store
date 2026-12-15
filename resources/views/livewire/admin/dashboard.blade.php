@@ -302,10 +302,10 @@
                 },
                 dataLabels: { enabled: false },
                 legend: { show: false },
-                colors: ['#0F766E', '#5EAAA2', '#98A2B3', '#D92D20'],
+                colors: ['#c3f53c', '#7f9c2b', '#8b95a3', '#ff9b90'],
                 stroke: { show: false },
                 xaxis: {
-                    labels: { style: { colors: '#212529' } },
+                    labels: { style: { colors: '#9aa3af' } },
                     categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
                 },
                 yaxis: { show: false },

@@ -5,31 +5,42 @@
    ========================================================================== */
 
 :root {
-    --Main: #0f766e;
-    --Main-Hover: #0b5f59;
-    --Main-Soft: #e9f4f2;
-    --White: #ffffff;
-    --Black: #101317;
-    --Heading: #101317;
-    --Body-Text: #5b6472;
-    --Style: #b45309;
-    --Palette-Green-500: #067647;
-    --Palette-Blue-Gray-300: #d5dae1;
-    --Palette-Blue-Gray-200: #e5e8ec;
-    --Palette-Blue-300: #93c5fd;
-    --Palette-Blue-200: #dbeafe;
-    --Palette-Orange-400: #f79009;
-    --Palette-Red-400: #f97066;
-    --Palette-Red-500: #d92d20;
-    --Input: #f3f5f7;
-    --Icon: #98a2b3;
-    --Note: #8a919c;
-    --Text-Holder: #98a2b3;
-    --Stroke: #e5e8ec;
-    --bg-table: #fafbfc;
-    --bg-table-1: #f7f8fa;
-    --backdrop: #f6f7f9;
-    --hv-item: #eef2f3;
+    /* the same dark palette as the storefront, in a denser, calmer variant:
+       a dark rail, dark cards, light text, and chartreuse kept for the active
+       state and key numbers only. */
+    --Main: #c3f53c;
+    --Main-Hover: #a8dd22;
+    --Main-Soft: rgba(195, 245, 60, .14);
+    --Main-Ring: rgba(195, 245, 60, .22);
+    /* the accent is light, so anything sitting on it takes dark ink */
+    --On-Main: #0d0f12;
+
+    --White: #16191e;          /* card / panel surface */
+    --Rail: #12151a;           /* sidebar and top bar */
+    --Black: #0d0f12;          /* canvas */
+    --Heading: #f3f5f7;
+    --Body-Text: #c3ccd6;
+    --Style: #f3d17a;
+    --Palette-Green-500: #6ee7a8;
+    --Palette-Blue-Gray-300: #3a434f;
+    --Palette-Blue-Gray-200: #2b323b;
+    --Palette-Blue-300: #8ed0ff;
+    --Palette-Blue-200: rgba(142, 208, 255, .16);
+    --Palette-Orange-400: #f3d17a;
+    --Palette-Red-400: #ff9b90;
+    --Palette-Red-500: #ff7b6b;
+    --Input: #1d2229;
+    --Icon: #8b95a3;
+    --Note: #9aa3af;
+    --Text-Holder: #7b8592;
+    --Stroke: #262c34;
+    --Stroke-Strong: #3a434f;
+    --bg-table: #191d23;
+    --bg-table-1: #1d2229;
+    --backdrop: #0d0f12;
+    --hv-item: #232a32;
+    --chart-accent: #c3f53c;
+    --chart-muted: #8b95a3;
 }
 
 body.body {
@@ -41,7 +52,7 @@ body.body {
 
 /* ------------------------------------------------------------- sidebar --- */
 .section-menu-left {
-    background: var(--White);
+    background: var(--Rail);
     border-right: 1px solid var(--Stroke);
 }
 
@@ -93,7 +104,7 @@ body.body {
 
 /* -------------------------------------------------------------- header --- */
 .header-dashboard {
-    background: var(--White);
+    background: var(--Rail);
     border-bottom: 1px solid var(--Stroke);
 }
 
@@ -124,7 +135,7 @@ body.body {
     background: var(--White);
     border: 1px solid var(--Stroke);
     border-radius: 14px;
-    box-shadow: 0 1px 2px rgba(16, 19, 23, .04);
+    box-shadow: none;
 }
 
 .wg-chart-default { border-radius: 14px; }
@@ -172,20 +183,20 @@ body.body {
 .btn-primary {
     background: var(--Main);
     border-color: var(--Main);
-    color: #fff;
+    color: var(--On-Main);
 }
 
 .btn-secondary:hover,
 .btn-primary:hover {
     background: var(--Main-Hover);
     border-color: var(--Main-Hover);
-    color: #fff;
+    color: var(--On-Main);
 }
 
 .btn-light,
 .btn-outline {
     background: var(--White);
-    border: 1px solid var(--Stroke);
+    border: 1px solid var(--Stroke-Strong);
     color: var(--Heading);
 }
 .btn-light:hover { background: var(--bg-table-1); border-color: var(--Palette-Blue-Gray-300); color: var(--Heading); }
@@ -198,7 +209,7 @@ body.body {
 select.form-control,
 textarea.form-control {
     background: var(--White);
-    border: 1px solid var(--Stroke);
+    border: 1px solid var(--Stroke-Strong);
     border-radius: 10px;
     color: var(--Heading);
     font-size: 13.5px;
@@ -209,7 +220,7 @@ textarea.form-control {
 .form-control:focus,
 .form-select:focus {
     border-color: var(--Main);
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+    box-shadow: 0 0 0 3px var(--Main-Ring);
     background: var(--White);
     color: var(--Heading);
 }
@@ -283,7 +294,7 @@ label,
 .pagination .page-item.active .page-link {
     background: var(--Main);
     border-color: var(--Main);
-    color: #fff;
+    color: var(--On-Main);
 }
 
 .dropdown-menu {
@@ -327,3 +338,110 @@ label,
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
+
+
+/* ==========================================================================
+   Dark variant: admin-specific pieces the template paints itself
+   ========================================================================== */
+
+/* the sidebar rail is darker than the canvas, so cards read as raised */
+.layout-wrap .section-menu-left,
+.layout-wrap .section-menu-left > .box-logo { background: var(--Rail); }
+.section-menu-left .center-heading { color: var(--muted-rail, #7d8794); }
+.menu-item > a,
+.menu-item-button { color: #b9c2cd; }
+.menu-item > a:hover,
+.menu-item-button:hover,
+.menu-item.active > a {
+    background: var(--Main-Soft);
+    color: var(--Main);
+}
+.sub-menu-item a { color: #9aa3af; }
+
+/* the active item is the one place the accent runs as a fill */
+.menu-item.active > a { box-shadow: inset 2px 0 0 var(--Main); }
+
+/* top bar search + account chip */
+.header-dashboard .form-search fieldset.name input,
+.header-dashboard .show-search { background: var(--Input); color: var(--Heading); }
+.header-dashboard .form-search fieldset.name input:focus {
+    background: var(--Input);
+    border-color: var(--Main);
+    box-shadow: 0 0 0 3px var(--Main-Ring);
+}
+
+/* stat tiles: key numbers take the accent, labels stay quiet */
+.wg-box .number,
+.wg-box .t1,
+.wg-box .t2 { color: var(--Heading); }
+.wg-chart-default .number { color: var(--Main); }
+.wg-box .icon { background: var(--Main-Soft); color: var(--Main); }
+
+/* tables: hairlines and striping that stay easy to scan on a dark card */
+.table { color: var(--Body-Text); }
+.table thead th {
+    background: var(--bg-table-1);
+    color: var(--Note);
+    border-bottom: 1px solid var(--Stroke-Strong);
+}
+.table > :not(caption) > * > * { border-color: var(--Stroke); }
+.table tbody tr:nth-of-type(even) > * { background: var(--bg-table); }
+.table tbody tr:hover > * { background: var(--hv-item); color: var(--Heading); }
+
+/* status pills */
+.badge { border: 1px solid var(--Stroke-Strong); background: var(--bg-table-1); color: var(--Body-Text); }
+.badge.bg-success, .status.status-success { background: rgba(110, 231, 168, .16); color: #6ee7a8; border-color: rgba(110, 231, 168, .34); }
+.badge.bg-info { background: rgba(142, 208, 255, .16); color: #8ed0ff; border-color: rgba(142, 208, 255, .34); }
+.badge.bg-warning { background: rgba(243, 209, 122, .16); color: #f3d17a; border-color: rgba(243, 209, 122, .34); }
+.badge.bg-danger { background: rgba(255, 155, 144, .16); color: #ff9b90; border-color: rgba(255, 155, 144, .34); }
+.badge.bg-primary, .badge.bg-dark { background: var(--Palette-Blue-Gray-200); color: var(--Heading); border-color: var(--Stroke-Strong); }
+
+/* forms */
+.form-control,
+.form-select,
+select.form-control,
+textarea.form-control {
+    background: var(--Input);
+    border-color: var(--Stroke-Strong);
+    color: var(--Heading);
+}
+.form-control:focus,
+.form-select:focus {
+    background: var(--Input);
+    border-color: var(--Main);
+    box-shadow: 0 0 0 3px var(--Main-Ring);
+    color: var(--Heading);
+}
+.form-control::placeholder { color: var(--Text-Holder); }
+select option { background: var(--Input); color: var(--Heading); }
+.form-check-input {
+    background-color: var(--Input);
+    border: 1px solid var(--Icon);
+}
+.form-check-input:checked {
+    background-color: var(--Main);
+    border-color: var(--Main);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230d0f12' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e");
+}
+.form-check-input[type="radio"]:checked {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%230d0f12'/%3e%3c/svg%3e");
+}
+
+/* pagination, dropdowns, modals */
+.pagination .page-link,
+.wgp-pagination .page-link { background: var(--White); border-color: var(--Stroke-Strong); color: var(--Body-Text); }
+.pagination .page-item.active .page-link { background: var(--Main); border-color: var(--Main); color: var(--On-Main); }
+.dropdown-menu { background: var(--White); border-color: var(--Stroke-Strong); }
+.dropdown-item { color: var(--Body-Text); }
+.dropdown-item:hover { background: var(--Main-Soft); color: var(--Main); }
+.modal-content,
+.swal2-popup,
+.sweet-alert { background: var(--White); color: var(--Body-Text); border: 1px solid var(--Stroke); }
+
+/* the dark rail's own scrollbar */
+.section-menu-left ::-webkit-scrollbar { width: 8px; background: var(--Rail); }
+.section-menu-left ::-webkit-scrollbar-thumb { background: var(--Stroke-Strong); border-radius: 999px; }
+
+/* the admin logo is a dark wordmark on a dark rail: same light plate as the store */
+.box-logo #site-logo-inner,
+.box-logo .logo { background: rgba(255, 255, 255, .94); border-radius: 8px; padding: 4px 10px; display: inline-flex; }
