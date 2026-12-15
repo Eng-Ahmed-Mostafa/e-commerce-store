@@ -174,7 +174,7 @@ class OrderController extends Controller
      */
     public function destroy(string $id)
     {
-        $order = Order::find($id);
+        $order = Order::where('user_id', Auth::id())->find($id);
         if (! $order) {
             return $this->errorResponse('Order not found', 404);
         }
