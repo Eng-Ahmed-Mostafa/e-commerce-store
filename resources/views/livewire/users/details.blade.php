@@ -115,12 +115,11 @@
                     <div class="product-single__addtocart">
                         <div class="qty-control position-relative">
                             <input type="number" name="quantity" value="1" min="1"
-                                class="qty-control__number text-center" wire:model="quantity" max="{{ $quantity }}">
+                                class="qty-control__number text-center" wire:model="quantity" max="{{ $available }}">
                             <div class="qty-control__reduce">-</div>
                             <div class="qty-control__increase">+</div>
                         </div><!-- .qty-control -->
-                        <button type="submit" class="btn btn-primary btn-addtocart js-open-aside"
-                            data-aside="cartDrawer">Add to
+                        <button type="submit" class="btn btn-primary btn-addtocart">Add to
                             Cart</button>
                     </div>
                 </form>

@@ -20,13 +20,16 @@ class Details extends Component
     public $SKU;
     public $feature;
     public $quantity;
+    public $available;
     public $stock;
 
 
 
     public function mount($product) {
         $this->product = Product::with(['brand','category'])->findOrFail($product);
-        $this->quantity = $this->product->quantity;
+        // The form field is the quantity being ordered, not the stock on hand.
+        $this->available = (int) $this->product->quantity;
+        $this->quantity = 1;
     }
     /**
      * The product page form posts here. Before this it was a plain
