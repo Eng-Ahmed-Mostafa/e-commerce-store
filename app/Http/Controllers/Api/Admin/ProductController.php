@@ -69,9 +69,7 @@ class ProductController extends Controller
      */
     public function update(ProductRequest $request, string $id)
     {
-
-        $request->validated();
-
+        $data = $request->validated();
 
         $product = Product::find($id);
 
@@ -79,7 +77,16 @@ class ProductController extends Controller
             return  $this->errorResponse('Product not found', 404);
         }
 
-        return $this->successResponse(new ProductResource($product), 'Product updated success');
+        $data['image'] = $request->file('image');
+        $data['images'] = $request->file('images', []);
+
+        try {
+            $this->productRepository->update($product, $data);
+
+            return $this->successResponse(new ProductResource($product->fresh()), 'Product updated success');
+        } catch (\Exception $e) {
+            return $this->errorResponse('Failed to update product', 500, ['error' => $e->getMessage()]);
+        }
     }
 
     /**
