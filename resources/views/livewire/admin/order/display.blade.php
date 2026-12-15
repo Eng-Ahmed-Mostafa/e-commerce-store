@@ -53,8 +53,8 @@
                         @foreach ($orders as $order)
                             <tr>
                                 <td class="text-center">{{ $loop->iteration + $orders->firstItem() - 1 }}</td>
-                                <td class="text-center">{{ $order->detail->full_name }}</td>
-                                <td class="text-center">{{ $order->detail->phone }}</td>
+                                <td class="text-center">{{ $order->detail?->full_name ?? $order->user->name }}</td>
+                                <td class="text-center">{{ $order->detail?->phone ?? $order->user->phone ?? '—' }}</td>
                                 <td class="text-center">${{ $order->total }}</td>
                                 <td class="text-center">${{ $order->tax }}</td>
                                 <td class="text-center">${{ $order->total_amount }}</td>

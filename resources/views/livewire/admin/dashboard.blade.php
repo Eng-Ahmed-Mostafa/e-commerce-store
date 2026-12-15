@@ -220,12 +220,20 @@
                                 <tbody>
                                     @foreach ($orders as $order)
                                         <tr>
+                                            @php
+                                                // Subtotal is the ordered items; the orders table stores
+                                                // it in `total` and the amount owed in `total_amount`.
+                                                $itemsSubtotal = $order->order_items->sum(
+                                                    fn ($item) => (float) $item->price * (int) $item->quantity
+                                                );
+                                                $subtotal = $itemsSubtotal > 0 ? $itemsSubtotal : (float) $order->total;
+                                            @endphp
                                             <td class="text-center">{{ $order->id }}</td>
                                             <td class="text-center">{{ $order->user->name }}</td>
-                                            <td class="text-center">{{ $order->user->phone }}</td>
-                                            <td class="text-center">{{ $order->subtotal }}</td>
-                                            <td class="text-center">{{ $order->tax }}</td>
-                                            <td class="text-center">{{ $order->total }}</td>
+                                            <td class="text-center">{{ $order->detail?->phone ?? $order->user->phone ?? '—' }}</td>
+                                            <td class="text-center">${{ number_format($subtotal, 2) }}</td>
+                                            <td class="text-center">${{ number_format((float) $order->tax, 2) }}</td>
+                                            <td class="text-center">${{ number_format((float) $order->total_amount, 2) }}</td>
 
                                             <td class="text-center">{{ $order->status }}</td>
                                             <td class="text-center">{{ $order->ordered_date }}</td>
