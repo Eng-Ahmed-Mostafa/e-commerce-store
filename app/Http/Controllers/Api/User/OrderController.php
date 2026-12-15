@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\User;
 
+use App\Exceptions\InsufficientStockException;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
 use App\Interface\Api\User\Carts\CartInterface;
@@ -9,6 +10,7 @@ use App\Models\Cart;
 use App\Models\Detail;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Services\InventoryService;
 use App\Services\PaymobService;
 use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
@@ -22,8 +24,10 @@ class OrderController extends Controller
 {
     use ApiResponseTrait;
 
-    public function __construct(private CartInterface $cartRepository)
-    {
+    public function __construct(
+        private CartInterface $cartRepository,
+        private InventoryService $inventory
+    ) {
     }
 
     /**
@@ -77,7 +81,23 @@ class OrderController extends Controller
             $coupon?->value ?? 0
         );
 
-        $order = DB::transaction(function () use ($request, $cart, $totals) {
+        try {
+            $order = $this->placeOrder($request, $cart, $totals);
+        } catch (InsufficientStockException $e) {
+            // The cart is untouched, so the customer can adjust it and retry.
+            return $this->errorResponse($e->getMessage(), 400);
+        }
+
+        return $this->successResponse(new OrderResource($order->load('order_items.product', 'detail')), 'Order created successfully');
+    }
+
+    /**
+     * Write the order, its items and its delivery details, take the stock and
+     * record the coupon use, all in one transaction.
+     */
+    private function placeOrder(Request $request, Cart $cart, array $totals): Order
+    {
+        return DB::transaction(function () use ($request, $cart, $totals) {
             $order = Order::create([
                 'user_id' => Auth::id(),
                 'discount' => $totals['discount'],
@@ -88,6 +108,9 @@ class OrderController extends Controller
                 'ordered_date' => Date::now(),
             ]);
 
+            // Take the stock and record the coupon use inside the order
+            // transaction: a refusal leaves no order behind and keeps the cart.
+            $this->inventory->reserve(InventoryService::quantitiesFor($cart->items));
             foreach ($cart->items as $cartItem) {
                 OrderItem::create([
                     'order_id' => $order->id,
@@ -117,10 +140,6 @@ class OrderController extends Controller
 
             return $order;
         });
-
-        $order->load('order_items.product', 'detail');
-
-        return $this->successResponse(new OrderResource($order->load('order_items.product', 'detail')), 'Order created successfully');
     }
 
     /**

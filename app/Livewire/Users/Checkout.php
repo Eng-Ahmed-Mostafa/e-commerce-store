@@ -2,10 +2,12 @@
 
 namespace App\Livewire\Users;
 
+use App\Exceptions\InsufficientStockException;
 use App\Interface\Http\User\Carts\CartInterface;
 use App\Interface\Http\User\Checkouts\CheckoutInterface;
 use App\Interface\Http\User\Details\DetailInterface;
 use App\Interface\Http\User\Orders\OrderInterface;
+use App\Services\InventoryService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Date;
@@ -45,16 +47,20 @@ class Checkout extends Component
 
     protected DetailInterface $detailRepository;
 
+    protected InventoryService $inventory;
+
     public function boot(
         CheckoutInterface $checkoutRepository,
         CartInterface $cartRepository,
         OrderInterface $orderRepository,
-        DetailInterface $detailRepository
+        DetailInterface $detailRepository,
+        InventoryService $inventory
     ) {
         $this->checkoutRepository = $checkoutRepository;
         $this->cartRepository = $cartRepository;
         $this->orderRepository = $orderRepository;
         $this->detailRepository = $detailRepository;
+        $this->inventory = $inventory;
     }
 
     public function mount()
@@ -84,25 +90,36 @@ class Checkout extends Component
 
         $orderData = $this->orderData();
 
-        $order = DB::transaction(function () use ($orderData) {
-            $order = $this->orderRepository->createOrder($orderData);
+        try {
+            $order = DB::transaction(function () use ($orderData) {
+                $order = $this->orderRepository->createOrder($orderData);
 
-            $detailData = $this->detailData();
-            $detailData['order_id'] = $order->id;
+                // Take the stock and record the coupon use inside the same
+                // transaction as the order: a refusal leaves no order, no
+                // stock movement and no coupon use behind.
+                $this->inventory->reserve(InventoryService::quantitiesFor($this->cart->items));
+                $detailData = $this->detailData();
+                $detailData['order_id'] = $order->id;
 
-            $this->detailRepository->createDetail($detailData);
+                $this->detailRepository->createDetail($detailData);
 
-            foreach ($this->cart->items as $item) {
-                $this->orderRepository->createItem($order->id, $item);
-            }
+                foreach ($this->cart->items as $item) {
+                    $this->orderRepository->createItem($order->id, $item);
+                }
 
-            // The cart has become an order: empty it and drop the coupon so the
-            // same items cannot be ordered a second time.
-            $this->cart->items()->delete();
-            $this->cart->update(['total' => 0, 'discount_value' => 0, 'coupon_id' => null]);
+                // The cart has become an order: empty it and drop the coupon so the
+                // same items cannot be ordered a second time.
+                $this->cart->items()->delete();
+                $this->cart->update(['total' => 0, 'discount_value' => 0, 'coupon_id' => null]);
 
-            return $order;
-        });
+                return $order;
+            });
+        } catch (InsufficientStockException $e) {
+            // The cart is untouched, so the customer can adjust it and retry.
+            session()->flash('error', $e->getMessage());
+
+            return;
+        }
 
         session()->flash('messafe', 'ordered success');
         $this->redirectRoute('confirmation', navigate: true);
