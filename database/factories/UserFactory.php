@@ -25,7 +25,10 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'email' => fake()->unique($reset = true)->safeEmail(),
+            // unique() used to be called with its reset flag on every call, so
+            // the 50 users UserSeeder creates could collide on email and fail
+            // the seed at random.
+            'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
