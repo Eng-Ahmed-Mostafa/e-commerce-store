@@ -7,6 +7,7 @@ use App\Interface\Http\Admin\Users\UserInterface;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -60,7 +61,7 @@ class Index extends Component
         $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
-            'email' => 'required|email',
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($this->user->id)],
             'current_password' => 'required',
         ];
 

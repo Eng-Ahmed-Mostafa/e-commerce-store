@@ -5,6 +5,7 @@ namespace App\Livewire\Users\Dashboard;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class Index extends Component
 {
@@ -28,7 +29,7 @@ class Index extends Component
         $rules = [
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
-            'email' => 'required|email',
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($this->user->id)],
             'old_password' => 'required',
         ];
 
