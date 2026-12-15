@@ -29,8 +29,8 @@
                                 @foreach ($orders as $order)
                                     <tr>
                                         <td class="text-center">{{ $order->id ?? '-' }}</td>
-                                        <td class="text-center">{{ $order->detail->full_name ?? '-' }}</td>
-                                        <td class="text-center">{{ $order->detail->phone ?? '-' }}</td>
+                                        <td class="text-center">{{ $order->detail?->full_name ?? $order->user->name }}</td>
+                                        <td class="text-center">{{ $order->detail?->phone ?? $order->user->phone ?? '-' }}</td>
                                         <td class="text-center">${{ $order->total ?? '-' }}</td>
                                         <td class="text-center">${{ $order->tax ?? '-' }}</td>
                                         <td class="text-center">${{ $order->total_amount ?? '-' }}</td>
@@ -50,7 +50,7 @@
 
                                         </td>
                                         <td class="text-center">{{ $order->ordered_date ?? '-' }}</td>
-                                        <td class="text-center">{{ count($order->order_items) ?? '-' }}</td>
+                                        <td class="text-center">{{ $order->order_items->sum('quantity') }}</td>
                                         <td>{{ $order->delivered_date ?? '' }}</td>
                                         <td class="text-center">
                                             <a href="account-orders-details.html">

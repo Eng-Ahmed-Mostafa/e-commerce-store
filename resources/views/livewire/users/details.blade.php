@@ -111,7 +111,7 @@
                 <div class="product-single__short-desc">
                     <p>{{ $product->short_description }}</p>
                 </div>
-                <form name="addtocart-form" method="post">
+                <form name="addtocart-form" wire:submit.prevent="addToCart">
                     <div class="product-single__addtocart">
                         <div class="qty-control position-relative">
                             <input type="number" name="quantity" value="1" min="1"

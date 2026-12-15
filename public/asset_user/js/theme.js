@@ -1339,9 +1339,15 @@ function pureFadeOut(e) {
   //   window.location.href='./shop_order_complete.html';
   // });
 
-  document.querySelector('.js-show-register').addEventListener('click', function(e) {
-    document.querySelector(this.getAttribute("href")).click();
-  });
+  // Guarded: this element only exists on the login/register pages. Without the
+  // guard every other page threw here and the handlers below never bound.
+  var showRegister = document.querySelector('.js-show-register');
+  if (showRegister) {
+    showRegister.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute("href"));
+      if (target) { target.click(); }
+    });
+  }
 
   $('button.js-add-wishlist, a.add-to-wishlist').off('click').on('click', function() {
     if($(this).hasClass("active"))

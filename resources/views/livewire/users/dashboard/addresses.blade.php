@@ -20,17 +20,17 @@
 
                             <div class="my-account__address-item col-md-6">
                                 <div class="my-account__address-item__title">
-                                    <h5>{{ $order->detail->full_name }} <i class="fa fa-check-circle text-success"></i></h5>
+                                    <h5>{{ $order->detail?->full_name ?? $order->user->name }} <i class="fa fa-check-circle text-success"></i></h5>
                                     <a href="#">Edit</a>
                                 </div>
                                 <div class="my-account__address-item__detail">
                                     <p>Flat No - 13, R. K. Wing - B</p>
-                                    <p>{{ $order->detail->city ?? "cairo"}}</p>
-                                    <p>{{ $order->detail->town }} </p>
-                                    <p>{{ $order->detail->area }}</p>
-                                    <p>{{ $order->detail->pincode }}</p>
+                                    <p>{{ $order->detail?->city ?? "—" }}</p>
+                                    <p>{{ $order->detail?->town ?? "—" }} </p>
+                                    <p>{{ $order->detail?->area ?? "—" }}</p>
+                                    <p>{{ $order->detail?->pincode ?? "—" }}</p>
                                     <br>
-                                    <p>Mobile : {{ $order->detail->phone }}</p>
+                                    <p>Mobile : {{ $order->detail?->phone ?? "—" }}</p>
                                 </div>
                             </div>
                             <hr>

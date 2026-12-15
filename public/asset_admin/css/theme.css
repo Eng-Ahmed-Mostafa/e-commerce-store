@@ -310,3 +310,20 @@ label,
     .section-menu-left { border-right: 0; border-bottom: 1px solid var(--Stroke); }
     .table > :not(caption) > * > * { padding: 10px 10px; font-size: 12.5px; }
 }
+
+/* Long cell values (phone numbers, timestamps) must not spill into the next
+   column: let auto table layout size each column to its content. */
+.wg-table .table {
+    table-layout: auto;
+    width: 100%;
+    min-width: 1040px;
+}
+
+.wg-table .table > :not(caption) > * > * {
+    white-space: nowrap;
+}
+
+.wg-table .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
