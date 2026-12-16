@@ -577,3 +577,24 @@ body.body .main-content-wrap :is(input, textarea)::placeholder { color: #8b95a3;
 /* table structure: rows and the header rule were 1.2:1 against the table */
 body.body .wg-box .table > :not(caption) > * > * { border-bottom-color: #333c48; }
 body.body .wg-box .table thead th { border-bottom: 1px solid #4a5563; }
+
+/* ------------------------------------------------ date picker and tables --- */
+/* Chrome draws the calendar glyph dark, which disappears on a #202730 field.
+   Inverted to light, sized, and given a hit area so it reads as a control. */
+body.body input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 22px;
+    height: 22px;
+    padding: 2px;
+    margin-left: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    filter: invert(1);
+    opacity: .85;
+}
+
+body.body input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, .1);
+}
+
+body.body input[type="date"]::-webkit-datetime-edit { color: var(--Heading); }
