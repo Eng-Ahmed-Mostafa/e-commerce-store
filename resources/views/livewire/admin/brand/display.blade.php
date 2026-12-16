@@ -55,7 +55,7 @@
 
                                 </div>
                                 <div class="name">
-                                    <a href="#" class="body-title-2">{{ $brand->name }}</a>
+                                    <a href="#" class="body-title-2" title="{{ $brand->name }}">{{ $brand->name }}</a>
                                 </div>
                             </td>
                             <td>{{ $brand->slug }}</td>

@@ -598,3 +598,19 @@ body.body input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 body.body input[type="date"]::-webkit-datetime-edit { color: var(--Heading); }
+
+/* a long brand name ran across the Slug column instead of staying in its cell */
+body.body .wg-box .table td.pname { overflow: hidden; }
+
+body.body .wg-box .table td.pname .name {
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.body .wg-box .table td.pname .name .body-title-2 {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
