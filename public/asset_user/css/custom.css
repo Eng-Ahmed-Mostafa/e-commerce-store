@@ -13,17 +13,7 @@
     gap: 1.625rem;
 }
 
-.form-floating>.form-control,
-.form-floating>.form-select {
-    height: 48px;
-}
-
-.form-floating >.form-control:-webkit-autofill~label {
-    font-size: 1.2rem !important;
-    transform: scale(.85) translateY(-1.3rem) translate(.15rem) !important;
-}
-
-.form-floating>.form-control:focus~label, .form-floating>.form-control:not(:placeholder-shown)~label, .form-floating>.form-control-plaintext~label, .form-floating>.form-select~label {
-    font-size: 1.2rem !important;
-    transform: scale(.85) translateY(-1.3rem) translate(.15rem) !important;
-}
+/* The floating-label rules that used to live here forced a 1.2rem label with a
+   fixed translate(-1.3rem). Inside the theme's field that left the label over
+   the value. theme.css now owns the floating label; nothing in this file may
+   override it. */

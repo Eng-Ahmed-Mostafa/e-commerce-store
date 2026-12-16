@@ -42,56 +42,56 @@
                     <div class="row mt-5">
                         <div class="col-md-6">
                             <div class="form-floating my-3">
-                                <input type="text" class="form-control" name="name" required="" wire:model.live="full_name">
+                                <input type="text" class="form-control" name="name" required="" wire:model.live="full_name" placeholder=" ">
                                 <label for="name">Full Name *</label>
                                 <span class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-floating my-3">
-                                <input type="text" class="form-control" name="phone" required="" wire:model.live="phone">
+                                <input type="text" class="form-control" name="phone" required="" wire:model.live="phone" placeholder=" ">
                                 <label for="phone">Phone Number *</label>
                                 <span class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-floating my-3">
-                                <input type="text" class="form-control" name="zip" required="" wire:model.live="pincode">
+                                <input type="text" class="form-control" name="zip" required="" wire:model.live="pincode" placeholder=" ">
                                 <label for="zip">Pincode *</label>
                                 <span class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-floating mt-3 mb-3">
-                                <input type="text" class="form-control" name="state" required="" wire:model.live="state">
+                                <input type="text" class="form-control" name="state" required="" wire:model.live="state" placeholder=" ">
                                 <label for="state">State *</label>
                                 <span class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-floating my-3">
-                                <input type="text" class="form-control" name="city" required="" wire:model.live="town">
+                                <input type="text" class="form-control" name="city" required="" wire:model.live="town" placeholder=" ">
                                 <label for="city">Town / City *</label>
                                 <span class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-floating my-3">
-                                <input type="text" class="form-control" name="address" required="" wire:model.live="no_building">
+                                <input type="text" class="form-control" name="address" required="" wire:model.live="no_building" placeholder=" ">
                                 <label for="address">House no, Building Name *</label>
                                 <span class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-floating my-3">
-                                <input type="text" class="form-control" name="locality" required="" wire:model.live="area">
+                                <input type="text" class="form-control" name="locality" required="" wire:model.live="area" placeholder=" ">
                                 <label for="locality">Road Name, Area, Colony *</label>
                                 <span class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="form-floating my-3">
-                                <input type="text" class="form-control" name="landmark" required="" wire:model.live="landmark">
+                                <input type="text" class="form-control" name="landmark" required="" wire:model.live="landmark" placeholder=" ">
                                 <label for="landmark">Landmark *</label>
                                 <span class="text-danger"></span>
                             </div>

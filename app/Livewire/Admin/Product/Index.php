@@ -193,8 +193,8 @@ class Index extends Component
             'name' => $this->name,
             'slug' => $this->slug,
             'price' => $this->price,
-            'image' => $storedImage,
-            'images' => $storedImages,
+            'image' => $storedImage !== '' ? $storedImage : $this->existingImage,
+            'images' => $storedImages !== [] ? $storedImages : $this->existingImages,
             'short_description' => $this->short_description,
             'description' => $this->description,
             'sale_price' => $this->sale_price,
@@ -222,11 +222,13 @@ class Index extends Component
 
             $this->protectedRepository->update($this->product, $productData);
 
-            if (!empty($productData['image'])) {
+            // Only files a new upload replaced are deleted; an edit that uploads
+            // nothing keeps the image and the gallery the product already had.
+            if ($productData['image'] !== '' && $productData['image'] !== $this->existingImage) {
                 $this->removeImage();
             }
 
-            if (!empty($productData['images'])) {
+            if ($productData['images'] !== [] && $productData['images'] !== $this->existingImages) {
                 $this->removeImages();
             }
 

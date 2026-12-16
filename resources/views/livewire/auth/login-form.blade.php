@@ -14,16 +14,16 @@
                         class="needs-validation" novalidate="">
                         <div class="form-floating mb-3">
                             <input class="form-control form-control_gray " name="email" value="" required=""
-                                autocomplete="email" autofocus="" wire:model="email">
-                            <label class="p-0 bg-transparent d-block mb-3" for="email">Email address <span class="text-danger fs-3">*</span></label>
+                                autocomplete="email" autofocus="" wire:model="email" placeholder=" ">
+                            <label for="email">Email address <span class="text-danger fs-3">*</span></label>
                         </div>
 
                         <div class="pb-3"></div>
 
                         <div class="form-floating mb-3">
                             <input id="password" type="password" class="form-control form-control_gray "
-                                name="password" required="" autocomplete="current-password" wire:model="password">
-                            <label class="p-0 bg-transparent d-block mb-3" for="customerPasswodInput">Password <span class="text-danger fs-3">*</span></label>
+                                name="password" required="" autocomplete="current-password" wire:model="password" placeholder=" ">
+                            <label for="customerPasswodInput">Password <span class="text-danger fs-3">*</span></label>
                         </div>
 
                         <button class="btn btn-primary w-100 text-uppercase" type="submit">Log In</button>

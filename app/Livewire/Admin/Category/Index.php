@@ -166,7 +166,9 @@ class Index extends Component
 
             $this->categoryRepository->update($this->category, $data);
 
-            if (!empty($data['images'])) {
+            // Only the files a new upload replaced are deleted; an edit that
+            // uploads nothing keeps the images the category already had.
+            if ($data['images'] !== [] && $data['images'] !== $this->existingImages) {
                 $this->removeImage();
             }
 
@@ -212,7 +214,7 @@ class Index extends Component
         return [
             'name' => $this->name,
             'slug' => $this->slug,
-            'images' => $storageImages,
+            'images' => $storageImages !== [] ? $storageImages : $this->existingImages,
         ];
     }
 

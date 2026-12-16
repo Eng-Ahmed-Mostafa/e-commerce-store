@@ -53,6 +53,11 @@
                                 <img src="{{ \App\Support\Media::url($image) }}" class="effect8" alt="">
                             @endif
                         </div>
+                    @elseif ($existingImage)
+                        {{-- The image already saved on this brand, kept unless a new one is uploaded. --}}
+                        <div class="item">
+                            <img src="{{ \App\Support\Media::url($existingImage) }}" class="effect8" alt="Current brand image">
+                        </div>
                     @endif
 
                     <div id="upload-file" class="item up-load">

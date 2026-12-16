@@ -163,7 +163,9 @@ class Index extends Component
 
             $this->brandRepository->update($this->brand, $data);
 
-            if (!empty($data['image'])) {
+            // Only the file that a new upload replaced is deleted; an edit that
+            // uploads nothing keeps the image the brand already had.
+            if ($data['image'] !== '' && $data['image'] !== $this->existingImage) {
                 $this->removeImage();
             }
 
@@ -209,7 +211,7 @@ class Index extends Component
         return [
             'name' => $this->name,
             'slug' => $this->slug,
-            'image' => $storageImage,
+            'image' => $storageImage !== '' ? $storageImage : $this->existingImage,
         ];
     }
 
