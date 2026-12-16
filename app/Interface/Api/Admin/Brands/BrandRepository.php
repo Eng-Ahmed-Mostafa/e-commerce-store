@@ -3,6 +3,7 @@
 namespace App\Interface\Api\Admin\Brands;
 
 use App\Models\Brand;
+use App\Support\StoredFiles;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -53,6 +54,8 @@ class BrandRepository implements BrandInterface
 
     public function delete(Brand $brand)
     {
+        StoredFiles::delete($brand->image);
+
         $brand->delete();
     }
 

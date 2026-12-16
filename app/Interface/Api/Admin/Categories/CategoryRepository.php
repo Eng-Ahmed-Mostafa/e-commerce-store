@@ -3,6 +3,7 @@
 namespace App\Interface\Api\Admin\Categories;
 
 use App\Models\Category;
+use App\Support\StoredFiles;
 use Illuminate\Support\Facades\Storage;
 
 class CategoryRepository implements CategoryInterface
@@ -55,6 +56,8 @@ class CategoryRepository implements CategoryInterface
 
     public function delete(Category $category)
     {
+        StoredFiles::delete((array) ($category->images ?? []));
+
         $category->delete();
     }
 

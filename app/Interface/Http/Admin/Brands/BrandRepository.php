@@ -3,6 +3,7 @@
 namespace App\Interface\Http\Admin\Brands;
 
 use App\Models\Brand;
+use App\Support\StoredFiles;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
@@ -26,9 +27,8 @@ class BrandRepository implements BrandInterface
     public function delete(Brand $Brand)
     {
         // Delete Images
-        if (!empty($Brand->image)) {
-            Storage::disk('public')->delete($Brand->image);
-        }
+        StoredFiles::delete($Brand->image);
+
         // Delete Brand
         $Brand->delete();
     }
@@ -47,6 +47,6 @@ class BrandRepository implements BrandInterface
 
     public function removeImage(string $image): void
     {
-        Storage::disk('public')->delete($image);
+        StoredFiles::delete($image);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Interface\Http\Admin\Products;
 
 use App\Models\Product;
+use App\Support\StoredFiles;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
@@ -25,10 +26,12 @@ class ProductRepository implements ProductInterface
 
     public function delete(Product $Product)
     {
-        // Delete Images
-        if (!empty($Product->image)) {
-            Storage::disk('public')->delete($Product->image);
-        }
+        // Delete the main image and every gallery image, then the row.
+        StoredFiles::delete(array_merge(
+            [$Product->image],
+            (array) ($Product->images ?? [])
+        ));
+
         // Delete Product
         $Product->delete();
     }
@@ -60,6 +63,6 @@ class ProductRepository implements ProductInterface
 
     public function removeImage(string $image): void
     {
-        Storage::disk('public')->delete($image);
+        StoredFiles::delete($image);
     }
 }

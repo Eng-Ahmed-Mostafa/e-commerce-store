@@ -3,6 +3,7 @@
 namespace App\Interface\Http\Admin\Categories;
 
 use App\Models\Category;
+use App\Support\StoredFiles;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
@@ -26,12 +27,7 @@ class CategoryRepository implements CategoryInterface
     public function delete(Category $category)
     {
         // Delete Images
-        if (!empty($category->images)) {
-
-            foreach ($category->images as $image) {
-                Storage::disk('public')->delete($image);
-            }
-        }
+        StoredFiles::delete((array) ($category->images ?? []));
 
         // Delete Category
         $category->delete();
@@ -51,8 +47,6 @@ class CategoryRepository implements CategoryInterface
 
     public function removeImage(array $images): void
     {
-        foreach ($images as $image) {
-            Storage::disk('public')->delete($image);
-        }
+        StoredFiles::delete($images);
     }
 }

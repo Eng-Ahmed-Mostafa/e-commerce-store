@@ -5,6 +5,7 @@ namespace App\Livewire\Admin\Category;
 use App\Enum\ModeType;
 use App\Interface\Http\Admin\Categories\CategoryInterface;
 use App\Models\Category;
+use App\Support\Slug;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -28,6 +29,9 @@ class Index extends Component
     public string $name = '';
 
     public string $slug = '';
+
+    /** True while the slug is the one generated from the name. */
+    public bool $slugIsAuto = true;
 
     // New uploaded images [array,TemporaryUploadedFile]
     public array $images = [];
@@ -72,6 +76,7 @@ class Index extends Component
                 $this->category = $category;
                 $this->name = $category->name;
                 $this->slug = $category->slug;
+                $this->slugIsAuto = Slug::isGenerated($category->slug, $category->name);
                 $this->existingImages = $category->images ?? [];
                 $this->images = [];
             }
@@ -128,6 +133,7 @@ class Index extends Component
      */
     public function storeCategory(): void {
 
+        $this->slug = $this->resolveSlug();
         $this->validate();
 
         try {
@@ -159,6 +165,7 @@ class Index extends Component
 
         $this->mode = ModeType::EDIT;
 
+        $this->slug = $this->resolveSlug();
         $this->validate();
 
         try {
@@ -262,14 +269,38 @@ class Index extends Component
         ]);
 
         $this->mode = ModeType::DISPLAY;
+        $this->slugIsAuto = true;
     }
 
     /**
      * Summary of nameUpdated
      * @return void
      */
-    public function updatedName()
+    public function updatedName(): void
     {
-        $this->slug = \Str::slug($this->name);
+        if ($this->slugIsAuto) {
+            $this->slug = Slug::unique('categories', $this->name, $this->category?->id);
+        }
+    }
+
+    public function updatedSlug(): void
+    {
+        // A slug typed by hand is kept, and never rewritten from the name.
+        $this->slugIsAuto = false;
+    }
+
+    /**
+     * The slug to save: generated from the name and made unique, or exactly
+     * what was typed when it was set by hand.
+     */
+    protected function resolveSlug(): string
+    {
+        $typed = trim($this->slug);
+
+        if ($typed === '' || $this->slugIsAuto || Slug::isGenerated($typed, $this->name)) {
+            return Slug::unique('categories', $this->name !== '' ? $this->name : $typed, $this->category?->id);
+        }
+
+        return $typed;
     }
 }

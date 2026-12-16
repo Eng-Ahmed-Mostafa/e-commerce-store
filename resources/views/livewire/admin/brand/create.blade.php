@@ -34,12 +34,19 @@
                 </div>
                 <input class="flex-grow" type="text" placeholder="Brand name" name="name" tabindex="0"
                     value="" aria-required="true" required="" wire:model.lazy='name'>
+                @error('name')
+                    <p class="text-danger">{{ $message }}</p>
+                @enderror
             </fieldset>
             <fieldset class="name">
                 <div class="body-title">Brand Slug <span class="tf-color-1">*</span>
                 </div>
                 <input class="flex-grow" type="text" placeholder="Brand Slug" name="slug" tabindex="0"
                     value="" aria-required="true" required="" wire:model='slug'>
+                <div class="text-tiny">Generated from the name; a number is added if it is already taken. Edit it to set your own.</div>
+                @error('slug')
+                    <p class="text-danger">{{ $message }}</p>
+                @enderror
             </fieldset>
             <fieldset>
                 <div class="body-title">Upload image <span class="tf-color-1">*</span>

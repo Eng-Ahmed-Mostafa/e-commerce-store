@@ -5,6 +5,7 @@ namespace App\Livewire\Admin\Brand;
 use App\Enum\ModeType;
 use App\Interface\Http\Admin\Brands\BrandInterface;
 use App\Models\Brand;
+use App\Support\Slug;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -29,6 +30,9 @@ class Index extends Component
     public string $name = '';
 
     public string $slug = '';
+
+    /** True while the slug is the one generated from the name. */
+    public bool $slugIsAuto = true;
 
     public $image = null;
 
@@ -71,6 +75,7 @@ class Index extends Component
                 $this->brand = $brand;
                 $this->name = $brand->name;
                 $this->slug = $brand->slug;
+                $this->slugIsAuto = Slug::isGenerated($brand->slug, $brand->name);
                 $this->existingImage = $brand->image ?? '';
                 $this->image = '';
             }
@@ -127,6 +132,7 @@ class Index extends Component
      */
     public function storeBrand(): void {
         $this->mode = ModeType::CREATE;
+        $this->slug = $this->resolveSlug();
         $this->validate();
 
         try {
@@ -158,6 +164,7 @@ class Index extends Component
 
         $this->mode = ModeType::EDIT;
 
+        $this->slug = $this->resolveSlug();
         $this->validate();
         try {
             $data = $this->brandData();
@@ -260,15 +267,39 @@ class Index extends Component
         ]);
 
         $this->mode = ModeType::DISPLAY;
+        $this->slugIsAuto = true;
     }
 
     /**
      * Summary of nameUpdated
      * @return void
      */
-    public function updatedName()
+    public function updatedName(): void
     {
-        $this->slug = \Str::slug($this->name);
+        if ($this->slugIsAuto) {
+            $this->slug = Slug::unique('brands', $this->name, $this->brand?->id);
+        }
+    }
+
+    public function updatedSlug(): void
+    {
+        // A slug typed by hand is kept, and never rewritten from the name.
+        $this->slugIsAuto = false;
+    }
+
+    /**
+     * The slug to save: generated from the name and made unique, or exactly
+     * what was typed when it was set by hand.
+     */
+    protected function resolveSlug(): string
+    {
+        $typed = trim($this->slug);
+
+        if ($typed === '' || $this->slugIsAuto || Slug::isGenerated($typed, $this->name)) {
+            return Slug::unique('brands', $this->name !== '' ? $this->name : $typed, $this->brand?->id);
+        }
+
+        return $typed;
     }
 
 }

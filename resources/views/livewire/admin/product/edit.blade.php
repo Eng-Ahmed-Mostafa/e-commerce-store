@@ -46,8 +46,7 @@
                 <div class="body-title mb-10">Slug <span class="tf-color-1">*</span></div>
                 <input class="mb-10" type="text" placeholder="Enter product slug" name="slug" tabindex="0"
                     value="" aria-required="true" required="" wire:model="slug">
-                <div class="text-tiny">Do not exceed 100 characters when entering the
-                    product name.</div>
+                <div class="text-tiny">Generated from the name; a number is added if it is already taken. Edit it to set your own.</div>
                 @error('slug')
                     <p class="text-danger">{{ $message }}</p>
                 @enderror

@@ -7,6 +7,7 @@ use App\Interface\Http\Admin\Products\ProductInterface;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\Slug;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -26,6 +27,9 @@ class Index extends Component
 
     public string $name = '';
     public string $slug = '';
+
+    /** True while the slug is the one generated from the name. */
+    public bool $slugIsAuto = true;
     public string $price = '';
     public  $image = null;
     public array $images = [];
@@ -93,6 +97,7 @@ class Index extends Component
                 $this->brand_id = (string)$product->brand_id;
                 $this->existingImage = $product->image ?? '';
                 $this->existingImages = $product->images ?? [];
+                $this->slugIsAuto = Slug::isGenerated($product->slug, $product->name);
                 $this->image = '';
                 $this->images = [];
             }
@@ -139,7 +144,7 @@ class Index extends Component
 
         return [
             'name' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:products,slug,' . ($this->product?->id ?? 'NULL') . ',id',
+            'slug' => ['required', 'string', 'max:255', $slugRule],
             'price' => 'required|numeric|min:0',
             'image' => 'nullable|image|max:2048',
             'images' => 'nullable|array',
@@ -163,6 +168,7 @@ class Index extends Component
     public function storeProduct()
     {
         $this->mode = ModeType::CREATE;
+        $this->slug = $this->resolveSlug();
         $this->validate();
 
         try {
@@ -216,6 +222,7 @@ class Index extends Component
 
         $this->mode = ModeType::EDIT;
 
+        $this->slug = $this->resolveSlug();
         $validatedData = $this->validate();
 
         try {
@@ -293,6 +300,7 @@ class Index extends Component
         ]);
 
         $this->mode = ModeType::DISPLAY;
+        $this->slugIsAuto = true;
     }
 
 
@@ -318,8 +326,31 @@ class Index extends Component
      * Summary of nameUpdated
      * @return void
      */
-    public function updatedName()
+    public function updatedName(): void
     {
-        $this->slug = \Str::slug($this->name);
+        if ($this->slugIsAuto) {
+            $this->slug = Slug::unique('products', $this->name, $this->product?->id);
+        }
+    }
+
+    public function updatedSlug(): void
+    {
+        // A slug typed by hand is kept, and never rewritten from the name.
+        $this->slugIsAuto = false;
+    }
+
+    /**
+     * The slug to save: generated from the name and made unique, or exactly
+     * what was typed when it was set by hand.
+     */
+    protected function resolveSlug(): string
+    {
+        $typed = trim($this->slug);
+
+        if ($typed === '' || $this->slugIsAuto || Slug::isGenerated($typed, $this->name)) {
+            return Slug::unique('products', $this->name !== '' ? $this->name : $typed, $this->product?->id);
+        }
+
+        return $typed;
     }
 }

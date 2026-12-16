@@ -3,6 +3,7 @@
 namespace App\Interface\Api\Admin\Products;
 
 use App\Models\Product;
+use App\Support\StoredFiles;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -131,6 +132,6 @@ class ProductRepository implements ProductInterface
 
     public function removeImage(string $image): void
     {
-        Storage::disk('public')->delete($image);
+        StoredFiles::delete($image);
     }
 }

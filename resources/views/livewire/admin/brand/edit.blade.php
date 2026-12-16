@@ -40,6 +40,10 @@
                 </div>
                 <input class="flex-grow" type="text" placeholder="Brand Slug" name="slug" tabindex="0"
                     value="" aria-required="true" required="" wire:model='slug'>
+                <div class="text-tiny">Generated from the name; a number is added if it is already taken. Edit it to set your own.</div>
+                @error('slug')
+                    <p class="text-danger">{{ $message }}</p>
+                @enderror
             </fieldset>
             <fieldset>
                 <div class="body-title">Upload image <span class="tf-color-1">*</span>
