@@ -10,7 +10,7 @@ class BrandRepository implements BrandInterface
 {
     public function getAllPaginated(int $perPage = 10)
     {
-        return Brand::paginate($perPage);
+        return Brand::withCount('products')->paginate($perPage);
     }
 
     public function create(array $data): Brand

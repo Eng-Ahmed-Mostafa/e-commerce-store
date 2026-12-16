@@ -91,6 +91,7 @@ class Index extends Component
     {
         $brands = $this->mode === ModeType::DISPLAY
             ? Brand::query()
+                ->withCount('products')
                 ->when($this->search !== '', fn ($query) => $query->where('name', 'like', '%' . $this->search . '%'))
                 ->paginate(10)
             : collect();

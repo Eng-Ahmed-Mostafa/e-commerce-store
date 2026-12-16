@@ -58,8 +58,8 @@
                                     <a href="#" class="body-title-2">{{ $brand->name }}</a>
                                 </div>
                             </td>
-                            <td>{{ $brand->name }}</td>
-                            <td><a href="#" target="_blank">{{ $brand->slug }}</a></td>
+                            <td>{{ $brand->slug }}</td>
+                            <td><a href="#" target="_blank">{{ $brand->products_count }}</a></td>
                             <td>
                                 <div class="list-icon-function">
                                     <a href="{{ route('admin.brand.edit', ['brand' => $brand->id]) }}">
