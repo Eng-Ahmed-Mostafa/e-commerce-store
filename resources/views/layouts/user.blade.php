@@ -292,7 +292,7 @@
                     xmlns="http://www.w3.org/2000/svg">
                     <use href="#icon_cart" />
                 </svg>
-                <span class="cart-amount d-block position-absolute js-cart-items-count">3</span>
+                <span class="cart-amount d-block position-absolute js-cart-items-count" style="{{ $cartItemCount ? '' : 'display:none !important' }}">{{ $cartItemCount }}</span>
             </a>
         </div>
 
@@ -489,11 +489,13 @@
                         </a>
                     </div>
 
-                    <a href="#" class="header-tools__item">
+                    <a href="{{ route('favorites') }}" class="header-tools__item header-tools__wishlist"
+                        title="Your favorites">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                             xmlns="http://www.w3.org/2000/svg">
                             <use href="#icon_heart" />
                         </svg>
+                        <span class="cart-amount d-block position-absolute js-wishlist-count" style="{{ $wishlistCount ? '' : 'display:none !important' }}">{{ $wishlistCount }}</span>
                     </a>
 
                     <a href="{{ route('cart') }}" class="header-tools__item header-tools__cart">
@@ -501,7 +503,7 @@
                             xmlns="http://www.w3.org/2000/svg">
                             <use href="#icon_cart" />
                         </svg>
-                        <span class="cart-amount d-block position-absolute js-cart-items-count">3</span>
+                        <span class="cart-amount d-block position-absolute js-cart-items-count" style="{{ $cartItemCount ? '' : 'display:none !important' }}">{{ $cartItemCount }}</span>
                     </a>
                 </div>
             </div>
@@ -690,13 +692,13 @@
             </div>
 
             <div class="col-4">
-                <a href="{{ route('home') }}" class="footer-mobile__link d-flex flex-column align-items-center">
+                <a href="{{ route('favorites') }}" class="footer-mobile__link d-flex flex-column align-items-center">
                     <div class="position-relative">
                         <svg class="d-block" width="18" height="18" viewBox="0 0 20 20" fill="none"
                             xmlns="http://www.w3.org/2000/svg">
                             <use href="#icon_heart" />
                         </svg>
-                        <span class="wishlist-amount d-block position-absolute js-wishlist-count">3</span>
+                        <span class="wishlist-amount d-block position-absolute js-wishlist-count" style="{{ $wishlistCount ? '' : 'display:none !important' }}">{{ $wishlistCount }}</span>
                     </div>
                     <span>Wishlist</span>
                 </a>
@@ -714,6 +716,7 @@
     <script src="{{ asset('asset_user/js/plugins/countdown.js') }}"></script>
     <script src="{{ asset('asset_user/js/theme.js') }}"></script>
     @livewireScripts
+    @include('partials.store-toast')
 </body>
 
 </html>

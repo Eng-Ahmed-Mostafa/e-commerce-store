@@ -1414,3 +1414,78 @@ body ::-webkit-scrollbar-track { background: var(--bg); }
 /* the payment panel's privacy link kept the template red (3.1:1) */
 .checkout-form .checkout__payment-methods .policy-text > a,
 .checkout__payment-methods .policy-text a { color: var(--accent) !important; }
+
+/* ------------------------------------------------------- favorites/toast --- */
+/* the heart already paints with currentColor, so the saved state is a colour
+   change plus a filled chip; without it a saved product looked identical */
+.pc__btn-wl.active,
+.add-to-wishlist.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.add-to-wishlist {
+    border-radius: 999px;
+    padding: .5rem .9rem;
+}
+
+.header-tools__wishlist { position: relative; }
+
+.header-tools__wishlist .cart-amount {
+    top: calc(0.25rem + 1em);
+    left: calc(0.5rem + 1.4em);
+    width: 1rem;
+    height: 1rem;
+    border-radius: 100%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.625rem;
+}
+
+.favorites-empty { color: var(--muted); }
+
+.store-toast {
+    position: fixed;
+    top: 96px;
+    right: 20px;
+    z-index: 1080;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(360px, calc(100vw - 40px));
+    pointer-events: none;
+}
+
+.store-toast__item {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: .9rem;
+    box-shadow: var(--shadow-md);
+    animation: store-toast-in .18s ease-out;
+}
+
+.store-toast__item--success {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.store-toast__item--error {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.store-toast__item--info {
+    border-color: var(--line-strong);
+    color: var(--ink-soft);
+}
+
+@keyframes store-toast-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}

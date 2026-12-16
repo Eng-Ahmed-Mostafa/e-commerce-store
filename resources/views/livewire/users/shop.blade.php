@@ -300,19 +300,6 @@
             </div>
 
             <div class="mb-3 pb-2 pb-xl-3"></div>
-            @if (session('success'))
-                <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 3000)" x-show="show" x-transition
-                    class="alert alert-success">
-                    {{ session('success') }}
-                </div>
-            @endif
-            @if (session('error'))
-                <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 5000)" x-show="show" x-transition
-                    class="alert alert-danger">
-                    {{ session('error') }}
-                </div>
-            @endif
-
             <div class="d-flex justify-content-between mb-4 pb-md-2">
                 <div class="breadcrumb mb-0 d-none d-md-block flex-grow-1">
                     <a href="#" class="menu-link menu-link_us-s text-uppercase fw-medium">Home</a>
@@ -433,9 +420,10 @@
                                     <span class="reviews-note text-lowercase text-secondary ms-1">8k+ reviews</span>
                                 </div>
 
-                                <button
-                                    class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 js-add-wishlist"
-                                    title="Add To Wishlist">
+                                <button type="button" wire:click="toggleWishlist({{ $product->id }})"
+                                    class="pc__btn-wl position-absolute top-0 end-0 bg-transparent border-0 {{ in_array($product->id, $wishlistIds, true) ? 'active' : '' }}"
+                                    title="{{ in_array($product->id, $wishlistIds, true) ? 'Remove from favorites' : 'Add to favorites' }}"
+                                    aria-pressed="{{ in_array($product->id, $wishlistIds, true) ? 'true' : 'false' }}">
                                     <svg width="16" height="16" viewBox="0 0 20 20" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <use href="#icon_heart" />

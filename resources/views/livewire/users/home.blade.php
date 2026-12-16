@@ -295,8 +295,11 @@
                                                             <use href="#icon_view" />
                                                         </svg></span>
                                                 </button>
-                                                <button class="pc__btn-wl bg-transparent border-0 js-add-wishlist"
-                                                    title="Add To Wishlist">
+                                                <button type="button"
+                                                    wire:click="toggleWishlist({{ $product->id }})"
+                                                    class="pc__btn-wl bg-transparent border-0 {{ in_array($product->id, $wishlistIds, true) ? 'active' : '' }}"
+                                                    title="{{ in_array($product->id, $wishlistIds, true) ? 'Remove from favorites' : 'Add to favorites' }}"
+                                                    aria-pressed="{{ in_array($product->id, $wishlistIds, true) ? 'true' : 'false' }}">
                                                     <svg width="16" height="16" viewBox="0 0 20 20"
                                                         fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <use href="#icon_heart" />
@@ -388,8 +391,10 @@
                                                 <use href="#icon_view" />
                                             </svg></span>
                                     </button>
-                                    <button class="pc__btn-wl bg-transparent border-0 js-add-wishlist"
-                                        title="Add To Wishlist">
+                                    <button type="button" wire:click="toggleWishlist({{ $product->id }})"
+                                        class="pc__btn-wl bg-transparent border-0 {{ in_array($product->id, $wishlistIds, true) ? 'active' : '' }}"
+                                        title="{{ in_array($product->id, $wishlistIds, true) ? 'Remove from favorites' : 'Add to favorites' }}"
+                                        aria-pressed="{{ in_array($product->id, $wishlistIds, true) ? 'true' : 'false' }}">
                                         <svg width="16" height="16" viewBox="0 0 20 20" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <use href="#icon_heart" />

@@ -3,6 +3,7 @@
 namespace App\Livewire\Users;
 
 use App\Interface\Http\User\Carts\CartInterface;
+use App\Interface\Http\User\Wishlists\WishlistInterface;
 use App\Models\Product;
 use Livewire\Component;
 
@@ -31,6 +32,24 @@ class Details extends Component
         $this->available = (int) $this->product->quantity;
         $this->quantity = 1;
     }
+
+    /**
+     * The +/- controls next to the quantity field. The theme's own handler only
+     * rewrites the input's value in the DOM, so Livewire never saw the change
+     * and the cart got 1 no matter what the field showed.
+     */
+    public function incrementQuantity()
+    {
+        $current = max(1, (int) $this->quantity);
+
+        $this->quantity = min(max(1, $this->available), $current + 1);
+    }
+
+    public function decrementQuantity()
+    {
+        $this->quantity = max(1, (int) $this->quantity - 1);
+    }
+
     /**
      * The product page form posts here. Before this it was a plain
      * <form method="post"> with no action and no handler, so Add to Cart did
@@ -77,14 +96,25 @@ class Details extends Component
         $coupon = $cart->coupon;
         $cartRepository->calculateTotalForCart($cart, $coupon?->type ?? 'fixed', $coupon?->value ?? 0);
 
-        session()->flash('cart_added', 'Added to your cart.');
+        $this->dispatch('cart-updated', count: (int) $cart->items()->sum('quantity'));
+        session()->flash('success', $this->product->name.' added to your cart.');
 
         return redirect()->route('cart');
+    }
+
+    public function toggleWishlist($productId, WishlistInterface $wishlist)
+    {
+        $saved = $wishlist->toggle((int) $productId);
+
+        $this->dispatch('wishlist-updated', count: $wishlist->count());
+        $this->dispatch('store-toast', message: $saved ? 'Saved to your favorites.' : 'Removed from your favorites.', type: $saved ? 'success' : 'info');
     }
 
     public function render()
     {
         $products = Product::limit(8)->get();
-        return view('livewire.users.details',compact('products'))->layout('layouts.user');
+        $wishlistIds = app(WishlistInterface::class)->ids();
+
+        return view('livewire.users.details',compact('products','wishlistIds'))->layout('layouts.user');
     }
 }

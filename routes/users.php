@@ -10,6 +10,7 @@ use App\Livewire\Users\Dashboard\Index;
 use App\Livewire\Users\Home;
 use App\Livewire\Users\Shop;
 use App\Livewire\Users\Details;
+use App\Livewire\Users\Favorites;
 use App\Livewire\Pages\StorePage;
 
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,7 @@ Route::get('/',Home::class)->name('home');
 Route::get('shop',Shop::class)->name('shop');
 Route::get('details/{product}',Details::class)->name('details');
 Route::get('cart',Cart::class)->name('cart');
+Route::get('favorites',Favorites::class)->name('favorites');
 
 // Store information pages, linked from the header, footer and checkout.
 Route::get('about',StorePage::class)->name('about');

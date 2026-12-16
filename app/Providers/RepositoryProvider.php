@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Interface\Http\User\Carts\CartInterface;
+use App\Interface\Http\User\Wishlists\WishlistInterface;
+use App\Interface\Http\User\Wishlists\WishlistRepository;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class RepositoryProvider extends ServiceProvider
@@ -75,6 +79,7 @@ class RepositoryProvider extends ServiceProvider
             \App\Interface\Http\User\Details\DetailInterface::class,
             \App\Interface\Http\User\Details\DetailRepository::class
         );
+        $this->app->bind(WishlistInterface::class, WishlistRepository::class);
     }
 
     /**
@@ -82,6 +87,15 @@ class RepositoryProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // The storefront header carries the cart and favorites counts on every
+        // page, so the layout needs them without each component passing them.
+        View::composer('layouts.user', function ($view) {
+            $cart = app(CartInterface::class)->findCartBySession();
+
+            $view->with([
+                'cartItemCount' => $cart ? (int) $cart->items()->sum('quantity') : 0,
+                'wishlistCount' => app(WishlistInterface::class)->count(),
+            ]);
+        });
     }
 }
