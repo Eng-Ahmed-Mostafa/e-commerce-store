@@ -66,7 +66,9 @@ class Index extends Component
                 $this->type = $coupon->type;
                 $this->value = $coupon->value;
                 $this->cart_value = $coupon->cart_value;
-                $this->expiry_date = $coupon->expiry_date;
+                // a date input only accepts Y-m-d; the cast hands back a Carbon,
+                // so the edit form used to open with the expiry field blank.
+                $this->expiry_date = $coupon->expiry_date?->format('Y-m-d') ?? '';
                 $this->max_uses = $coupon->max_uses === null ? '' : (string) $coupon->max_uses;
                 $this->one_per_customer = (bool) $coupon->one_per_customer;
             }

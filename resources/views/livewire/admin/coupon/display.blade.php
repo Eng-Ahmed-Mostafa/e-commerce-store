@@ -58,7 +58,7 @@
                                 <td>{{ $coupon->cart_value }}</td>
                                 <td>{{ $coupon->used_count }}</td>
                                 <td>{{ $coupon->max_uses ?? 'Unlimited' }}</td>
-                                <td>{{ $coupon->expiry_date }}</td>
+                                <td>{{ $coupon->expiry_date?->format('d M Y') ?? '—' }}</td>
                                 <td>
                                     <div class="list-icon-function">
                                         <a href="{{ route('admin.coupon.edit', ['coupon' => $coupon->id]) }}"
