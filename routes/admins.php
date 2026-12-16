@@ -32,6 +32,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('products', Products::class)->name('product');
     Route::get('products/create', Products::class)->name('product.create');
     Route::get('products/edit/{product}', Products::class)->name('product.edit');
+    Route::get('products/show/{product}', Products::class)->name('product.show');
 
     // Orders
     Route::get('orders', Order::class)->name('orders');

@@ -71,9 +71,10 @@ class Index extends Component
             'admin.product' => ModeType::DISPLAY,
             'admin.product.create' => ModeType::CREATE,
             'admin.product.edit' => ModeType::EDIT,
+            'admin.product.show' => ModeType::SHOW,
             default => ModeType::DISPLAY,
         };
-        if ($this->mode === ModeType::EDIT) {
+        if ($this->mode === ModeType::EDIT || $this->mode === ModeType::SHOW) {
             $product = $route->parameter('product');
 
             if($product instanceof Product) {
