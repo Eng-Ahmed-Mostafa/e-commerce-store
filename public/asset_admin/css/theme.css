@@ -531,3 +531,49 @@ textarea::placeholder { color: #9aa3af !important; opacity: 1; }
 }
 .tf-button.style-1:hover span,
 .tf-button.style-2:hover span { color: var(--On-Main) !important; }
+
+/* --------------------------------------------------- visible field edges --- */
+/* Two different sets of inputs live in admin: the classed controls
+   (.form-control / .form-select, e.g. filters and selects) and the plain
+   inputs the product-style forms use inside .main-content-wrap, which carry no
+   class at all and were painting a transparent field with a #1d2229 border on
+   a #16191e card - a 1.1:1 edge, i.e. no visible field. Both sets now share one
+   treatment: a #202730 panel with a #5a6675 edge (~2.7:1), the accent on focus,
+   and a hover step, so the control reads as one. */
+body.body .form-control,
+body.body .form-select,
+body.body select.form-control,
+body.body textarea.form-control,
+body.body .main-content-wrap :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="hidden"]) {
+    background: var(--Field, #202730);
+    border: 1px solid var(--Field-Edge, #5a6675);
+    border-radius: 10px;
+    color: var(--Heading);
+}
+
+body.body .form-control:hover,
+body.body .form-select:hover,
+body.body select.form-control:hover,
+body.body textarea.form-control:hover,
+body.body .main-content-wrap :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):hover {
+    border-color: #6b7788;
+}
+
+body.body .form-control:focus,
+body.body .form-select:focus,
+body.body select.form-control:focus,
+body.body textarea.form-control:focus,
+body.body .main-content-wrap :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):focus {
+    background: var(--Field, #202730);
+    border-color: var(--Main);
+    box-shadow: 0 0 0 3px var(--Main-Ring);
+    color: var(--Heading);
+    outline: 0;
+}
+
+body.body .form-control::placeholder,
+body.body .main-content-wrap :is(input, textarea)::placeholder { color: #8b95a3; }
+
+/* table structure: rows and the header rule were 1.2:1 against the table */
+body.body .wg-box .table > :not(caption) > * > * { border-bottom-color: #333c48; }
+body.body .wg-box .table thead th { border-bottom: 1px solid #4a5563; }
