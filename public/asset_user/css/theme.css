@@ -20,6 +20,11 @@
     --line-strong: #3a434f;
     /* a raised dark used where the template painted a solid dark chip */
     --chip: #2b323b;
+    /* filled fields: the control is a panel one step lighter than both the
+       canvas and the card it sits in, with no outline at rest */
+    --field: #262e39;
+    --field-hover: #2c3542;
+    --field-focus: #2f3946;
 
     /* accent: one restrained chartreuse, used sparingly */
     --accent: #c3f53c;
@@ -303,21 +308,26 @@ a:hover { color: var(--accent); }
 .form-control-md,
 .form-control-sm,
 .form-control_gray {
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: var(--field);
+    border: 1px solid transparent;
     border-radius: var(--radius-md);
     color: var(--ink);
     font-family: var(--font);
     font-size: .95rem;
     padding: .72rem .95rem;
-    transition: border-color .18s ease, box-shadow .18s ease;
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
     box-shadow: none;
 }
+
+/* the panel edge is what marks the field; the accent only arrives on focus */
+.form-control:hover,
+.form-select:hover,
+.form-control_gray:hover { background: var(--field-hover); }
 
 .form-control:focus,
 .form-select:focus,
 .form-control_gray:focus {
-    background: var(--surface);
+    background: var(--field-focus);
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-ring);
     color: var(--ink);
@@ -328,13 +338,18 @@ a:hover { color: var(--accent); }
 /* Floating fields. The label doubles as the placeholder while the field is
    empty, then shrinks into a caption above the value as soon as the field is
    focused or filled, so it never sits on the text that was typed. The field
-   is tall enough for the caption plus the value on every page that uses it. */
+   is tall enough for the caption plus the value on every page that uses it.
+   The label carries the hint, so the native placeholder is kept but painted
+   transparent: it still drives :placeholder-shown, it just never doubles the
+   label. */
 .form-floating > .form-control,
 .form-floating > .form-select,
 .form-floating > .form-control-plaintext {
-    height: 56px;
-    padding: 1.7rem .95rem .55rem;
+    height: 60px;
+    padding: 1.85rem .95rem .5rem;
 }
+
+.form-floating > .form-control::placeholder { color: transparent; }
 
 .form-floating > label {
     position: absolute;
@@ -354,6 +369,8 @@ a:hover { color: var(--accent); }
     letter-spacing: .04em;
     text-transform: uppercase;
     pointer-events: none;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     transition: font-size .12s ease, padding .12s ease, color .12s ease;
 }
 
@@ -362,9 +379,16 @@ a:hover { color: var(--accent); }
 .form-floating > .form-select ~ label,
 .form-floating > .form-control-plaintext ~ label {
     align-items: flex-start;
-    padding-top: .55rem;
-    font-size: .68rem;
-    letter-spacing: .09em;
+    padding-top: .6rem;
+    font-size: .66rem;
+    letter-spacing: .1em;
+    color: var(--accent);
+    /* the template lifted the caption out of the field (translateY(-1.9rem))
+       and gave it the page surface behind it; the caption belongs inside the
+       field's own panel, above the value */
+    transform: none;
+    background: transparent;
+    opacity: 1;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
@@ -895,7 +919,7 @@ a:hover { color: var(--accent); }
     outline: 0 !important;
 }
 
-.form-control_gray { border: 1px solid var(--line); }
+.form-control_gray { background: var(--field); border: 1px solid transparent; }
 .login-register .nav-tabs { border-bottom: 1px solid var(--line); }
 .login-register .nav-link_underscore {
     color: var(--muted);
@@ -915,6 +939,14 @@ a:hover { color: var(--accent); }
 }
 .login-register .btn-primary { padding: 1rem 1.6rem; }
 .login-form .form-floating { margin-bottom: 1rem !important; }
+
+/* The template gives this card width:40.625rem with max-width:100%, which does
+   not cap inside a shrink-to-fit parent, so at 390 the whole page scrolled to
+   520px wide. The card takes the viewport width on a phone. */
+@media (max-width: 767.98px) {
+    .login-register,
+    .login-register.container { width: 100%; max-width: 100%; padding-left: 0; padding-right: 0; }
+}
 .customer-option { color: var(--muted); font-size: .9rem; }
 
 /* -------------------------------------------------------------- footer --- */
@@ -1123,9 +1155,9 @@ input[type="tel"],
 input[type="number"],
 input[type="search"],
 textarea {
-    background-color: var(--surface);
+    background-color: var(--field);
     color: var(--ink);
-    border-color: var(--line-strong);
+    border-color: transparent;
 }
 
 .form-control::placeholder,
@@ -1137,7 +1169,7 @@ textarea::placeholder { color: var(--muted-2); opacity: 1; }
 .form-control_gray:-webkit-autofill,
 input:-webkit-autofill {
     -webkit-text-fill-color: var(--ink);
-    -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+    -webkit-box-shadow: 0 0 0 1000px var(--field) inset;
     caret-color: var(--ink);
 }
 
@@ -1214,9 +1246,9 @@ select option,
 .invalid-feedback,
 .text-danger { color: var(--danger) !important; }
 .was-validated .form-control:invalid,
-.form-control.is-invalid { border-color: rgba(255, 155, 144, .6); background-color: var(--surface); }
+.form-control.is-invalid { border-color: rgba(255, 155, 144, .6); background-color: var(--field); }
 .was-validated .form-control:valid,
-.form-control.is-valid { border-color: rgba(110, 231, 168, .5); background-color: var(--surface); }
+.form-control.is-valid { border-color: rgba(110, 231, 168, .5); background-color: var(--field); }
 
 /* --- overlays: menus, modals, popovers, drawers -------------------------- */
 .dropdown-item { color: var(--ink-soft); }
