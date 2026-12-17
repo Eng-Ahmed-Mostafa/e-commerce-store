@@ -17,6 +17,9 @@
                                 autocomplete="email" autofocus="" wire:model="email" placeholder=" ">
                             <label for="email">Email address <span class="text-danger fs-3">*</span></label>
                         </div>
+                        @error('email')
+                            <p class="field-error" role="alert">{{ $message }}</p>
+                        @enderror
 
                         <div class="pb-3"></div>
 
@@ -25,6 +28,9 @@
                                 name="password" required="" autocomplete="current-password" wire:model="password" placeholder=" ">
                             <label for="customerPasswodInput">Password <span class="text-danger fs-3">*</span></label>
                         </div>
+                        @error('password')
+                            <p class="field-error" role="alert">{{ $message }}</p>
+                        @enderror
 
                         <button class="btn btn-primary w-100 text-uppercase" type="submit">Log In</button>
 

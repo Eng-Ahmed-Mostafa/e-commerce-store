@@ -23,7 +23,7 @@ class LoginForm extends Component
             return redirect(Auth::user()->homeRoute(session()->pull('url.intended')));
         }
 
-        $this->addError('email', 'the email or password not correct.');
+        $this->addError('email', 'The email or password is not correct.');
     }
     public function render()
     {

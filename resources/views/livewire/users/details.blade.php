@@ -122,6 +122,9 @@
                         <button type="submit" class="btn btn-primary btn-addtocart">Add to
                             Cart</button>
                     </div>
+                    @error('quantity')
+                        <p class="field-error" role="alert">{{ $message }}</p>
+                    @enderror
                 </form>
                 <div class="product-single__addtolinks">
                     <button type="button" wire:click="toggleWishlist({{ $product->id }})"

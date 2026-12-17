@@ -13,6 +13,7 @@
                     <div class="my-account__edit-form">
                         <form name="account_edit_form" action="#" method="POST" class="needs-validation"
                             novalidate="" wire:submit.prevent="save">
+                            @include('partials.form-errors')
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-floating my-3">

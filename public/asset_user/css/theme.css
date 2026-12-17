@@ -1164,13 +1164,72 @@ textarea {
 .form-control_gray::placeholder,
 textarea::placeholder { color: var(--muted-2); opacity: 1; }
 
-/* Chrome paints its own pale yellow/blue over autofilled fields */
+/* Chrome paints its own pale yellow/blue over autofilled fields, and the only
+   thing that hides it is the inset shadow below. That shadow has to survive
+   the states that set a box-shadow of their own, or a focused autofilled field
+   goes pale with light text sitting on it. So the fill is repeated for hover,
+   focus and active, and the focus state keeps both the fill and the accent
+   ring in one declaration. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
 .form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus,
 .form-control_gray:-webkit-autofill,
-input:-webkit-autofill {
-    -webkit-text-fill-color: var(--ink);
-    -webkit-box-shadow: 0 0 0 1000px var(--field) inset;
+.form-control_gray:-webkit-autofill:hover,
+.form-control_gray:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--field) inset !important;
+    box-shadow: 0 0 0 1000px var(--field) inset !important;
     caret-color: var(--ink);
+    transition: background-color 9999s ease-out 0s;
+}
+
+input:-webkit-autofill:focus,
+.form-control:-webkit-autofill:focus,
+.form-control_gray:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--field-focus) inset, 0 0 0 3px var(--accent-ring) !important;
+    box-shadow: 0 0 0 1000px var(--field-focus) inset, 0 0 0 3px var(--accent-ring) !important;
+    border-color: var(--accent) !important;
+    caret-color: var(--ink);
+}
+
+/* A failed submit has to say what went wrong. One box for the whole form, and
+   one line under the field when the message belongs to that field. */
+.form-errors {
+    background: var(--danger-soft);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-md);
+    padding: .7rem .9rem;
+    margin-bottom: 1rem;
+}
+
+.form-errors__item {
+    color: var(--danger);
+    font-size: .86rem;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.form-errors__item + .form-errors__item { margin-top: .3rem; }
+
+.field-error {
+    display: block;
+    margin: .4rem 0 0;
+    color: var(--danger);
+    font-size: .82rem;
+    line-height: 1.4;
 }
 
 /* native dropdowns must not stay white-on-white */

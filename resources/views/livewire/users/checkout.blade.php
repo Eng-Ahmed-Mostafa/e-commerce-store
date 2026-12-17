@@ -29,6 +29,7 @@
             <div class="alert alert-danger">{{ session('error') }}</div>
         @endif
         <form name="checkout-form" action="" wire:submit.prevent="save">
+            @include('partials.form-errors')
             <div class="checkout-form">
                 <div class="billing-info__wrapper">
                     <div class="row">
