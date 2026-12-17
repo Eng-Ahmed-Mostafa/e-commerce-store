@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
@@ -21,11 +22,20 @@ class LoginController extends Controller
     use AuthenticatesUsers;
 
     /**
-     * Where to redirect users after login.
+     * Where to redirect users after login. Admins belong in the admin panel,
+     * everyone else in the customer dashboard. The page that sent them to the
+     * login screen is honoured only when their role may open it.
      *
-     * @var string
+     * @return string
      */
-    protected $redirectTo = '/dashboard';
+    public function redirectPath()
+    {
+        if (! Auth::check()) {
+            return route('dashboard');
+        }
+
+        return Auth::user()->homeRoute(session()->pull('url.intended'));
+    }
 
     /**
      * Create a new controller instance.

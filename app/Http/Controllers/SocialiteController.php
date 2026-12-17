@@ -43,6 +43,6 @@ class SocialiteController extends Controller
         Auth::login($user);
         request()->session()->regenerate();
 
-        return redirect('/dashboard');
+        return redirect($user->homeRoute(request()->session()->pull('url.intended')));
     }
 }
