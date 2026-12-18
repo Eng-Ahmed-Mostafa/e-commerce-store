@@ -151,12 +151,17 @@
 
                                 <div>
                                     @php
-                                        // Split the category name into words and limit to 2 lines
+                                        // Split the category name into at most two lines, keeping every word
                                         $name = explode(' ', trim($category->name));
+                                        $half = (int) ceil(count($name) / 2);
+                                        $lines = array_filter([
+                                            implode(' ', array_slice($name, 0, $half)),
+                                            implode(' ', array_slice($name, $half)),
+                                        ]);
                                     @endphp
 
                                     <a href="#" class="menu-link fw-medium">
-                                        {!! implode('<br>', array_slice($name, 0, 2)) !!}
+                                        {!! implode('<br>', array_map('e', $lines)) !!}
                                     </a>
                                 </div>
 
@@ -418,3 +423,4 @@
     <div class="mb-3 mb-xl-5 pt-1 pb-4"></div>
 
 </main>
+
