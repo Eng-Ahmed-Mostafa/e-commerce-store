@@ -1,4 +1,4 @@
-# CV E-commerce
+# E-commerce Store
 
 A single-vendor e-commerce application on Laravel 12 with two front doors: a Blade + Livewire storefront and admin panel for the web, and a JWT-protected JSON API for mobile clients.
 
@@ -30,8 +30,8 @@ A single-vendor e-commerce application on Laravel 12 with two front doors: a Bla
 ## Running locally
 
 ```bash
-git clone https://github.com/Eng-Ahmed-Mostafa/cv_e-commerce.git
-cd cv_e-commerce
+git clone https://github.com/Eng-Ahmed-Mostafa/e-commerce-store.git
+cd e-commerce-store
 composer install
 cp .env.example .env
 php artisan key:generate
